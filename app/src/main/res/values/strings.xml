@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">تقویم منار جام</string>
+    <string name="default_startapp_app_id">210515731</string>
+    <string name="default_admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="default_admob_publisher_id">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="default_admob_banner_id">ca-app-pub-3940256099942544/6300978111</string>
+    <string name="widget_calendar_prayer_label">تقویم و اوقات شرعی</string>
+    <string name="widget_calendar_prayer_description">نمایش تاریخ شمسی، قمری، میلادی و اوقات شرعی امروز در یک نگاه</string>
+    <string name="widget_location_desc">موقعیت مکانی شهر</string>
+    <string name="widget_refresh_desc">بروزرسانی ویجت تقویم و اوقات شرعی</string>
+</resources>

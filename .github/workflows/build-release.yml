@@ -1,0 +1,118 @@
+name: Build Release AAB & APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      keystore_password:
+        description: "Optional password for a new signing keystore (leave empty for auto-generated password)"
+        required: false
+        type: string
+
+jobs:
+  build-release:
+    name: Build Signed Release AAB & APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Accept Android SDK Licenses & Prepare SDK 36.1
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36.1" "build-tools;36.0.0" >/dev/null 2>&1 || true
+
+      - name: Prepare Release Keystore
+        id: prep_keystore
+        env:
+          SECRET_KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          SECRET_STORE_PASS: ${{ secrets.STORE_PASSWORD }}
+          SECRET_KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+          INPUT_PASS: ${{ inputs.keystore_password }}
+        run: |
+          KEYSTORE_FILE="${{ github.workspace }}/my-upload-key.jks"
+          echo "KEYSTORE_PATH=${KEYSTORE_FILE}" >> "$GITHUB_ENV"
+
+          if [ -n "$SECRET_KEYSTORE_B64" ] && [ -n "$SECRET_STORE_PASS" ] && [ -n "$SECRET_KEY_PASS" ]; then
+            echo "Using saved repository release keystore secrets."
+            echo "$SECRET_KEYSTORE_B64" | base64 --decode > "$KEYSTORE_FILE"
+            echo "STORE_PASSWORD=${SECRET_STORE_PASS}" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=${SECRET_KEY_PASS}" >> "$GITHUB_ENV"
+            echo "generated=false" >> "$GITHUB_OUTPUT"
+          else
+            if [ -n "$INPUT_PASS" ] && [ ${#INPUT_PASS} -ge 6 ]; then
+              PASS="$INPUT_PASS"
+            else
+              PASS="$(openssl rand -hex 12)"
+            fi
+            echo "::add-mask::${PASS}"
+
+            keytool -genkeypair -noprompt \
+              -keystore "$KEYSTORE_FILE" \
+              -alias upload \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -storepass "$PASS" \
+              -keypass "$PASS" \
+              -dname "CN=MinarJamCalendar, OU=Mobile, O=MinarJam, L=Ghor, C=AF"
+
+            mkdir -p "${{ github.workspace }}/keystore-backup"
+            cp "$KEYSTORE_FILE" "${{ github.workspace }}/keystore-backup/my-upload-key.jks"
+            base64 -w 0 "$KEYSTORE_FILE" > "${{ github.workspace }}/keystore-backup/RELEASE_KEYSTORE_BASE64.txt"
+            printf '%s\n' \
+              "Keep this folder in a safe private place!" \
+              "To sign future app updates with the EXACT SAME key for Myket / Cafe Bazaar / Google Play," \
+              "add these 3 repository secrets in GitHub (Settings -> Secrets and variables -> Actions):" \
+              "" \
+              "1) RELEASE_KEYSTORE_BASE64 = (contents of RELEASE_KEYSTORE_BASE64.txt)" \
+              "2) STORE_PASSWORD = ${PASS}" \
+              "3) KEY_PASSWORD = ${PASS}" \
+              "" \
+              "Key Alias: upload" > "${{ github.workspace }}/keystore-backup/SECRETS_README.txt"
+
+            echo "STORE_PASSWORD=${PASS}" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=${PASS}" >> "$GITHUB_ENV"
+            echo "generated=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Build Signed Release AAB & APK
+        run: ./gradlew :app:bundleRelease :app:assembleRelease --no-daemon
+
+      - name: Prepare Release Artifacts
+        run: |
+          mkdir -p "${{ github.workspace }}/release-outputs"
+          cp app/build/outputs/bundle/release/app-release.aab "${{ github.workspace }}/release-outputs/MinarJamCalendar-release.aab"
+          cp app/build/outputs/apk/release/app-release.apk "${{ github.workspace }}/release-outputs/MinarJamCalendar.apk"
+          ls -lh "${{ github.workspace }}/release-outputs/"
+
+      - name: Upload Release AAB & APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MinarJamCalendar-Release-AAB-and-APK
+          path: ${{ github.workspace }}/release-outputs/*
+          retention-days: 30
+
+      - name: Upload Keystore Backup (Save Safely!)
+        if: steps.prep_keystore.outputs.generated == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: MinarJamCalendar-Keystore-Backup-KEEP-SAFE
+          path: ${{ github.workspace }}/keystore-backup/*
+          retention-days: 30
+
+      - name: Clean temporary keystore files
+        if: always()
+        run: rm -rf "${{ github.workspace }}/my-upload-key.jks" "${{ github.workspace }}/keystore-backup"

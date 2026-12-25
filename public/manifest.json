@@ -1,0 +1,15 @@
+{
+  "name": "تقویم منار جام | Minar Jam Calendar",
+  "short_name": "منار جام",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#041b19",
+  "theme_color": "#05211e",
+  "icons": [
+    {
+      "src": "./web-assets/app-icon.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png"
+    }
+  ]
+}

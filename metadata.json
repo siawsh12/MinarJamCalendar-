@@ -1,0 +1,6 @@
+{
+  "name": "تقویم منار جام",
+  "description": "تقویم سه گانه (شمسی، قمری، میلادی) به ۴ زبان همراه با اوقات شرعی، مبدل تاریخ و پنل مدیریت تبلیغات",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

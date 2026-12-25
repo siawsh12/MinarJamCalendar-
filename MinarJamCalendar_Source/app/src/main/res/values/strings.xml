@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">تقویم منار جام</string>
+    <string name="default_startapp_app_id">209727586</string>
+    <string name="default_admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="default_admob_publisher_id">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="default_admob_banner_id">ca-app-pub-3940256099942544/6300978111</string>
+</resources>

@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta name="google-site-verification" content="QW8XCAV5i76io9ACZ-Psu0y_-IeNqrRN6sO7Y0QIjko" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تقویم منار جام (منارجام) | Minar Jam Calendar — دانلود رسمی اندروید</title>
+  <meta name="description" content="دانلود مستقیم تقویم منار جام (تقویم منارجام / Minar Jam Calendar) نسخه رسمی ۱.۳ اندروید — تقویم هجری شمسی افغانی و ایرانی، قمری، میلادی، اوقات شرعی و قبله‌نما. از تمدن ارزشمند غوری‌ها تا ارزش‌های اسلامی." />
+  <meta name="keywords" content="تقویم منار جام, تقویم منارجام, منارجام, منار جام, دانلود تقویم منار جام, تقویم افغانی, اوقات شرعی غور, Minar Jam Calendar, Minar-e-Jam Calendar, MinarJam Calendar APK, Afghan Calendar" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://minarjamcalendarapk.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fa_AF" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:site_name" content="تقویم منار جام | Minar Jam Calendar" />
+  <meta property="og:title" content="تقویم منار جام (منارجام) | Minar Jam Calendar" />
+  <meta property="og:description" content="دانلود مستقیم نسخه رسمی تقویم منار جام (Minar Jam Calendar APK) — تقویم شمسی افغانی، قمری، میلادی، اوقات شرعی و قبله‌نما." />
+  <meta property="og:url" content="https://minarjamcalendarapk.vercel.app/" />
+  <meta property="og:image" content="https://minarjamcalendarapk.vercel.app/web-assets/minar-jam.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="تقویم منار جام | Minar Jam Calendar" />
+  <meta name="twitter:description" content="Official Android download for Minar Jam Calendar (تقویم منارجام) — Afghan Solar Hijri, Islamic Lunar, Gregorian & Prayer Times." />
+  <meta name="twitter:image" content="https://minarjamcalendarapk.vercel.app/web-assets/minar-jam.jpg" />
+  <meta name="theme-color" content="#05211e" />
+  <link rel="icon" type="image/png" href="./web-assets/app-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="منار جام" />
+  <link rel="apple-touch-icon" href="./web-assets/app-icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "تقویم منار جام | Minar Jam Calendar",
+    "alternateName": [
+      "تقویم منارجام",
+      "منارجام",
+      "منار جام",
+      "Minar-e-Jam Calendar",
+      "MinarJam Calendar"
+    ],
+    "description": "تقویم جامع هجری شمسی (افغانی و ایرانی)، قمری و میلادی به همراه اوقات شرعی، قبله‌نما و مبدل تاریخ — از تمدن ارزشمند غوری‌ها تا ارزش‌های اسلامی.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Android 7.0+",
+    "softwareVersion": "1.3",
+    "inLanguage": ["fa", "ps", "ar", "en"],
+    "url": "https://minarjamcalendarapk.vercel.app/",
+    "downloadUrl": "https://minarjamcalendarapk.vercel.app/MinarJamCalendar.apk",
+    "image": "https://minarjamcalendarapk.vercel.app/web-assets/minar-jam.jpg",
+    "author": {
+      "@type": "Person",
+      "name": "Abdul Naser Zamani",
+      "email": "siawshzamani@gmail.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg-top: #041b19;
+      --bg-mid: #0a2a28;
+      --bg-bot: #0a1424;
+      --card-bg: rgba(11, 35, 35, 0.9);
+      --card-inner: rgba(255, 255, 255, 0.045);
+      --gold: #ffe082;
+      --gold-solid: #ffd54f;
+      --gold-deep: #d99b18;
+      --lapis: #1e4b7a;
+      --emerald: #4db6ac;
+      --border-gold: rgba(255, 213, 79, 0.34);
+      --border-soft: rgba(255, 255, 255, 0.11);
+      --text: #f5f9f8;
+      --muted: #b9dad6;
+      --ink: #071e1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", Tahoma, "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 14px 48px;
+      line-height: 1.85;
+      background-color: var(--bg-bot);
+      background-image:
+        radial-gradient(circle at 15% 6%, rgba(255, 213, 79, 0.16), transparent 38%),
+        radial-gradient(circle at 86% 14%, rgba(30, 75, 122, 0.32), transparent 42%),
+        radial-gradient(circle at 50% 60%, rgba(77, 182, 172, 0.1), transparent 55%),
+        repeating-linear-gradient(60deg, rgba(255, 213, 79, 0.025) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(-60deg, rgba(255, 213, 79, 0.025) 0 1px, transparent 1px 28px),
+        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bot) 100%);
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .inapp-alert {
+      display: none;
+      background: rgba(255, 193, 7, 0.14);
+      border: 1px solid rgba(255, 213, 79, 0.58);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+    }
+
+    .inapp-alert.visible {
+      display: block;
+    }
+
+    .inapp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-solid);
+      color: var(--ink);
+      text-decoration: none;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-mini-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+    }
+
+    .main-shell {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 28px;
+      padding: 26px 22px 24px;
+      box-shadow: 0 26px 68px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 224, 130, 0.18);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .top-ornament {
+      height: 5px;
+      margin: -26px -22px 22px;
+      background: linear-gradient(90deg, transparent, #ffd54f 20%, #4db6ac 50%, #ffd54f 80%, transparent);
+      opacity: 0.9;
+    }
+
+    .hero-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .icon-frame {
+      position: relative;
+      flex-shrink: 0;
+      padding: 4px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, rgba(255, 224, 130, 0.72), rgba(77, 182, 172, 0.4));
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .app-icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 21px;
+      display: block;
+      object-fit: cover;
+      background: #0a2a28;
+    }
+
+    .status-pill {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #22c55e;
+      color: #052e16;
+      border: 2px solid #082321;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 9px;
+      white-space: nowrap;
+    }
+
+    .hero-title-group {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 213, 79, 0.14);
+      border: 1px solid rgba(255, 213, 79, 0.38);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-emerald {
+      background: rgba(77, 182, 172, 0.15);
+      border-color: rgba(77, 182, 172, 0.42);
+      color: #a7f3d0;
+    }
+
+    h1 {
+      margin: 2px 0 4px;
+      font-size: clamp(25px, 4.8vw, 33px);
+      line-height: 1.28;
+      background: linear-gradient(135deg, #fff5cc 0%, #ffd54f 60%, #f5b922 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--gold);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .heritage-quote {
+      margin: 20px 0 0;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 213, 79, 0.13) 0%, rgba(30, 75, 122, 0.24) 100%);
+      border: 1px solid rgba(255, 213, 79, 0.42);
+      position: relative;
+      text-align: center;
+    }
+
+    .heritage-quote-text {
+      margin: 0;
+      font-size: clamp(15px, 3vw, 17.5px);
+      font-weight: 800;
+      color: #fff3c4;
+      line-height: 1.85;
+    }
+
+    .heritage-quote-sub {
+      margin: 6px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .lead {
+      margin: 16px 0 0;
+      font-size: 14.5px;
+      color: #e6f2f0;
+    }
+
+    .download-panel {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 213, 79, 0.12), rgba(77, 182, 172, 0.09));
+      border: 1px solid rgba(255, 213, 79, 0.45);
+    }
+
+    .btn-download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 60px;
+      padding: 14px 22px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ffe79a 0%, #ffd54f 50%, #e8ab16 100%);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 17px;
+      box-shadow: 0 14px 34px rgba(232, 171, 22, 0.34);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(232, 171, 22, 0.44);
+    }
+
+    .btn-download:active {
+      transform: scale(0.99);
+    }
+
+    .download-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 11px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1 1 175px;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid var(--border-soft);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13.5px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      margin-top: 22px;
+      align-items: stretch;
+    }
+
+    .card-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .photo-box {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      border: 1px solid rgba(255, 213, 79, 0.25);
+    }
+
+    .photo-caption {
+      margin-top: 9px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .card-box h2 {
+      margin: 0 0 11px;
+      font-size: 15.5px;
+      color: var(--gold);
+    }
+
+    .install-steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .install-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: rgba(255, 213, 79, 0.2);
+      border: 1px solid rgba(255, 213, 79, 0.45);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .feature-card {
+      background: var(--card-inner);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 15px;
+      font-size: 13px;
+    }
+
+    .feature-card strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    .section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13.5px;
+    }
+
+    .section h2 {
+      color: var(--gold);
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+
+    .ltr {
+      direction: ltr;
+      text-align: left;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    code {
+      background: rgba(0, 0, 0, 0.34);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--gold);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 660px) {
+      .main-shell {
+        padding: 22px 15px 20px;
+        border-radius: 22px;
+      }
+      .top-ornament {
+        margin: -22px -15px 18px;
+      }
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+      .app-icon {
+        width: 74px;
+        height: 74px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="inappAlert" class="inapp-alert" role="alert">
+      <strong>توجه برای دانلود راحت‌تر در موبایل:</strong>
+      شما لینک را داخل مرورگر تلگرام، واتساپ یا اینستاگرام باز کرده‌اید که گاهی اجازه دانلود مستقیم فایل اندروید (APK) را نمی‌دهد.
+      <div class="inapp-actions">
+        <a id="openChromeBtn" class="btn-mini" href="#">باز کردن در کروم (Chrome)</a>
+        <button id="copyUrlBtn" class="btn-mini btn-mini-ghost" type="button">کپی لینک صفحه</button>
+      </div>
+    </div>
+
+    <main class="main-shell">
+      <div class="top-ornament" aria-hidden="true"></div>
+
+      <header class="hero-header">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+          <div class="icon-frame">
+            <img class="app-icon" src="./web-assets/app-icon.png" alt="آیکون تقویم منار جام" width="84" height="84" />
+            <span class="status-pill">نسخه رسمی</span>
+          </div>
+          <button id="openAdminDirectBtn" class="btn-mini" style="background: rgba(255,213,79,0.18); border: 1px solid var(--gold); color: var(--gold); font-size: 11.5px; padding: 4px 10px; cursor: pointer;">🔐 ورود به مدیریت</button>
+        </div>
+        <div class="hero-title-group">
+          <div class="badge-row">
+            <span class="badge">نگارش ۱.۳ • اندروید</span>
+            <span class="badge badge-emerald">امضاشده • ایمن و کم‌حجم</span>
+          </div>
+          <h1>تقویم منار جام (منارجام)</h1>
+          <p class="subtitle">Minar Jam Calendar (Minar-e-Jam Multi-Calendar &amp; Prayer Times)</p>
+        </div>
+      </header>
+
+      <section class="heritage-quote" aria-label="پیام فرهنگی و قدردانی">
+        <p class="heritage-quote-text">
+          «از تمدن ارزشمند غوری‌ها تا ارزش‌های اسلامی؛ از حمایت شما مردم عزیز سپاس فراوان»
+        </p>
+        <p class="heritage-quote-sub">
+          میراث ماندگار منار جام ولایت غور در کنار اوقات شرعی و تقویم روزانه شما
+        </p>
+      </section>
+
+      <p class="lead">
+        اپلیکیشن جامع <strong>تقویم هجری شمسی (افغانی و ایرانی)، هجری قمری و میلادی</strong> همراه با محاسبه دقیق اوقات شرعی،
+        قبله‌نمای مغناطیسی، مبدل تاریخ، مناسبت‌های رسمی و ویجت صفحه اصلی.
+      </p>
+
+      <section class="download-panel" aria-label="دانلود مستقیم برنامه">
+        <a id="downloadBtn" class="btn-download" href="./MinarJamCalendar.apk" download="MinarJamCalendar.apk">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>دانلود مستقیم و رایگان (یک کلیک)</span>
+        </a>
+        <div class="download-meta">
+          <span id="apkMeta">فرمت: APK رسمی اندروید • حجم: حدود ۳.۷ مگابایت</span>
+          <span>قابل نصب روی اندروید ۷.۰ به بالا</span>
+        </div>
+      </section>
+
+      <div class="action-row">
+        <a class="btn-secondary" href="https://wa.me/93764168473" target="_blank" rel="noopener">
+          واتساپ پشتیبانی: 0764168473
+        </a>
+        <a class="btn-secondary" href="mailto:siawshzamani@gmail.com">
+          ایمیل توسعه‌دهنده
+        </a>
+        <a class="btn-secondary" href="#privacy">
+          حریم خصوصی و اطلاعات اپ
+        </a>
+      </div>
+
+      <section class="showcase-grid">
+        <div class="card-box">
+          <h2>راهنمای سریع نصب روی گوشی</h2>
+          <ol class="install-steps">
+            <li><span class="step-badge">۱</span><span>روی دکمه طلایی <strong>«دانلود مستقیم و رایگان»</strong> بزنید تا فایل <code>MinarJamCalendar.apk</code> دانلود شود.</span></li>
+            <li><span class="step-badge">۲</span><span>بعد از اتمام دانلود، فایل را باز کرده و گزینه <strong>Install / نصب</strong> را انتخاب کنید.</span></li>
+            <li><span class="step-badge">۳</span><span>در صورت درخواست سیستم، مجوز نصب برنامه را تایید کنید و از تقویم و اوقات شرعی لذت ببرید.</span></li>
+          </ol>
+        </div>
+        <div class="card-box photo-box">
+          <img src="./web-assets/minar-jam.jpg" alt="منار تاریخی جام — تمدن غوری‌ها در ولایت غور افغانستان" loading="lazy" />
+          <div class="photo-caption">منار باشکوه جام — نماد تمدن غوری‌ها و هنر اسلامی</div>
+        </div>
+      </section>
+
+      <section class="card-box" style="margin-top: 20px;">
+        <h2>نمای محیط داخلی اپلیکیشن (اسکرین‌شات‌ها)</h2>
+        <div style="display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 12px; max-width: 320px; margin-left: auto; margin-right: auto;">
+          <div style="text-align: center;">
+            <img src="./web-assets/screen1.jpg" alt="صفحه تقویم جامع و اوقات شرعی منار جام" style="width: 100%; max-height: 420px; object-fit: contain; border-radius: 14px; border: 1px solid rgba(255,213,79,0.3); background: #041b19;" loading="lazy" />
+            <div style="margin-top: 6px; font-size: 13px; color: var(--gold); font-weight: 700;">تقویم جامع و رویدادها</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-box" style="margin-top: 20px; border-color: rgba(255,213,79,0.45); background: linear-gradient(135deg, rgba(14,42,42,0.95), rgba(9,27,27,0.95));">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <h2 style="margin:0; font-size:18px; color:var(--gold);">تقویم آنلاین، مناسبت‌ها و شمارش روزها</h2>
+          <button id="openAdminModal" class="btn-mini" style="background: rgba(255,213,79,0.2); border: 1px solid var(--gold); color: var(--gold); cursor: pointer; display: none;">⚙️ پنل مدیریت</button>
+        </div>
+
+        <div id="dynamicAdBanner" style="background: linear-gradient(135deg, rgba(255,213,79,0.18), rgba(77,182,172,0.18)); border: 1px dashed var(--gold); border-radius: 14px; padding: 12px; margin-bottom: 16px; text-align: center;">
+          <div id="adBannerContent" style="font-size: 13.5px; font-weight: 700; color: var(--gold);">
+            ✨ تبلیغ ویژه: از تمدن غوری‌ها تا ارزش‌های اسلامی — تقویم منار جام نسخه ۱.۳ منتشر شد!
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.25); padding: 10px 14px; border-radius: 12px; margin-bottom: 14px;">
+          <button id="prevMonthBtn" class="btn-mini btn-mini-ghost">❮ ماه قبل</button>
+          <div id="currentMonthTitle" style="font-size: 16px; font-weight: 800; color: var(--gold);">چهارم دی ۱۴۰۵</div>
+          <button id="nextMonthBtn" class="btn-mini btn-mini-ghost">ماه بعد ❯</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; font-size: 12px; font-weight: 700; color: var(--emerald); margin-bottom: 8px;">
+          <div>ش</div><div>ی</div><div>د</div><div>س</div><div>چ</div><div>پ</div><div>ج</div>
+        </div>
+        <div id="calendarDaysGrid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; min-height: 200px;">
+          <!-- Dynamically filled by JS -->
+        </div>
+
+        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1);">
+          <h3 style="margin: 0 0 8px; font-size: 14px; color: var(--gold);">مناسبت‌ها و رویدادهای این ماه:</h3>
+          <ul id="eventsListContainer" style="margin: 0; padding-right: 18px; font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px;">
+            <!-- Filled by JS -->
+          </ul>
+        </div>
+      </section>
+
+      <!-- Admin Modal Overlay -->
+      <div id="adminModalOverlay" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 9999; backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 16px;">
+        <div style="background: #092725; border: 2px solid var(--gold); border-radius: 22px; width: 100%; max-width: 500px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); max-height: 90vh; overflow-y: auto;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h3 style="margin:0; color: var(--gold); font-size: 17px;">⚙️ پنل مدیریت سایت و تبلیغات</h3>
+            <button id="closeAdminModal" style="background: none; border: none; color: var(--muted); font-size: 20px; cursor: pointer;">✕</button>
+          </div>
+
+          <form id="adminForm" style="display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
+            <div>
+              <label style="display: block; margin-bottom: 4px; color: var(--gold); font-weight: 700;">متن تبلیغاتی بالای سایت:</label>
+              <input type="text" id="adminAdText" style="width: 100%; padding: 10px; border-radius: 10px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,213,79,0.3); color: #fff; font-family: inherit;" />
+            </div>
+
+            <div>
+              <label style="display: block; margin-bottom: 4px; color: var(--gold); font-weight: 700;">لینک کلیک تبلیغ (اختیاری):</label>
+              <input type="text" id="adminAdLink" style="width: 100%; padding: 10px; border-radius: 10px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,213,79,0.3); color: #fff; font-family: inherit;" placeholder="https://..." />
+            </div>
+
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;">
+              <label style="display: block; margin-bottom: 4px; color: var(--gold); font-weight: 700;">افزودن مناسبت یا رویداد جدید:</label>
+              <div style="display: flex; gap: 8px; margin-bottom: 6px;">
+                <input type="text" id="newEventDate" placeholder="مثلاً: ۱۵ دی" style="flex:1; padding: 8px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,213,79,0.3); color:#fff; font-family:inherit;" />
+                <input type="text" id="newEventTitle" placeholder="عنوان مناسبت" style="flex:2; padding: 8px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,213,79,0.3); color:#fff; font-family:inherit;" />
+              </div>
+              <button type="button" id="addNewEventBtn" class="btn-mini" style="width:100%; justify-content:center;">➕ ثبت رویداد جدید</button>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+              <button type="submit" class="btn-mini" style="flex: 1; justify-content: center; padding: 12px; background: var(--gold);">ذخیره و اعمال تغییرات</button>
+              <button type="button" id="resetAdminBtn" class="btn-mini btn-mini-ghost" style="padding: 12px;">بازنشانی</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <section class="features-grid" aria-label="امکانات کلیدی">
+        <div class="feature-card">
+          <strong>سه تقویم هم‌زمان</strong>
+          نمایش دقیق تاریخ شمسی (افغانی و ایرانی)، قمری و میلادی در ۴ زبان فارسی، پشتو، عربی و انگلیسی.
+        </div>
+        <div class="feature-card">
+          <strong>اوقات شرعی و قبله‌نما</strong>
+          محاسبه دقیق اوقات پنج‌گانه نماز برای ولایت‌های افغانستان و شهرهای جهان همراه با ویجت و یادآور اذان.
+        </div>
+        <div class="feature-card">
+          <strong>مبدل تاریخ و یادداشت‌ها</strong>
+          تبدیل فوری تاریخ‌های شمسی، قمری و میلادی به یکدیگر و ثبت یادداشت‌های شخصی روی گوشی.
+        </div>
+        <div class="feature-card">
+          <strong>فوق‌العاده سبک و سریع</strong>
+          بهینه‌سازی و فشرده‌سازی‌شده با کمترین مصرف اینترنت برای دانلود و اجرای روان در تمام گوشی‌ها.
+        </div>
+      </section>
+
+      <section class="section ltr">
+        <h2>Minar Jam Calendar — Official Android App Overview</h2>
+        <p>
+          <strong>Minar Jam Calendar</strong> (also searched as <strong>Minar-e-Jam Calendar</strong>, <strong>تقویم منار جام</strong>, or <strong>تقویم منارجام</strong>)
+          is a lightweight Afghan &amp; Islamic calendar app offering accurate Solar Hijri, Lunar Hijri, and Gregorian dates, daily prayer times,
+          Qibla compass, date converter, and home screen widgets.<br />
+          <strong>Package Name:</strong> <code>com.aistudio.multicalendar.qkzptm</code> •
+          <strong>Version:</strong> 1.3 (Version Code 4) • <strong>Platform:</strong> Android (APK / AAB)<br />
+          <strong>Developer:</strong> Abdul Naser Zamani (<a href="mailto:siawshzamani@gmail.com" style="color:#ffe082;">siawshzamani@gmail.com</a>)<br />
+          <strong>app-ads.txt:</strong> <a href="./app-ads.txt" style="color:#ffe082;">/app-ads.txt</a>
+        </p>
+      </section>
+
+      <section id="privacy" class="section">
+        <h2>سیاست حفظ حریم خصوصی (Privacy Policy)</h2>
+        <p>
+          اپلیکیشن «تقویم منار جام» برای محاسبه دقیق اوقات شرعی و جهت قبله (فقط با اجازه کاربر) از موقعیت مکانی دستگاه استفاده می‌کند
+          و یادداشت‌های شخصی به‌صورت محلی در خود دستگاه ذخیره می‌شوند. برای نمایش تبلیغات از سرویس‌های استاندارد تبلیغاتی (مانند Start.io)
+          استفاده می‌شود که مطابق قوانین استاندارد ممکن است از شناسه تبلیغاتی دستگاه بهره ببرند. هیچ اطلاعات شخصی به فروش نمی‌رسد.
+        </p>
+        <p class="ltr">
+          <strong>Privacy Policy (EN):</strong> Minar-e-Jam Calendar uses device location (only with user permission) for accurate prayer times and Qibla direction.
+          Personal notes stay stored locally on the device. Standard third-party ad SDKs (such as Start.io) may use the Android Advertising ID under applicable policies.
+          Contact: <a href="mailto:siawshzamani@gmail.com" style="color:#ffe082;">siawshzamani@gmail.com</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      تقویم منار جام • از تمدن ارزشمند غوری‌ها تا ارزش‌های اسلامی • سپاس از همراهی شما مردم عزیز
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var ua = navigator.userAgent || "";
+      var isInApp = /Telegram|WhatsApp|Instagram|FBAN|FBAV|Line|MiuiBrowser/i.test(ua);
+      var alertEl = document.getElementById("inappAlert");
+      var chromeBtn = document.getElementById("openChromeBtn");
+      var copyBtn = document.getElementById("copyUrlBtn");
+
+      if (isInApp && alertEl) {
+        alertEl.classList.add("visible");
+        var cleanUrl = window.location.href.replace(/^https?:\/\//i, "");
+        if (chromeBtn) {
+          chromeBtn.href = "intent://" + cleanUrl + "#Intent;scheme=https;package=com.android.chrome;end";
+        }
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(window.location.href).then(function () {
+              copyBtn.textContent = "کپی شد ✓";
+            });
+          } else {
+            window.prompt("لینک زیر را کپی کنید:", window.location.href);
+          }
+        });
+      }
+
+      var downloadBtn = document.getElementById("downloadBtn");
+      var apkMeta = document.getElementById("apkMeta");
+      var candidates = [
+        "./MinarJamCalendar.apk",
+        "./website/MinarJamCalendar.apk",
+        "../MinarJamCalendar.apk",
+        "./MinarJamCalendar-release.apk"
+      ];
+
+      function formatSizeMB(bytes) {
+        var mb = (bytes / (1024 * 1024)).toFixed(1);
+        return mb.replace(/\d/g, function (d) {
+          return "۰۱۲۳۴۵۶۷۸۹"[Number(d)];
+        });
+      }
+
+      (function probe(index) {
+        if (index >= candidates.length || !window.fetch) return;
+        fetch(candidates[index], { method: "HEAD" })
+          .then(function (res) {
+            if (res.ok) {
+              if (downloadBtn) {
+                downloadBtn.href = candidates[index];
+              }
+              var len = Number(res.headers.get("content-length") || "0");
+              if (len > 100000 && apkMeta) {
+                apkMeta.textContent = "فرمت: APK رسمی اندروید • حجم: " + formatSizeMB(len) + " مگابایت";
+              }
+            } else {
+              probe(index + 1);
+            }
+          })
+          .catch(function () {
+            probe(index + 1);
+          });
+      })(0);
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('./service-worker.js').catch(function(err) {});
+        });
+      }
+
+      // --- LIVE CALENDAR & ADMIN PANEL LOGIC ---
+      var currentYear = 1405;
+      var currentMonthIndex = 9; // Day (approx 1405/10/04)
+      var persianMonths = [
+        "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
+        "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"
+      ];
+
+      var defaultEvents = {
+        9: [
+          { date: "۱ دی", title: "آغاز زمستان و بلندترین شب سال (چله)" },
+          { date: "۱۲ دی", title: "سالروز تاسیس منار جام و گرامیداشت تمدن غوری" },
+          { date: "۲۲ دی", title: "روز بزرگداشت زبان و فرهنگ اسلامی" }
+        ],
+        10: [
+          { date: "۱ بهمن", title: "جشن باستانی سده" },
+          { date: "۱۵ بهمن", title: "رویداد فرهنگی و مذهبی روز وحدت اسلامی" }
+        ]
+      };
+
+      // Load saved admin settings from localStorage if available
+      var savedAdText = localStorage.getItem("minar_ad_text") || "✨ تبلیغ ویژه: از تمدن غوری‌ها تا ارزش‌های اسلامی — تقویم منار جام نسخه ۱.۳ منتشر شد!";
+      var savedAdLink = localStorage.getItem("minar_ad_link") || "";
+      var customEvents = JSON.parse(localStorage.getItem("minar_custom_events") || JSON.stringify(defaultEvents));
+
+      var adBannerContent = document.getElementById("adBannerContent");
+      if (adBannerContent) {
+        if (savedAdLink) {
+          adBannerContent.innerHTML = '<a href="' + savedAdLink + '" target="_blank" style="color: var(--gold); text-decoration: underline;">' + savedAdText + '</a>';
+        } else {
+          adBannerContent.textContent = savedAdText;
+        }
+      }
+
+      function getDaysInPersianMonth(monthIdx) {
+        if (monthIdx >= 0 && monthIdx <= 5) return 31;
+        if (monthIdx >= 6 && monthIdx <= 10) return 30;
+        if (monthIdx === 11) return 29;
+        return 30;
+      }
+
+      function renderCalendar() {
+        var titleEl = document.getElementById("currentMonthTitle");
+        if (titleEl) {
+          titleEl.textContent = persianMonths[currentMonthIndex] + " " + currentYear;
+        }
+
+        var gridEl = document.getElementById("calendarDaysGrid");
+        if (gridEl) {
+          gridEl.innerHTML = "";
+          var totalDays = getDaysInPersianMonth(currentMonthIndex);
+          for (var i = 1; i <= totalDays; i++) {
+            var dayBox = document.createElement("div");
+            dayBox.style.cssText = "background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 4px; font-size: 13px; font-weight: 700; color: #fff; cursor: pointer; transition: all 0.15s ease;";
+            
+            // Highlight today (approx 4 Dey)
+            if (i === 4 && currentMonthIndex === 9) {
+              dayBox.style.background = "rgba(255,213,79,0.28)";
+              dayBox.style.borderColor = "var(--gold)";
+              dayBox.style.color = "var(--gold)";
+            }
+
+            dayBox.textContent = i;
+            dayBox.title = "روز " + i + " " + persianMonths[currentMonthIndex] + " — کلیک برای جزئیات";
+
+            (function(dayNum, monthName) {
+              dayBox.addEventListener("click", function() {
+                var dayEvts = (customEvents[currentMonthIndex] || []).filter(function(e) {
+                  return e.date.indexOf(dayNum + " ") === 0 || e.date.indexOf(dayNum + "‌") === 0 || e.date.includes(dayNum + " " + monthName);
+                });
+                var msg = "📅 روز " + dayNum + " " + monthName + " " + currentYear + "\n\n";
+                if (dayEvts.length > 0) {
+                  msg += "مناسبت‌ها:\n";
+                  dayEvts.forEach(function(ev) {
+                    msg += "• " + ev.title + "\n";
+                  });
+                } else {
+                  msg += "رویداد ثبت‌شده‌ای برای این روز وجود ندارد.\n";
+                }
+                msg += "\n💡 می‌توانید از طریق «پنل مدیریت» (رمز: admin12345) مناسبت یا یادداشت جدید اضافه کنید.";
+                alert(msg);
+              });
+            })(i, persianMonths[currentMonthIndex]);
+
+            gridEl.appendChild(dayBox);
+          }
+        }
+
+        var eventsEl = document.getElementById("eventsListContainer");
+        if (eventsEl) {
+          eventsEl.innerHTML = "";
+          var monthEvts = customEvents[currentMonthIndex] || [];
+          if (monthEvts.length === 0) {
+            eventsEl.innerHTML = "<li style='color:var(--muted);'>رویدادی برای این ماه ثبت نشده است.</li>";
+          } else {
+            monthEvts.forEach(function(ev) {
+              var li = document.createElement("li");
+              li.innerHTML = "<strong style='color:var(--gold);'>" + ev.date + ":</strong> " + ev.title;
+              eventsEl.appendChild(li);
+            });
+          }
+        }
+      }
+
+      var prevBtn = document.getElementById("prevMonthBtn");
+      var nextBtn = document.getElementById("nextMonthBtn");
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function() {
+          currentMonthIndex--;
+          if (currentMonthIndex < 0) { currentMonthIndex = 11; currentYear--; }
+          renderCalendar();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function() {
+          currentMonthIndex++;
+          if (currentMonthIndex > 11) { currentMonthIndex = 0; currentYear++; }
+          renderCalendar();
+        });
+      }
+
+      // Admin Modal Controls
+      var modalOverlay = document.getElementById("adminModalOverlay");
+      var openModalBtn = document.getElementById("openAdminModal");
+      var closeModalBtn = document.getElementById("closeAdminModal");
+      var adminForm = document.getElementById("adminForm");
+      var adminAdText = document.getElementById("adminAdText");
+      var adminAdLink = document.getElementById("adminAdLink");
+      var newEventDate = document.getElementById("newEventDate");
+      var newEventTitle = document.getElementById("newEventTitle");
+      var addNewEventBtn = document.getElementById("addNewEventBtn");
+      var resetAdminBtn = document.getElementById("resetAdminBtn");
+
+      var openAdminDirectBtn = document.getElementById("openAdminDirectBtn");
+      if (openAdminDirectBtn && modalOverlay) {
+        openAdminDirectBtn.addEventListener("click", function() {
+          var pwd = prompt("لطفاً رمز عبور پنل مدیریت را وارد کنید:");
+          if (pwd === "admin12345") {
+            if (adminAdText) adminAdText.value = savedAdText;
+            if (adminAdLink) adminAdLink.value = savedAdLink;
+            modalOverlay.style.display = "flex";
+          } else if (pwd !== null) {
+            alert("رمز عبور اشتباه است! رمز: admin12345");
+          }
+        });
+      }
+
+      if (openModalBtn && modalOverlay) {
+        openModalBtn.addEventListener("click", function() {
+          if (adminAdText) adminAdText.value = savedAdText;
+          if (adminAdLink) adminAdLink.value = savedAdLink;
+          modalOverlay.style.display = "flex";
+        });
+      }
+
+      if (closeModalBtn && modalOverlay) {
+        closeModalBtn.addEventListener("click", function() {
+          modalOverlay.style.display = "none";
+        });
+      }
+
+      if (addNewEventBtn) {
+        addNewEventBtn.addEventListener("click", function() {
+          var dt = newEventDate.value.trim();
+          var ttl = newEventTitle.value.trim();
+          if (!dt || !ttl) {
+            alert("لطفاً تاریخ و عنوان رویداد را وارد کنید.");
+            return;
+          }
+          if (!customEvents[currentMonthIndex]) {
+            customEvents[currentMonthIndex] = [];
+          }
+          customEvents[currentMonthIndex].push({ date: dt, title: ttl });
+          localStorage.setItem("minar_custom_events", JSON.stringify(customEvents));
+          newEventDate.value = "";
+          newEventTitle.value = "";
+          renderCalendar();
+          alert("رویداد جدید با موفقیت ثبت شد!");
+        });
+      }
+
+      if (adminForm) {
+        adminForm.addEventListener("submit", function(e) {
+          e.preventDefault();
+          savedAdText = adminAdText.value.trim() || savedAdText;
+          savedAdLink = adminAdLink.value.trim();
+          localStorage.setItem("minar_ad_text", savedAdText);
+          localStorage.setItem("minar_ad_link", savedAdLink);
+
+          if (adBannerContent) {
+            if (savedAdLink) {
+              adBannerContent.innerHTML = '<a href="' + savedAdLink + '" target="_blank" style="color: var(--gold); text-decoration: underline;">' + savedAdText + '</a>';
+            } else {
+              adBannerContent.textContent = savedAdText;
+            }
+          }
+          modalOverlay.style.display = "none";
+          alert("تغییرات تبلیغات با موفقیت ذخیره شد!");
+        });
+      }
+
+      if (resetAdminBtn) {
+        resetAdminBtn.addEventListener("click", function() {
+          localStorage.removeItem("minar_ad_text");
+          localStorage.removeItem("minar_ad_link");
+          localStorage.removeItem("minar_custom_events");
+          location.reload();
+        });
+      }
+
+      renderCalendar();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Ignore Android build, source, and backup files during Vercel website deployment
+app/
+gradle/
+.github/
+.gradle/
+.build-outputs/
+.aistudio/
+MinarJamCalendar_Source/
+minar_jam_calendar_full_source.zip
+public/assets/
+build.gradle.kts
+settings.gradle.kts
+gradle.properties
+gradlew
+metadata.json
+debug.keystore*
+*.zip
+*.aab
+*.jks
