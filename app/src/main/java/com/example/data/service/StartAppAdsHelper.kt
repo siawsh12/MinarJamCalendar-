@@ -148,25 +148,40 @@ object StartAppAdsHelper {
 
     private fun applySdkInit(context: Context, appId: String) {
         val appCtx = context.applicationContext
-        val localTestMode = isTestMode(appCtx)
-        isSdkReady = false
-        _sdkReadyFlow.value = false
-        StartAppSDK.setTestAdsEnabled(localTestMode)
-        StartAppSDK.setUserConsent(appCtx, "pas", System.currentTimeMillis(), true)
-        StartAppSDK.initParams(appCtx, appId)
-            .setReturnAdsEnabled(false)
-            .setCallback {
-                isSdkReady = true
-                _sdkReadyFlow.value = true
-                StartAppSDK.setTestAdsEnabled(isTestMode(appCtx))
-                preloadInterstitial(appCtx)
+        val initBlock = {
+            try {
+                val localTestMode = isTestMode(appCtx)
+                isSdkReady = false
+                _sdkReadyFlow.value = false
+                StartAppSDK.setTestAdsEnabled(localTestMode)
+                StartAppSDK.setUserConsent(appCtx, "pas", System.currentTimeMillis(), true)
+                StartAppSDK.initParams(appCtx, appId)
+                    .setReturnAdsEnabled(false)
+                    .setCallback {
+                        isSdkReady = true
+                        _sdkReadyFlow.value = true
+                        val currentTest = isTestMode(appCtx)
+                        StartAppSDK.setTestAdsEnabled(currentTest)
+                        StartAppSDK.setUserConsent(appCtx, "pas", System.currentTimeMillis(), true)
+                        preloadInterstitial(appCtx)
+                        triggerBannerReload()
+                    }
+                    .init()
+                isInitialized = true
+                initializedAppId = appId
+                _initializedFlow.value = true
+                val modeLabel = if (localTestMode) "حالت تست آزمایشی (Test Ads)" else "حالت تجاری واقعی"
+                _lastSdkStatusFlow.value = "SDK آماده شد (App ID: $appId • $modeLabel)"
+            } catch (e: Exception) {
+                Log.e(TAG, "Error in applySdkInit: ${e.message}", e)
+                _lastSdkStatusFlow.value = "خطای راه‌اندازی Start.io: ${e.message}"
             }
-            .init()
-        isInitialized = true
-        initializedAppId = appId
-        _initializedFlow.value = true
-        val modeLabel = if (localTestMode) "حالت تست آزمایشی (Test Ads)" else "حالت تجاری واقعی"
-        _lastSdkStatusFlow.value = "SDK آماده شد (App ID: $appId • $modeLabel)"
+        }
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) {
+            initBlock()
+        } else {
+            android.os.Handler(android.os.Looper.getMainLooper()).post { initBlock() }
+        }
     }
 
     fun setAppId(context: Context, appId: String) {

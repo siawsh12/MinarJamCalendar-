@@ -29,6 +29,7 @@ import com.startapp.sdk.ads.banner.Banner
 import com.startapp.sdk.ads.banner.BannerListener
 import com.startapp.sdk.adsbase.StartAppSDK
 import com.startapp.sdk.adsbase.model.AdPreferences
+import kotlinx.coroutines.delay
 
 private const val TAG = "StartAppBannerAd"
 
@@ -42,8 +43,9 @@ fun StartAppBannerAd(
     val appId by StartAppAdsHelper.appIdFlow.collectAsState()
     val isTestMode by StartAppAdsHelper.testModeFlow.collectAsState()
     val reloadTrigger by StartAppAdsHelper.bannerReloadTrigger.collectAsState()
+    val isSdkReady by StartAppAdsHelper.sdkReadyFlow.collectAsState()
 
-    var isLoaded by remember(appId, isTestMode, reloadTrigger) { mutableStateOf(false) }
+    var allowFallbackLoad by remember(appId, reloadTrigger) { mutableStateOf(false) }
 
     LaunchedEffect(isEnabled) {
         if (!isEnabled) {
@@ -51,7 +53,20 @@ fun StartAppBannerAd(
         }
     }
 
+    // Wait for Start.io async initParams callback, with a 4s fallback so slow networks never stall forever
+    LaunchedEffect(appId, reloadTrigger, isSdkReady) {
+        if (!isSdkReady && !allowFallbackLoad) {
+            delay(4000)
+            allowFallbackLoad = true
+        }
+    }
+
     if (!isEnabled) {
+        return
+    }
+
+    val shouldMountBanner = isSdkReady || allowFallbackLoad
+    if (!shouldMountBanner) {
         return
     }
 
@@ -81,13 +96,17 @@ fun StartAppBannerAd(
 
                     val container = FrameLayout(ctx).apply {
                         layoutParams = ViewGroup.LayoutParams(widthPx, heightPx)
+                        // Force LTR so Start.io HTML5/MRAID creatives never clip or offset in RTL locales
+                        layoutDirection = View.LAYOUT_DIRECTION_LTR
                         isClickable = true
                         isFocusable = true
                         descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
                     }
 
-                    container.post {
-                        if (!container.isAttachedToWindow) return@post
+                    var hasLoadedOnce = false
+                    fun loadBannerIfNeeded() {
+                        if (hasLoadedOnce || !container.isAttachedToWindow) return
+                        hasLoadedOnce = true
                         try {
                             val targetContext = activity ?: ctx
                             val localTest = StartAppAdsHelper.isTestMode(ctx)
@@ -99,7 +118,6 @@ fun StartAppBannerAd(
                             var bannerRef: Banner? = null
                             val banner = Banner(targetContext, adPreferences, object : BannerListener {
                                 override fun onReceiveAd(bannerView: View?) {
-                                    isLoaded = true
                                     bannerRef?.visibility = View.VISIBLE
                                     bannerRef?.showBanner()
                                     bannerRef?.requestLayout()
@@ -110,7 +128,6 @@ fun StartAppBannerAd(
                                 }
 
                                 override fun onFailedToReceiveAd(bannerView: View?) {
-                                    isLoaded = false
                                     val sdkError = try {
                                         (bannerView as? Banner)?.errorMessage ?: bannerRef?.errorMessage
                                     } catch (_: Exception) {
@@ -133,6 +150,9 @@ fun StartAppBannerAd(
                                 }
                             }).apply {
                                 visibility = View.VISIBLE
+                                layoutDirection = View.LAYOUT_DIRECTION_LTR
+                                minimumWidth = widthPx
+                                minimumHeight = bannerHeightPx
                                 isClickable = true
                                 isFocusable = true
                             }
@@ -157,7 +177,24 @@ fun StartAppBannerAd(
                         }
                     }
 
+                    container.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+                        override fun onViewAttachedToWindow(v: View) {
+                            container.post { loadBannerIfNeeded() }
+                        }
+
+                        override fun onViewDetachedFromWindow(v: View) {
+                            // No-op; cleanup handled in onRelease
+                        }
+                    })
+                    container.post { loadBannerIfNeeded() }
+
                     container
+                },
+                onRelease = { container ->
+                    try {
+                        container.removeAllViews()
+                    } catch (_: Exception) {
+                    }
                 }
             )
         }

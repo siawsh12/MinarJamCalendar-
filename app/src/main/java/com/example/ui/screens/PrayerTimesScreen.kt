@@ -1243,7 +1243,14 @@ fun StartIoAdBannerCard(
             Spacer(modifier = Modifier.height(8.dp))
 
             val reloadTrigger by com.example.data.service.StartAppAdsHelper.bannerReloadTrigger.collectAsState()
-            var bannerFailed by remember(appId, reloadTrigger) { mutableStateOf(false) }
+            val isSdkReady by com.example.data.service.StartAppAdsHelper.sdkReadyFlow.collectAsState()
+            var bannerFailed by remember(appId, reloadTrigger, isSdkReady) { mutableStateOf(false) }
+            androidx.compose.runtime.LaunchedEffect(bannerFailed) {
+                if (bannerFailed) {
+                    kotlinx.coroutines.delay(15_000L)
+                    bannerFailed = false
+                }
+            }
             if (!bannerFailed) {
                 com.example.ui.components.StartAppBannerAd(
                     modifier = Modifier.fillMaxWidth(),

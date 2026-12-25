@@ -86,6 +86,7 @@ fun SmartAdBanner(
     val startAppEnabled by StartAppAdsHelper.bannerEnabledFlow.collectAsState()
     val startAppId by StartAppAdsHelper.appIdFlow.collectAsState()
     val reloadTrigger by StartAppAdsHelper.bannerReloadTrigger.collectAsState()
+    val isSdkReady by StartAppAdsHelper.sdkReadyFlow.collectAsState()
     val adMobEnabled by AdMobHelper.enabledFlow.collectAsState()
     val localAdEnabled by com.example.data.service.LocalAdHelper.enabledFlow.collectAsState()
 
@@ -97,21 +98,21 @@ fun SmartAdBanner(
     var adMobFailed by remember(effectiveAdMob) { mutableStateOf(false) }
     var retryCount by remember(startAppEnabled, startAppId) { mutableStateOf(0) }
 
-    // External reload triggers (e.g. internet regained, App ID synced, or Admin retry)
-    LaunchedEffect(reloadTrigger) {
-        if (reloadTrigger > 0) {
+    // External reload triggers (e.g. internet regained, App ID synced, SDK init ready, or Admin retry)
+    LaunchedEffect(reloadTrigger, isSdkReady) {
+        if (reloadTrigger > 0 || isSdkReady) {
             startAppFailed = false
         }
     }
 
-    // Automatic retry loop with backoff (15s, 35s, 60s, then periodic 120s checks while online)
+    // Automatic retry loop with faster recovery backoff (8s, 15s, 30s, then 60s while online)
     LaunchedEffect(startAppEnabled, startAppFailed, retryCount, startAppId) {
         if (startAppEnabled && startAppFailed) {
             val waitMs = when (retryCount) {
-                0 -> 15_000L
-                1 -> 35_000L
-                2 -> 60_000L
-                else -> 120_000L
+                0 -> 8_000L
+                1 -> 15_000L
+                2 -> 30_000L
+                else -> 60_000L
             }
             delay(waitMs)
             if (ServerSyncService.isNetworkConnected(context)) {
