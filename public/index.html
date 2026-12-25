@@ -577,6 +577,9 @@
       </section>
 
       <div class="action-row">
+        <a class="btn-secondary" href="./calendar.html" style="background: rgba(255,213,79,0.16); border-color: rgba(255,213,79,0.55); color: var(--gold);">
+          📅 تقویم آنلاین (صفحه مجزا)
+        </a>
         <a class="btn-secondary" href="https://wa.me/93764168473" target="_blank" rel="noopener">
           واتساپ پشتیبانی: 0764168473
         </a>
@@ -615,8 +618,13 @@
 
       <section class="card-box" style="margin-top: 20px; border-color: rgba(255,213,79,0.45); background: linear-gradient(135deg, rgba(14,42,42,0.95), rgba(9,27,27,0.95));">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-          <h2 style="margin:0; font-size:18px; color:var(--gold);">تقویم آنلاین، مناسبت‌ها و شمارش روزها</h2>
-          <button id="openAdminModal" class="btn-mini" style="background: rgba(255,213,79,0.2); border: 1px solid var(--gold); color: var(--gold); cursor: pointer; display: none;">⚙️ پنل مدیریت</button>
+          <h2 style="margin:0; font-size:18px; color:var(--gold);">
+            <a href="./calendar.html" style="color:var(--gold); text-decoration:none;">تقویم آنلاین، مناسبت‌ها و شمارش روزها ↗</a>
+          </h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <a href="./calendar.html" class="btn-mini" style="text-decoration:none;">باز کردن صفحه مجزای تقویم ↗</a>
+            <button id="openAdminModal" class="btn-mini" style="background: rgba(255,213,79,0.2); border: 1px solid var(--gold); color: var(--gold); cursor: pointer; display: none;">⚙️ پنل مدیریت</button>
+          </div>
         </div>
 
         <div id="dynamicAdBanner" style="background: linear-gradient(135deg, rgba(255,213,79,0.18), rgba(77,182,172,0.18)); border: 1px dashed var(--gold); border-radius: 14px; padding: 12px; margin-bottom: 16px; text-align: center;">
@@ -625,17 +633,33 @@
           </div>
         </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.25); padding: 10px 14px; border-radius: 12px; margin-bottom: 14px;">
-          <button id="prevMonthBtn" class="btn-mini btn-mini-ghost">❮ ماه قبل</button>
-          <div id="currentMonthTitle" style="font-size: 16px; font-weight: 800; color: var(--gold);">چهارم دی ۱۴۰۵</div>
-          <button id="nextMonthBtn" class="btn-mini btn-mini-ghost">ماه بعد ❯</button>
+        <div id="todayTripleDate" style="background: rgba(255,213,79,0.08); border: 1px solid rgba(255,213,79,0.28); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px; color: var(--text); text-align: center;">
+          در حال بارگذاری تاریخ امروز...
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: rgba(0,0,0,0.25); padding: 10px 14px; border-radius: 12px; margin-bottom: 14px;">
+          <button id="prevMonthBtn" type="button" class="btn-mini btn-mini-ghost">❮ ماه قبل</button>
+          <div style="text-align: center;">
+            <div id="currentMonthTitle" style="font-size: 16px; font-weight: 800; color: var(--gold);">—</div>
+            <div id="currentGregorianSpan" style="font-size: 11.5px; color: var(--muted);">—</div>
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <button id="goTodayBtn" type="button" class="btn-mini" style="background: rgba(77,182,172,0.24); border: 1px solid var(--emerald); color: #d5f7f3;">امروز</button>
+            <button id="nextMonthBtn" type="button" class="btn-mini btn-mini-ghost">ماه بعد ❯</button>
+          </div>
         </div>
 
         <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; font-size: 12px; font-weight: 700; color: var(--emerald); margin-bottom: 8px;">
-          <div>ش</div><div>ی</div><div>د</div><div>س</div><div>چ</div><div>پ</div><div>ج</div>
+          <div>ش</div><div>ی</div><div>د</div><div>س</div><div>چ</div><div>پ</div><div style="color:#ff8a80;">ج</div>
         </div>
-        <div id="calendarDaysGrid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; min-height: 200px;">
+        <div id="calendarDaysGrid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; min-height: 210px;">
           <!-- Dynamically filled by JS -->
+        </div>
+
+        <div id="selectedDayPanel" style="margin-top: 14px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,213,79,0.32); border-radius: 14px; padding: 12px 14px; font-size: 13px;">
+          <div id="selectedDayTitle" style="color: var(--gold); font-weight: 800; margin-bottom: 4px;">روی یک روز کلیک کنید</div>
+          <div id="selectedDaySub" style="color: var(--muted); font-size: 12.5px;"></div>
+          <ul id="selectedDayEvents" style="margin: 8px 0 0; padding-right: 18px; color: var(--text); font-size: 12.5px;"></ul>
         </div>
 
         <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1);">
@@ -668,7 +692,7 @@
             <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px;">
               <label style="display: block; margin-bottom: 4px; color: var(--gold); font-weight: 700;">افزودن مناسبت یا رویداد جدید:</label>
               <div style="display: flex; gap: 8px; margin-bottom: 6px;">
-                <input type="text" id="newEventDate" placeholder="مثلاً: ۱۵ دی" style="flex:1; padding: 8px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,213,79,0.3); color:#fff; font-family:inherit;" />
+                <input type="text" id="newEventDate" placeholder="مثلاً: ۱۵ جدی" style="flex:1; padding: 8px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,213,79,0.3); color:#fff; font-family:inherit;" />
                 <input type="text" id="newEventTitle" placeholder="عنوان مناسبت" style="flex:2; padding: 8px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,213,79,0.3); color:#fff; font-family:inherit;" />
               </div>
               <button type="button" id="addNewEventBtn" class="btn-mini" style="width:100%; justify-content:center;">➕ ثبت رویداد جدید</button>
@@ -771,11 +795,29 @@
         "./MinarJamCalendar-release.apk"
       ];
 
-      function formatSizeMB(bytes) {
-        var mb = (bytes / (1024 * 1024)).toFixed(1);
-        return mb.replace(/\d/g, function (d) {
+      function toFaDigits(value) {
+        return String(value).replace(/\d/g, function (d) {
           return "۰۱۲۳۴۵۶۷۸۹"[Number(d)];
         });
+      }
+
+      function formatSizeMB(bytes) {
+        return toFaDigits((bytes / (1024 * 1024)).toFixed(1));
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeUrl(url) {
+        var trimmed = String(url || "").trim();
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return "";
       }
 
       (function probe(index) {
@@ -800,94 +842,286 @@
       })(0);
 
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', function() {
-          navigator.serviceWorker.register('./service-worker.js').catch(function(err) {});
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./service-worker.js').catch(function () {});
         });
       }
 
+      // --- ACCURATE JALALI <-> GREGORIAN CONVERSION (Borkowski algorithm) ---
+      var breaks = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+
+      function div(a, b) { return ~~(a / b); }
+      function mod(a, b) { return a - ~~(a / b) * b; }
+
+      function jalCal(jy) {
+        var bl = breaks.length, gy = jy + 621, leapJ = -14, jp = breaks[0], jm, jump, leap, leapG, march, n, i;
+        for (i = 1; i < bl; i += 1) {
+          jm = breaks[i];
+          jump = jm - jp;
+          if (jy < jm) break;
+          leapJ = leapJ + div(jump, 33) * 8 + div(mod(jump, 33), 4);
+          jp = jm;
+        }
+        n = jy - jp;
+        leapJ = leapJ + div(n, 33) * 8 + div(mod(n, 33) + 3, 4);
+        if (mod(jump, 33) === 4 && jump - n === 4) leapJ += 1;
+        leapG = div(gy, 4) - div((div(gy, 100) + 1) * 3, 4) - 150;
+        march = 20 + leapJ - leapG;
+        if (jump - n < 6) n = n - jump + div(jump + 4, 33) * 33;
+        leap = mod(mod(n + 1, 33) - 1, 4);
+        if (leap === -1) leap = 4;
+        return { leap: leap, gy: gy, march: march };
+      }
+
+      function isLeapJalali(jy) {
+        return jalCal(jy).leap === 0;
+      }
+
+      function g2d(gy, gm, gd) {
+        var d = div((gy + div(gm - 8, 6) + 100100) * 1461, 4)
+          + div(153 * mod(gm + 9, 12) + 2, 5)
+          + gd - 34840408;
+        d = d - div(div(gy + 100100 + div(gm - 8, 6), 100) * 3, 4) + 752;
+        return d;
+      }
+
+      function d2g(jdn) {
+        var j = 4 * jdn + 139361631;
+        j = j + div(div(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+        var i = div(mod(j, 1461), 4) * 5 + 308;
+        var gd = div(mod(i, 153), 5) + 1;
+        var gm = mod(div(i, 153), 12) + 1;
+        var gy = div(j, 1461) - 100100 + div(8 - gm, 6);
+        return { gy: gy, gm: gm, gd: gd };
+      }
+
+      function j2d(jy, jm, jd) {
+        var r = jalCal(jy);
+        return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - div(jm, 7) * (jm - 7) + jd - 1;
+      }
+
+      function d2j(jdn) {
+        var g = d2g(jdn);
+        var jy = g.gy - 621;
+        var r = jalCal(jy);
+        var jdn1f = g2d(g.gy, 3, r.march);
+        var jd, jm, k = jdn - jdn1f;
+        if (k >= 0) {
+          if (k <= 185) {
+            jm = 1 + div(k, 31);
+            jd = mod(k, 31) + 1;
+            return { jy: jy, jm: jm, jd: jd };
+          } else {
+            k -= 186;
+          }
+        } else {
+          jy -= 1;
+          k += 179;
+          if (r.leap === 1) k += 1;
+        }
+        jm = 7 + div(k, 30);
+        jd = mod(k, 30) + 1;
+        return { jy: jy, jm: jm, jd: jd };
+      }
+
+      function toJalali(date) {
+        return d2j(g2d(date.getFullYear(), date.getMonth() + 1, date.getDate()));
+      }
+
+      function jalaliToDate(jy, jm, jd) {
+        var g = d2g(j2d(jy, jm, jd));
+        return new Date(g.gy, g.gm - 1, g.gd);
+      }
+
+      function getDaysInPersianMonth(jy, monthIdx) {
+        if (monthIdx >= 0 && monthIdx <= 5) return 31;
+        if (monthIdx >= 6 && monthIdx <= 10) return 30;
+        return isLeapJalali(jy) ? 30 : 29;
+      }
+
+      function formatHijri(date) {
+        try {
+          return new Intl.DateTimeFormat("fa-AF-u-ca-islamic-umalqura", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          }).format(date);
+        } catch (e) {
+          try {
+            return new Intl.DateTimeFormat("ar-SA-u-ca-islamic", {
+              day: "numeric",
+              month: "long",
+              year: "numeric"
+            }).format(date);
+          } catch (err) {
+            return "";
+          }
+        }
+      }
+
+      function formatGregorian(date) {
+        try {
+          return new Intl.DateTimeFormat("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          }).format(date);
+        } catch (e) {
+          return date.toDateString();
+        }
+      }
+
       // --- LIVE CALENDAR & ADMIN PANEL LOGIC ---
-      var currentYear = 1405;
-      var currentMonthIndex = 9; // Day (approx 1405/10/04)
+      var afghanMonths = [
+        "حمل", "ثور", "جوزا", "سرطان", "اسد", "سنبله",
+        "میزان", "عقرب", "قوس", "جدی", "دلو", "حوت"
+      ];
       var persianMonths = [
         "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
         "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"
       ];
+      var weekDaysFa = ["یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه", "شنبه"];
+
+      var now = new Date();
+      var todayJ = toJalali(now);
+      var currentYear = todayJ.jy;
+      var currentMonthIndex = todayJ.jm - 1;
+      var selectedDay = { jy: todayJ.jy, jm: todayJ.jm, jd: todayJ.jd };
 
       var defaultEvents = {
+        0: [{ date: "۱ حمل", title: "نوروز و آغاز سال جدید هجری شمسی" }],
         9: [
-          { date: "۱ دی", title: "آغاز زمستان و بلندترین شب سال (چله)" },
-          { date: "۱۲ دی", title: "سالروز تاسیس منار جام و گرامیداشت تمدن غوری" },
-          { date: "۲۲ دی", title: "روز بزرگداشت زبان و فرهنگ اسلامی" }
+          { date: "۱ جدی", title: "آغاز فصل زمستان (شب یلدا / چله)" },
+          { date: "۱۲ جدی", title: "گرامیداشت میراث منار جام و تمدن غوری" }
         ],
         10: [
-          { date: "۱ بهمن", title: "جشن باستانی سده" },
-          { date: "۱۵ بهمن", title: "رویداد فرهنگی و مذهبی روز وحدت اسلامی" }
+          { date: "۱۰ دلو", title: "جشن باستانی سده" }
         ]
       };
 
-      // Load saved admin settings from localStorage if available
       var savedAdText = localStorage.getItem("minar_ad_text") || "✨ تبلیغ ویژه: از تمدن غوری‌ها تا ارزش‌های اسلامی — تقویم منار جام نسخه ۱.۳ منتشر شد!";
-      var savedAdLink = localStorage.getItem("minar_ad_link") || "";
-      var customEvents = JSON.parse(localStorage.getItem("minar_custom_events") || JSON.stringify(defaultEvents));
+      var savedAdLink = safeUrl(localStorage.getItem("minar_ad_link") || "");
+      var customEvents = defaultEvents;
+      try {
+        var parsedEvents = JSON.parse(localStorage.getItem("minar_custom_events") || "null");
+        if (parsedEvents && typeof parsedEvents === "object") customEvents = parsedEvents;
+      } catch (e) {}
 
-      var adBannerContent = document.getElementById("adBannerContent");
-      if (adBannerContent) {
+      function renderAdBanner() {
+        var adBannerContent = document.getElementById("adBannerContent");
+        if (!adBannerContent) return;
         if (savedAdLink) {
-          adBannerContent.innerHTML = '<a href="' + savedAdLink + '" target="_blank" style="color: var(--gold); text-decoration: underline;">' + savedAdText + '</a>';
+          adBannerContent.innerHTML = '<a href="' + escapeHtml(savedAdLink) + '" target="_blank" rel="noopener noreferrer" style="color: var(--gold); text-decoration: underline;">' + escapeHtml(savedAdText) + '</a>';
         } else {
           adBannerContent.textContent = savedAdText;
         }
       }
 
-      function getDaysInPersianMonth(monthIdx) {
-        if (monthIdx >= 0 && monthIdx <= 5) return 31;
-        if (monthIdx >= 6 && monthIdx <= 10) return 30;
-        if (monthIdx === 11) return 29;
-        return 30;
+      function renderTodayHeader() {
+        var todayEl = document.getElementById("todayTripleDate");
+        if (!todayEl) return;
+        var shamsi = weekDaysFa[now.getDay()] + "، " + toFaDigits(todayJ.jd) + " " + afghanMonths[todayJ.jm - 1] + " (" + persianMonths[todayJ.jm - 1] + ") " + toFaDigits(todayJ.jy);
+        var hijri = formatHijri(now);
+        var greg = formatGregorian(now);
+        todayEl.innerHTML =
+          '<strong style="color:var(--gold);">امروز:</strong> ' + escapeHtml(shamsi) +
+          (hijri ? ' <span style="opacity:0.6;">•</span> ' + escapeHtml(hijri) : '') +
+          ' <span style="opacity:0.6;">•</span> <span dir="ltr">' + escapeHtml(greg) + '</span>';
+      }
+
+      function getEventsForDay(monthIdx, dayNum) {
+        var faDay = toFaDigits(dayNum);
+        var afMonth = afghanMonths[monthIdx];
+        var irMonth = persianMonths[monthIdx];
+        return (customEvents[monthIdx] || []).filter(function (e) {
+          var d = String(e.date || "").trim();
+          var m = d.match(/^([۰-۹0-9]+)/);
+          if (!m) return false;
+          var normalized = m[1].replace(/[۰-۹]/g, function (c) { return String("۰۱۲۳۴۵۶۷۸۹".indexOf(c)); });
+          return Number(normalized) === dayNum && (d.indexOf(afMonth) !== -1 || d.indexOf(irMonth) !== -1 || d.split(/\s+/).length >= 1);
+        });
+      }
+
+      function renderSelectedDayPanel() {
+        var titleEl = document.getElementById("selectedDayTitle");
+        var subEl = document.getElementById("selectedDaySub");
+        var listEl = document.getElementById("selectedDayEvents");
+        if (!titleEl || !subEl || !listEl) return;
+
+        var gDate = jalaliToDate(selectedDay.jy, selectedDay.jm, selectedDay.jd);
+        var mIdx = selectedDay.jm - 1;
+        titleEl.textContent = weekDaysFa[gDate.getDay()] + "، " + toFaDigits(selectedDay.jd) + " " + afghanMonths[mIdx] + " (" + persianMonths[mIdx] + ") " + toFaDigits(selectedDay.jy);
+        var hijri = formatHijri(gDate);
+        subEl.innerHTML = (hijri ? escapeHtml(hijri) + ' • ' : '') + '<span dir="ltr">' + escapeHtml(formatGregorian(gDate)) + '</span>';
+
+        var dayEvts = getEventsForDay(mIdx, selectedDay.jd);
+        listEl.innerHTML = "";
+        if (dayEvts.length === 0) {
+          listEl.innerHTML = '<li style="color:var(--muted);">رویدادی برای این روز ثبت نشده است.</li>';
+        } else {
+          dayEvts.forEach(function (ev) {
+            var li = document.createElement("li");
+            li.textContent = ev.title;
+            listEl.appendChild(li);
+          });
+        }
       }
 
       function renderCalendar() {
         var titleEl = document.getElementById("currentMonthTitle");
         if (titleEl) {
-          titleEl.textContent = persianMonths[currentMonthIndex] + " " + currentYear;
+          titleEl.textContent = afghanMonths[currentMonthIndex] + " / " + persianMonths[currentMonthIndex] + " " + toFaDigits(currentYear);
+        }
+
+        var totalDays = getDaysInPersianMonth(currentYear, currentMonthIndex);
+        var firstDayDate = jalaliToDate(currentYear, currentMonthIndex + 1, 1);
+        var lastDayDate = jalaliToDate(currentYear, currentMonthIndex + 1, totalDays);
+
+        var spanEl = document.getElementById("currentGregorianSpan");
+        if (spanEl) {
+          var firstG = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric" }).format(firstDayDate);
+          var lastG = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric" }).format(lastDayDate);
+          spanEl.textContent = firstG === lastG ? firstG : (firstG + " – " + lastG);
         }
 
         var gridEl = document.getElementById("calendarDaysGrid");
         if (gridEl) {
           gridEl.innerHTML = "";
-          var totalDays = getDaysInPersianMonth(currentMonthIndex);
+          // Saturday = 0, Sunday = 1, ..., Friday = 6
+          var startOffset = (firstDayDate.getDay() + 1) % 7;
+          for (var b = 0; b < startOffset; b++) {
+            var empty = document.createElement("div");
+            gridEl.appendChild(empty);
+          }
+
           for (var i = 1; i <= totalDays; i++) {
-            var dayBox = document.createElement("div");
-            dayBox.style.cssText = "background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 4px; font-size: 13px; font-weight: 700; color: #fff; cursor: pointer; transition: all 0.15s ease;";
-            
-            // Highlight today (approx 4 Dey)
-            if (i === 4 && currentMonthIndex === 9) {
-              dayBox.style.background = "rgba(255,213,79,0.28)";
-              dayBox.style.borderColor = "var(--gold)";
-              dayBox.style.color = "var(--gold)";
-            }
+            var dDate = jalaliToDate(currentYear, currentMonthIndex + 1, i);
+            var isFriday = dDate.getDay() === 5;
+            var isToday = (currentYear === todayJ.jy && currentMonthIndex + 1 === todayJ.jm && i === todayJ.jd);
+            var isSelected = (currentYear === selectedDay.jy && currentMonthIndex + 1 === selectedDay.jm && i === selectedDay.jd);
+            var hasEvents = getEventsForDay(currentMonthIndex, i).length > 0;
 
-            dayBox.textContent = i;
-            dayBox.title = "روز " + i + " " + persianMonths[currentMonthIndex] + " — کلیک برای جزئیات";
+            var dayBox = document.createElement("button");
+            dayBox.type = "button";
+            dayBox.style.cssText =
+              "background: " + (isSelected ? "rgba(255,213,79,0.28)" : isToday ? "rgba(77,182,172,0.22)" : "rgba(255,255,255,0.045)") + ";" +
+              "border: 1px solid " + (isSelected ? "var(--gold)" : isToday ? "var(--emerald)" : "rgba(255,255,255,0.09)") + ";" +
+              "border-radius: 10px; padding: 8px 2px; font-size: 13px; font-weight: 700; font-family: inherit;" +
+              "color: " + (isFriday ? "#ff8a80" : isSelected ? "var(--gold)" : "#fff") + ";" +
+              "cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 48px;";
 
-            (function(dayNum, monthName) {
-              dayBox.addEventListener("click", function() {
-                var dayEvts = (customEvents[currentMonthIndex] || []).filter(function(e) {
-                  return e.date.indexOf(dayNum + " ") === 0 || e.date.indexOf(dayNum + "‌") === 0 || e.date.includes(dayNum + " " + monthName);
-                });
-                var msg = "📅 روز " + dayNum + " " + monthName + " " + currentYear + "\n\n";
-                if (dayEvts.length > 0) {
-                  msg += "مناسبت‌ها:\n";
-                  dayEvts.forEach(function(ev) {
-                    msg += "• " + ev.title + "\n";
-                  });
-                } else {
-                  msg += "رویداد ثبت‌شده‌ای برای این روز وجود ندارد.\n";
-                }
-                msg += "\n💡 می‌توانید از طریق «پنل مدیریت» (رمز: admin12345) مناسبت یا یادداشت جدید اضافه کنید.";
-                alert(msg);
+            dayBox.innerHTML =
+              '<span>' + toFaDigits(i) + '</span>' +
+              '<span style="font-size:10px; opacity:0.65; font-weight:400;">' + dDate.getDate() + (hasEvents ? ' •' : '') + '</span>';
+            dayBox.setAttribute("aria-label", toFaDigits(i) + " " + afghanMonths[currentMonthIndex] + " " + toFaDigits(currentYear));
+
+            (function (dayNum) {
+              dayBox.addEventListener("click", function () {
+                selectedDay = { jy: currentYear, jm: currentMonthIndex + 1, jd: dayNum };
+                renderCalendar();
+                renderSelectedDayPanel();
               });
-            })(i, persianMonths[currentMonthIndex]);
+            })(i);
 
             gridEl.appendChild(dayBox);
           }
@@ -900,9 +1134,13 @@
           if (monthEvts.length === 0) {
             eventsEl.innerHTML = "<li style='color:var(--muted);'>رویدادی برای این ماه ثبت نشده است.</li>";
           } else {
-            monthEvts.forEach(function(ev) {
+            monthEvts.forEach(function (ev) {
               var li = document.createElement("li");
-              li.innerHTML = "<strong style='color:var(--gold);'>" + ev.date + ":</strong> " + ev.title;
+              var strong = document.createElement("strong");
+              strong.style.color = "var(--gold)";
+              strong.textContent = ev.date + ": ";
+              li.appendChild(strong);
+              li.appendChild(document.createTextNode(ev.title));
               eventsEl.appendChild(li);
             });
           }
@@ -911,18 +1149,28 @@
 
       var prevBtn = document.getElementById("prevMonthBtn");
       var nextBtn = document.getElementById("nextMonthBtn");
+      var goTodayBtn = document.getElementById("goTodayBtn");
       if (prevBtn) {
-        prevBtn.addEventListener("click", function() {
+        prevBtn.addEventListener("click", function () {
           currentMonthIndex--;
           if (currentMonthIndex < 0) { currentMonthIndex = 11; currentYear--; }
           renderCalendar();
         });
       }
       if (nextBtn) {
-        nextBtn.addEventListener("click", function() {
+        nextBtn.addEventListener("click", function () {
           currentMonthIndex++;
           if (currentMonthIndex > 11) { currentMonthIndex = 0; currentYear++; }
           renderCalendar();
+        });
+      }
+      if (goTodayBtn) {
+        goTodayBtn.addEventListener("click", function () {
+          currentYear = todayJ.jy;
+          currentMonthIndex = todayJ.jm - 1;
+          selectedDay = { jy: todayJ.jy, jm: todayJ.jm, jd: todayJ.jd };
+          renderCalendar();
+          renderSelectedDayPanel();
         });
       }
 
@@ -940,20 +1188,20 @@
 
       var openAdminDirectBtn = document.getElementById("openAdminDirectBtn");
       if (openAdminDirectBtn && modalOverlay) {
-        openAdminDirectBtn.addEventListener("click", function() {
+        openAdminDirectBtn.addEventListener("click", function () {
           var pwd = prompt("لطفاً رمز عبور پنل مدیریت را وارد کنید:");
           if (pwd === "admin12345") {
             if (adminAdText) adminAdText.value = savedAdText;
             if (adminAdLink) adminAdLink.value = savedAdLink;
             modalOverlay.style.display = "flex";
           } else if (pwd !== null) {
-            alert("رمز عبور اشتباه است! رمز: admin12345");
+            alert("رمز عبور اشتباه است.");
           }
         });
       }
 
       if (openModalBtn && modalOverlay) {
-        openModalBtn.addEventListener("click", function() {
+        openModalBtn.addEventListener("click", function () {
           if (adminAdText) adminAdText.value = savedAdText;
           if (adminAdLink) adminAdLink.value = savedAdLink;
           modalOverlay.style.display = "flex";
@@ -961,13 +1209,13 @@
       }
 
       if (closeModalBtn && modalOverlay) {
-        closeModalBtn.addEventListener("click", function() {
+        closeModalBtn.addEventListener("click", function () {
           modalOverlay.style.display = "none";
         });
       }
 
       if (addNewEventBtn) {
-        addNewEventBtn.addEventListener("click", function() {
+        addNewEventBtn.addEventListener("click", function () {
           var dt = newEventDate.value.trim();
           var ttl = newEventTitle.value.trim();
           if (!dt || !ttl) {
@@ -982,32 +1230,26 @@
           newEventDate.value = "";
           newEventTitle.value = "";
           renderCalendar();
+          renderSelectedDayPanel();
           alert("رویداد جدید با موفقیت ثبت شد!");
         });
       }
 
       if (adminForm) {
-        adminForm.addEventListener("submit", function(e) {
+        adminForm.addEventListener("submit", function (e) {
           e.preventDefault();
           savedAdText = adminAdText.value.trim() || savedAdText;
-          savedAdLink = adminAdLink.value.trim();
+          savedAdLink = safeUrl(adminAdLink.value.trim());
           localStorage.setItem("minar_ad_text", savedAdText);
           localStorage.setItem("minar_ad_link", savedAdLink);
-
-          if (adBannerContent) {
-            if (savedAdLink) {
-              adBannerContent.innerHTML = '<a href="' + savedAdLink + '" target="_blank" style="color: var(--gold); text-decoration: underline;">' + savedAdText + '</a>';
-            } else {
-              adBannerContent.textContent = savedAdText;
-            }
-          }
+          renderAdBanner();
           modalOverlay.style.display = "none";
           alert("تغییرات تبلیغات با موفقیت ذخیره شد!");
         });
       }
 
       if (resetAdminBtn) {
-        resetAdminBtn.addEventListener("click", function() {
+        resetAdminBtn.addEventListener("click", function () {
           localStorage.removeItem("minar_ad_text");
           localStorage.removeItem("minar_ad_link");
           localStorage.removeItem("minar_custom_events");
@@ -1015,7 +1257,10 @@
         });
       }
 
+      renderAdBanner();
+      renderTodayHeader();
       renderCalendar();
+      renderSelectedDayPanel();
     })();
   </script>
 </body>
