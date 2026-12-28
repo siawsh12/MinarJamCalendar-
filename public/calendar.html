@@ -342,6 +342,7 @@
       .top-ornament { margin: -18px -13px 16px; }
     }
   </style>
+  <link rel="stylesheet" href="./ads-styles.css" />
 </head>
 <body>
   <div class="container">
@@ -442,6 +443,33 @@
             <button id="btnGregToShamsi" type="button" class="btn-mini btn-emerald" style="width:100%; margin-top:8px;">تبدیل به شمسی و قمری</button>
             <div id="resGregToShamsi" class="converter-result">—</div>
           </div>
+        </div>
+      </section>
+
+      <section id="adsHubSection" class="ads-hub-section" aria-label="بخش تبلیغات محلی و بین‌المللی">
+        <div class="ads-hub-header">
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h2>📢 جایگاه تبلیغات محلی و بین‌المللی</h2>
+            <span id="localAdFormatBadge" class="ads-format-badge">تبلیغ محلی • بنری</span>
+          </div>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span id="adsHubClickCount" class="ads-click-stat">کلیک‌های ثبت‌شده: ۰</span>
+            <button id="openAdsHubAdminBtn" type="button" class="btn-mini btn-ghost" style="cursor:pointer;">⚙️ مدیریت تبلیغات</button>
+          </div>
+        </div>
+
+        <div id="localAdShowcase"></div>
+
+        <div class="intl-ad-wrapper">
+          <div class="intl-ad-meta">
+            <span id="intlAdNetworkLabel">آژانس بین‌المللی: Google AdSense / Adsterra / Monetag</span>
+            <span>جایگاه رسمی کد آژانس‌های خارجی</span>
+          </div>
+          <!-- INTERNATIONAL_AD_SLOT_START -->
+          <div id="intlAdSlot" class="intl-ad-slot">
+            <span>جایگاه آماده برای تبلیغات بین‌المللی (Google AdSense، Adsterra، Monetag یا سایر شبکه‌ها).</span>
+          </div>
+          <!-- INTERNATIONAL_AD_SLOT_END -->
         </div>
       </section>
 
@@ -795,5 +823,6 @@
       renderSelectedDay();
     })();
   </script>
+  <script src="./ads-manager.js"></script>
 </body>
 </html>
