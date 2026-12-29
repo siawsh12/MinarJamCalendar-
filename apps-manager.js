@@ -6,13 +6,58 @@
   // Permanent default config — update these fields in GitHub to publish for ALL visitors permanently
   var DEFAULT_APP = {
     enabled: true,
-    name: "",
+    name: "افغان صدا",
     version: "1.0",
-    sizeText: "",
+    sizeText: "10 MB",
     description: "",
-    downloadUrl: "",
-    iconData: "",
-    apkFileName: ""
+    downloadUrl: "./AfghanSada.apk",
+    iconData: "./web-assets/afghan-sada-icon.png",
+    apkFileName: "AfghanSada.apk"
+  };
+
+  var DEFAULT_APP_I18N = {
+    fa: {
+      name: "افغان صدا",
+      desc: "اپلیکیشن اندروید «افغان صدا» برای برقراری ارتباط صوتی و پیام‌رسانی ساده و سریع — طراحی‌شده توسط سازنده تقویم منار جام.",
+      cta: "دانلود افغان صدا (APK)",
+      foot: "فرمت: APK رسمی • حجم: حدود ۱۰ مگابایت"
+    },
+    ps: {
+      name: "افغان صدا",
+      desc: "د «افغان صدا» اندروید اپلیکیشن د اسانه او چټکې غږیزې اړیکې او پیغام رسولو لپاره — د منار جام جنتري د جوړوونکي له خوا.",
+      cta: "د افغان صدا ډاونلوډ (APK)",
+      foot: "رسمي APK • اندازه: نږدې ۱۰ MB"
+    },
+    ar: {
+      name: "افغان صدا",
+      desc: "تطبيق «افغان صدا» لأندرويد للتواصل الصوتي والمراسلة السريعة والبسيطة — من تطوير مطور تقويم منار جام.",
+      cta: "تحميل افغان صدا (APK)",
+      foot: "صيغة APK رسمية • الحجم: ~10 MB"
+    },
+    ur: {
+      name: "افغان صدا",
+      desc: "آسان اور تیز آڈیو رابطے اور پیغام رسانی کے لیے اینڈرائیڈ ایپ «افغان صدا» — منار جام کیلنڈر کے ڈیولپر کی پیشکش۔",
+      cta: "افغان صدا ڈاؤن لوڈ (APK)",
+      foot: "آفیشل APK • سائز: تقریباً 10 MB"
+    },
+    en: {
+      name: "Afghan Sada",
+      desc: "Official Afghan Sada Android app for simple, fast voice communication and messaging — built by the developer of Minar Jam Calendar.",
+      cta: "Download Afghan Sada (APK)",
+      foot: "Official APK • Size: ~10 MB"
+    },
+    tr: {
+      name: "Afghan Sada",
+      desc: "Kolay ve hızlı sesli iletişim için resmi Android uygulaması Afghan Sada — Minar Jam Takvimi geliştiricisinden.",
+      cta: "Afghan Sada İndir (APK)",
+      foot: "Resmi APK • Boyut: ~10 MB"
+    },
+    hi: {
+      name: "अफ़ग़ान सदा (افغان صدا)",
+      desc: "आसान और तेज़ वॉइस कम्युनिकेशन और मैसेजिंग के लिए आधिकारिक Android ऐप — मीनार जाम कैलेंडर के डेवलपर द्वारा निर्मित।",
+      cta: "अफ़ग़ान सदा डाउनलोड (APK)",
+      foot: "आधिकारिक APK • आकार: ~10 MB"
+    }
   };
 
   var UI_TEXT = {
@@ -237,9 +282,15 @@
   function renderAppsHub() {
     var section = document.getElementById("myAppsSection");
     if (!section) return;
-    var t = UI_TEXT[getLang()] || UI_TEXT.fa;
+    var lang = getLang();
+    var t = UI_TEXT[lang] || UI_TEXT.fa;
+    var loc2 = DEFAULT_APP_I18N[lang] || DEFAULT_APP_I18N.fa;
     var cfg = loadAppConfig();
-    var hasCustom = Boolean(cfg.name && cfg.name.trim());
+    var isDefaultApp2 = (cfg.name === DEFAULT_APP.name && !cfg.description);
+    var displayName = isDefaultApp2 ? loc2.name : cfg.name;
+    var displayDesc = (cfg.description && cfg.description.trim()) ? cfg.description : loc2.desc;
+    var displayCta = isDefaultApp2 ? loc2.cta : t.app2DownloadBtn;
+    var hasCustom = Boolean(displayName && displayName.trim());
     var clicks = getClicks();
     var cleanUrl = safeUrl(cfg.downloadUrl);
     var cleanIcon = safeImg(cfg.iconData);
@@ -270,7 +321,7 @@
       var subText = subParts.join(" • ") || "Android APK";
 
       var iconHtml = cleanIcon
-        ? '<img src="' + escapeHtml(cleanIcon) + '" alt="' + escapeHtml(cfg.name) + '" />'
+        ? '<img src="' + escapeHtml(cleanIcon) + '" alt="' + escapeHtml(displayName) + '" />'
         : '<div class="app-card-icon-placeholder">📱</div>';
 
       var btnIconHtml = cleanIcon
@@ -280,7 +331,7 @@
       var actionHtml = cleanUrl
         ? '<a id="secondAppDownloadBtn" class="app-card-dl-btn" href="' + escapeHtml(cleanUrl) + '"' +
             (/^(\.\/|\.\.\/)/.test(cleanUrl) ? ' download="' + escapeHtml(cfg.apkFileName || "app.apk") + '"' : ' target="_blank" rel="noopener noreferrer"') +
-            '>' + btnIconHtml + '<span>' + escapeHtml(t.app2DownloadBtn) + '</span></a>'
+            '>' + btnIconHtml + '<span>' + escapeHtml(displayCta) + '</span></a>'
         : '<button type="button" class="app-card-dl-btn is-secondary" disabled style="opacity:0.7;cursor:default;">' + escapeHtml(t.app2NoUrlBtn) + '</button>';
 
       secondCardHtml =
@@ -289,15 +340,15 @@
             '<div class="app-card-icon-wrap">' + iconHtml + '</div>' +
             '<div class="app-card-meta">' +
               '<span class="app-card-badge">' + escapeHtml(t.app2BadgeActive) + '</span>' +
-              '<h3 class="app-card-title">' + escapeHtml(cfg.name) + '</h3>' +
+              '<h3 class="app-card-title">' + escapeHtml(displayName) + '</h3>' +
               '<p class="app-card-sub">' + escapeHtml(subText) + '</p>' +
             '</div>' +
           '</div>' +
-          '<p class="app-card-desc">' + escapeHtml(cfg.description || "") + '</p>' +
+          '<p class="app-card-desc">' + escapeHtml(displayDesc) + '</p>' +
           '<div class="app-card-actions">' +
             actionHtml +
             '<div class="app-card-foot">' +
-              '<span id="secondAppClicksStat">' + escapeHtml(t.app2Clicks) + clicks + '</span>' +
+              '<span id="secondAppFootMeta">' + escapeHtml(isDefaultApp2 ? loc2.foot : (t.app2Clicks + clicks)) + '</span>' +
               (cfg.apkFileName ? '<span dir="ltr">' + escapeHtml(cfg.apkFileName) + '</span>' : '') +
             '</div>' +
           '</div>' +
@@ -517,6 +568,23 @@
     overlay.style.display = "flex";
   }
 
+  function probeSecondApk() {
+    var cfg = loadAppConfig();
+    if (!cfg.downloadUrl || !/AfghanSada\.apk/i.test(cfg.downloadUrl) || !window.fetch) return;
+    fetch(cfg.downloadUrl, { method: "HEAD" })
+      .then(function (res) {
+        if (res.ok) {
+          var len = Number(res.headers.get("content-length") || "0");
+          if (len > 100000) {
+            var mb = (len / (1024 * 1024)).toFixed(1) + " MB";
+            var subEls = document.querySelectorAll("#appsHubGrid .app-showcase-card:nth-child(2) .app-card-sub");
+            if (subEls.length > 0) subEls[0].textContent = "v" + (cfg.version || "1.0") + " • " + mb;
+          }
+        }
+      })
+      .catch(function () {});
+  }
+
   function init() {
     var manageBtn = document.getElementById("openSecondAppAdminBtn");
     if (manageBtn) manageBtn.addEventListener("click", promptAndOpenModal);
@@ -529,6 +597,7 @@
     });
 
     renderAppsHub();
+    probeSecondApk();
   }
 
   if (document.readyState === "loading") {
