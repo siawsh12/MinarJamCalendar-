@@ -1,0 +1,69 @@
+name: Build Unsigned Release APK & AAB
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-unsigned:
+    name: Build Unsigned Release APK & AAB
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Accept Android SDK Licenses & Prepare SDK 36.1
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36.1" "build-tools;36.0.0" >/dev/null 2>&1 || true
+
+      - name: Create temporary Gradle init script for unsigned build
+        run: |
+          cat <<'EOF' > "${{ github.workspace }}/unsigned.init.gradle"
+          allprojects {
+            afterEvaluate { project ->
+              def androidExt = project.extensions.findByName("android")
+              if (androidExt != null && project.plugins.hasPlugin("com.android.application")) {
+                def releaseType = androidExt.buildTypes.findByName("release")
+                if (releaseType != null) {
+                  releaseType.signingConfig = null
+                }
+              }
+            }
+          }
+          EOF
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Build Unsigned Release APK & AAB
+        run: ./gradlew --init-script "${{ github.workspace }}/unsigned.init.gradle" :app:assembleRelease :app:bundleRelease --no-daemon
+
+      - name: Collect Unsigned Artifacts
+        run: |
+          mkdir -p "${{ github.workspace }}/unsigned-outputs"
+          APK_FILE="$(ls app/build/outputs/apk/release/*.apk | head -n 1)"
+          AAB_FILE="$(ls app/build/outputs/bundle/release/*.aab | head -n 1)"
+          cp "$APK_FILE" "${{ github.workspace }}/unsigned-outputs/MinarJamCalendar-unsigned.apk"
+          cp "$AAB_FILE" "${{ github.workspace }}/unsigned-outputs/MinarJamCalendar-unsigned.aab"
+          ls -lh "${{ github.workspace }}/unsigned-outputs/"
+
+      - name: Upload Unsigned APK & AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: MinarJamCalendar-Unsigned-APK-and-AAB
+          path: ${{ github.workspace }}/unsigned-outputs/*
+          retention-days: 30
+
+      - name: Clean temporary init script
+        if: always()
+        run: rm -f "${{ github.workspace }}/unsigned.init.gradle"

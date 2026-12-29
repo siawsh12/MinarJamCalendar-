@@ -3,6 +3,11 @@ name: Build Release AAB & APK
 on:
   workflow_dispatch:
     inputs:
+      allow_new_keystore:
+        description: "Only check this if you do NOT have an existing keystore yet"
+        required: false
+        default: false
+        type: boolean
       keystore_password:
         description: "Optional password for a new signing keystore (leave empty for auto-generated password)"
         required: false
@@ -38,16 +43,27 @@ jobs:
           SECRET_STORE_PASS: ${{ secrets.STORE_PASSWORD }}
           SECRET_KEY_PASS: ${{ secrets.KEY_PASSWORD }}
           INPUT_PASS: ${{ inputs.keystore_password }}
+          ALLOW_NEW: ${{ inputs.allow_new_keystore }}
         run: |
           KEYSTORE_FILE="${{ github.workspace }}/my-upload-key.jks"
           echo "KEYSTORE_PATH=${KEYSTORE_FILE}" >> "$GITHUB_ENV"
 
           if [ -n "$SECRET_KEYSTORE_B64" ] && [ -n "$SECRET_STORE_PASS" ] && [ -n "$SECRET_KEY_PASS" ]; then
             echo "Using saved repository release keystore secrets."
-            echo "$SECRET_KEYSTORE_B64" | base64 --decode > "$KEYSTORE_FILE"
+            printf '%s' "$SECRET_KEYSTORE_B64" | tr -d '\r\n ' | base64 --decode > "$KEYSTORE_FILE"
+            keytool -list -keystore "$KEYSTORE_FILE" -alias upload -storepass "$SECRET_STORE_PASS" | grep -E "Alias name|SHA256" || {
+              echo "::error::Failed to verify alias 'upload' in RELEASE_KEYSTORE_BASE64 with STORE_PASSWORD."
+              exit 1
+            }
             echo "STORE_PASSWORD=${SECRET_STORE_PASS}" >> "$GITHUB_ENV"
             echo "KEY_PASSWORD=${SECRET_KEY_PASS}" >> "$GITHUB_ENV"
             echo "generated=false" >> "$GITHUB_OUTPUT"
+          elif [ -n "$SECRET_KEYSTORE_B64" ] || [ -n "$SECRET_STORE_PASS" ] || [ -n "$SECRET_KEY_PASS" ]; then
+            echo "::error::Incomplete keystore secrets! Make sure ALL 3 secrets are set: RELEASE_KEYSTORE_BASE64, STORE_PASSWORD, KEY_PASSWORD."
+            exit 1
+          elif [ "$ALLOW_NEW" != "true" ]; then
+            echo "::error::Keystore secrets are missing! Add RELEASE_KEYSTORE_BASE64, STORE_PASSWORD, KEY_PASSWORD in GitHub Settings -> Secrets and variables -> Actions (or check allow_new_keystore for a brand-new app)."
+            exit 1
           else
             if [ -n "$INPUT_PASS" ] && [ ${#INPUT_PASS} -ge 6 ]; then
               PASS="$INPUT_PASS"

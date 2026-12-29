@@ -497,6 +497,17 @@ fun PrayerTimesScreen(viewModel: CalendarViewModel) {
 
         Spacer(modifier = Modifier.height(20.dp))
 
+        // Qibla Compass Card (real sensor-driven compass + bearing/distance to Kaaba)
+        com.example.ui.components.QiblaCompassCard(
+            latitude = userLocation.latitude,
+            longitude = userLocation.longitude,
+            cityName = userLocation.getDisplayName(language),
+            language = language,
+            digitStyle = digitStyle
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
         // Start.io (StartApp) Ad Banner Space
         if (startIoEnabled) {
             Spacer(modifier = Modifier.height(16.dp))
