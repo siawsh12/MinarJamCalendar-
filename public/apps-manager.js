@@ -571,18 +571,35 @@
   function probeSecondApk() {
     var cfg = loadAppConfig();
     if (!cfg.downloadUrl || !/AfghanSada\.apk/i.test(cfg.downloadUrl) || !window.fetch) return;
-    fetch(cfg.downloadUrl, { method: "HEAD" })
-      .then(function (res) {
-        if (res.ok) {
+    var candidates = [cfg.downloadUrl, "./AfghanSada.apk", "./assets/AfghanSada.apk", "./web-assets/AfghanSada.apk", "./website/AfghanSada.apk"];
+    var seen = {};
+    candidates = candidates.filter(function (u) {
+      if (!u || seen[u]) return false;
+      seen[u] = true;
+      return true;
+    });
+
+    (function tryNext(i) {
+      if (i >= candidates.length) return;
+      fetch(candidates[i], { method: "HEAD" })
+        .then(function (res) {
           var len = Number(res.headers.get("content-length") || "0");
-          if (len > 100000) {
-            var mb = (len / (1024 * 1024)).toFixed(1) + " MB";
-            var subEls = document.querySelectorAll("#appsHubGrid .app-showcase-card:nth-child(2) .app-card-sub");
-            if (subEls.length > 0) subEls[0].textContent = "v" + (cfg.version || "1.0") + " • " + mb;
+          var ct = String(res.headers.get("content-type") || "").toLowerCase();
+          var isRealApk = res.ok && ct.indexOf("text/html") === -1;
+          if (isRealApk) {
+            var btn = document.getElementById("secondAppDownloadBtn");
+            if (btn) btn.href = candidates[i];
+            if (len > 100000) {
+              var mb = (len / (1024 * 1024)).toFixed(1) + " MB";
+              var subEls = document.querySelectorAll("#appsHubGrid .app-showcase-card:nth-child(2) .app-card-sub");
+              if (subEls.length > 0) subEls[0].textContent = "v" + (cfg.version || "1.0") + " • " + mb;
+            }
+          } else {
+            tryNext(i + 1);
           }
-        }
-      })
-      .catch(function () {});
+        })
+        .catch(function () { tryNext(i + 1); });
+    })(0);
   }
 
   function init() {

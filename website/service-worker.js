@@ -1,4 +1,4 @@
-const CACHE_NAME = 'minar-jam-cache-v2';
+const CACHE_NAME = 'minar-jam-cache-v3';
 const STATIC_ASSETS = [
   './web-assets/app-icon.png',
   './web-assets/minar-jam.jpg',
@@ -26,8 +26,14 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.pathname.endsWith('.apk')) return;
 
-  // Network-first for HTML and navigation so site updates appear immediately
-  if (event.request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html')) {
+  // Network-first for HTML, JS, CSS and navigation so site updates appear immediately
+  if (
+    event.request.mode === 'navigate' ||
+    url.pathname === '/' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css')
+  ) {
     event.respondWith(
       fetch(event.request)
         .then(response => {

@@ -7,7 +7,7 @@ gradle/
 .aistudio/
 MinarJamCalendar_Source/
 minar_jam_calendar_full_source.zip
-public/assets/
+public/assets/aistudio/
 build.gradle.kts
 settings.gradle.kts
 gradle.properties
