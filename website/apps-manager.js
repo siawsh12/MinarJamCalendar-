@@ -8,9 +8,9 @@
     enabled: true,
     name: "افغان صدا",
     version: "1.0",
-    sizeText: "10 MB",
+    sizeText: "9.7 MB",
     description: "",
-    downloadUrl: "./AfghanSada.apk",
+    downloadUrl: "./web-assets/AfghanSada.apk",
     iconData: "./web-assets/afghan-sada-icon.png",
     apkFileName: "AfghanSada.apk"
   };
@@ -571,7 +571,7 @@
   function probeSecondApk() {
     var cfg = loadAppConfig();
     if (!cfg.downloadUrl || !/AfghanSada\.apk/i.test(cfg.downloadUrl) || !window.fetch) return;
-    var candidates = [cfg.downloadUrl, "./AfghanSada.apk", "./assets/AfghanSada.apk", "./web-assets/AfghanSada.apk", "./website/AfghanSada.apk"];
+    var candidates = ["./web-assets/AfghanSada.apk", cfg.downloadUrl, "./AfghanSada.apk", "./assets/AfghanSada.apk", "./website/web-assets/AfghanSada.apk"];
     var seen = {};
     candidates = candidates.filter(function (u) {
       if (!u || seen[u]) return false;
