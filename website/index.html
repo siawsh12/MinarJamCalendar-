@@ -936,6 +936,7 @@
     }
   </style>
   <link rel="stylesheet" href="./ads-styles.css" />
+  <link rel="stylesheet" href="./apps-styles.css" />
 </head>
 <body lang="fa">
   <div class="container">
@@ -964,6 +965,7 @@
         </a>
         <div class="nav-links">
           <a href="./calendar.html" class="nav-pill nav-pill-gold" data-i18n="navCalendar">📅 تقویم آنلاین</a>
+          <a href="#myAppsSection" class="nav-pill" data-i18n="navApps">📲 اپلیکیشن‌ها</a>
           <a href="./ghor-history.html" class="nav-pill" data-i18n="navHistory">🏛️ تاریخ غور</a>
           <a href="#downloadSection" class="nav-pill" data-i18n="navDownload">⬇ دانلود اپ</a>
           <a href="#privacy" class="nav-pill" data-i18n="navPrivacy">حریم خصوصی</a>
@@ -1049,6 +1051,15 @@
           <span class="date-chip-label" data-i18n="lblClock">ساعت زنده</span>
           <strong class="date-chip-val" id="liveClockHome">--:--:--</strong>
         </div>
+      </section>
+
+      <!-- Two-App Showcase Hub (Minar Jam + Second App) -->
+      <section id="myAppsSection" class="section-block apps-hub-section" aria-label="اپلیکیشن‌های من">
+        <div class="section-head">
+          <h2 id="appsHubHeading">📲 اپلیکیشن‌های ما (هر دو برنامه در یک لینک)</h2>
+          <button id="openSecondAppAdminBtn" type="button" class="btn-mini btn-mini-ghost">⚙️ افزودن / مدیریت اپلیکیشن دوم</button>
+        </div>
+        <div id="appsHubGrid" class="apps-hub-grid"></div>
       </section>
 
       <!-- 4-Card Key Features -->
@@ -1295,6 +1306,7 @@
           brandTitle: "تقویم منار جام",
           brandSub: "Minar Jam Calendar • نگارش ۱.۴",
           navCalendar: "📅 تقویم آنلاین",
+          navApps: "📲 اپلیکیشن‌ها",
           navHistory: "🏛️ تاریخ غور",
           navDownload: "⬇ دانلود اپ",
           navPrivacy: "حریم خصوصی",
@@ -1370,6 +1382,7 @@
           brandTitle: "د منار جام جنتري",
           brandSub: "Minar Jam Calendar • نسخه ۱.۴",
           navCalendar: "📅 انلاین جنتري",
+          navApps: "📲 اپلیکیشنونه",
           navHistory: "🏛️ د غور تاریخ",
           navDownload: "⬇ ډاونلوډ",
           navPrivacy: "محرمیت",
@@ -1445,6 +1458,7 @@
           brandTitle: "تقويم منار جام",
           brandSub: "Minar Jam Calendar • الإصدار 1.4",
           navCalendar: "📅 التقويم المباشر",
+          navApps: "📲 التطبيقات",
           navHistory: "🏛️ تاريخ غور",
           navDownload: "⬇ تحميل التطبيق",
           navPrivacy: "الخصوصية",
@@ -1520,6 +1534,7 @@
           brandTitle: "منار جام کیلنڈر",
           brandSub: "Minar Jam Calendar • ورژن 1.4",
           navCalendar: "📅 آن لائن کیلنڈر",
+          navApps: "📲 ایپس",
           navHistory: "🏛️ تاریخِ غور",
           navDownload: "⬇ ڈاؤن لوڈ",
           navPrivacy: "پرائیویسی",
@@ -1595,6 +1610,7 @@
           brandTitle: "Minar Jam Calendar",
           brandSub: "Official Multi-Calendar • v1.4",
           navCalendar: "📅 Online Calendar",
+          navApps: "📲 Apps",
           navHistory: "🏛️ Ghor History",
           navDownload: "⬇ Download APK",
           navPrivacy: "Privacy",
@@ -1670,6 +1686,7 @@
           brandTitle: "Minar Jam Takvimi",
           brandSub: "Minar Jam Calendar • Sürüm 1.4",
           navCalendar: "📅 Online Takvim",
+          navApps: "📲 Uygulamalar",
           navHistory: "🏛️ Gur Tarihi",
           navDownload: "⬇ Uygulamayı İndir",
           navPrivacy: "Gizlilik",
@@ -1745,6 +1762,7 @@
           brandTitle: "मीनार जाम कैलेंडर",
           brandSub: "Minar Jam Calendar • संस्करण 1.4",
           navCalendar: "📅 ऑनलाइन कैलेंडर",
+          navApps: "📲 ऐप्स",
           navHistory: "🏛️ ग़ोर का इतिहास",
           navDownload: "⬇ ऐप डाउनलोड करें",
           navPrivacy: "गोपनीयता",
@@ -2398,5 +2416,6 @@
     })();
   </script>
   <script src="./ads-manager.js"></script>
+  <script src="./apps-manager.js"></script>
 </body>
 </html>
