@@ -50,11 +50,24 @@ jobs:
 
           if [ -n "$SECRET_KEYSTORE_B64" ] && [ -n "$SECRET_STORE_PASS" ] && [ -n "$SECRET_KEY_PASS" ]; then
             echo "Using saved repository release keystore secrets."
-            printf '%s' "$SECRET_KEYSTORE_B64" | tr -d '\r\n ' | base64 --decode > "$KEYSTORE_FILE"
-            keytool -list -keystore "$KEYSTORE_FILE" -alias upload -storepass "$SECRET_STORE_PASS" | grep -E "Alias name|SHA256" || {
-              echo "::error::Failed to verify alias 'upload' in RELEASE_KEYSTORE_BASE64 with STORE_PASSWORD."
+            CLEAN_B64="$(printf '%s' "$SECRET_KEYSTORE_B64" | tr -d '\r\n \t')"
+            echo "Base64 length: ${#CLEAN_B64} characters"
+            if ! printf '%s' "$CLEAN_B64" | base64 --decode > "$KEYSTORE_FILE" 2>/tmp/b64_err.txt; then
+              echo "::error::RELEASE_KEYSTORE_BASE64 is corrupted or incomplete (base64 decode failed: $(cat /tmp/b64_err.txt)). Re-copy the FULL contents of RELEASE_KEYSTORE_BASE64.txt without cutting any characters."
               exit 1
-            }
+            fi
+            KS_BYTES="$(wc -c < "$KEYSTORE_FILE" | tr -d ' ')"
+            echo "Decoded keystore size: ${KS_BYTES} bytes"
+            if [ "$KS_BYTES" -lt 1000 ]; then
+              echo "::error::Decoded keystore is only ${KS_BYTES} bytes (too small — expected ~2200-2800 bytes). RELEASE_KEYSTORE_BASE64 was likely truncated when copying on phone."
+              exit 1
+            fi
+            if ! KT_OUT="$(keytool -list -keystore "$KEYSTORE_FILE" -alias upload -storepass "$SECRET_STORE_PASS" 2>&1)"; then
+              echo "keytool diagnostic: $(printf '%s' "$KT_OUT" | tr '\n' ' ')"
+              echo "::error::Failed to verify alias 'upload' with STORE_PASSWORD. Check: (1) STORE_PASSWORD matches SECRETS_README.txt with no extra spaces/newlines, (2) RELEASE_KEYSTORE_BASE64 is the exact full text of RELEASE_KEYSTORE_BASE64.txt, (3) alias is 'upload'."
+              exit 1
+            fi
+            printf '%s\n' "$KT_OUT" | grep -E "Alias name|SHA256" || true
             echo "STORE_PASSWORD=${SECRET_STORE_PASS}" >> "$GITHUB_ENV"
             echo "KEY_PASSWORD=${SECRET_KEY_PASS}" >> "$GITHUB_ENV"
             echo "generated=false" >> "$GITHUB_OUTPUT"
