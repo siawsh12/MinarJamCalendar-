@@ -1000,6 +1000,229 @@
       .nav-links { width: 100%; justify-content: flex-start; }
       .nav-pill { font-size: 12px; padding: 6px 11px; }
     }
+    /* Light Theme (Warm Parchment / Museum Daylight) */
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 213, 79, 0.14);
+      border: 1px solid rgba(255, 213, 79, 0.48);
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+    .theme-toggle-btn:hover { transform: translateY(-1px); background: rgba(255, 213, 79, 0.22); }
+
+    body.light-theme {
+      --bg-top: #fcf9f2;
+      --bg-mid: #f4ede0;
+      --bg-bot: #e9dec9;
+      --card-bg: rgba(255, 253, 249, 0.96);
+      --card-glass: #f8f3e8;
+      --card-glass-strong: #fffaf0;
+      --gold: #8c5c00;
+      --gold-solid: #c98d14;
+      --gold-deep: #9c6700;
+      --emerald: #0f766e;
+      --emerald-bright: #0d6259;
+      --lapis: #1d4ed8;
+      --rose: #b91c1c;
+      --border-gold: rgba(168, 120, 20, 0.36);
+      --border-soft: rgba(20, 43, 40, 0.12);
+      --text: #142b28;
+      --muted: #496662;
+      --ink: #071e1c;
+      background-image:
+        radial-gradient(circle at 14% 5%, rgba(201, 141, 20, 0.14), transparent 38%),
+        radial-gradient(circle at 86% 14%, rgba(15, 118, 110, 0.11), transparent 42%),
+        repeating-linear-gradient(60deg, rgba(168, 120, 20, 0.03) 0 1px, transparent 1px 30px),
+        repeating-linear-gradient(-60deg, rgba(168, 120, 20, 0.03) 0 1px, transparent 1px 30px),
+        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
+    }
+
+    body.light-theme .main-shell {
+      box-shadow: 0 22px 54px rgba(92, 66, 22, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    body.light-theme .top-nav,
+    body.light-theme .ghor-footer { border-color: rgba(20, 43, 40, 0.12); }
+    body.light-theme .nav-pill {
+      background: rgba(20, 43, 40, 0.05);
+      color: var(--text);
+    }
+    body.light-theme .nav-pill-gold {
+      background: rgba(201, 141, 20, 0.14);
+      border-color: rgba(168, 120, 20, 0.42);
+      color: #7c4f00;
+    }
+    body.light-theme .theme-toggle-btn {
+      background: #142b28;
+      border-color: #142b28;
+      color: #ffe082;
+    }
+    body.light-theme .lang-bar {
+      background: rgba(20, 43, 40, 0.05);
+      border-color: rgba(20, 43, 40, 0.1);
+    }
+    body.light-theme .lang-btn {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(20, 43, 40, 0.14);
+      color: #1e3d39;
+    }
+    body.light-theme .lang-btn.active {
+      background: linear-gradient(135deg, #f3c859, #d99b18);
+      color: #061c1a;
+      border-color: #b77e0d;
+    }
+    body.light-theme h1 {
+      background: linear-gradient(135deg, #7a4c00 0%, #b07408 58%, #0f5f57 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body.light-theme .hero-subtitle,
+    body.light-theme .ghor-card p,
+    body.light-theme .privacy-box { color: #24403c; }
+    body.light-theme .heritage-quote {
+      background: linear-gradient(135deg, rgba(201, 141, 20, 0.12), rgba(15, 118, 110, 0.07));
+    }
+    body.light-theme .heritage-quote-text { color: #6e4600; }
+    body.light-theme .badge {
+      background: rgba(201, 141, 20, 0.14);
+      border-color: rgba(168, 120, 20, 0.4);
+      color: #7a4f00;
+    }
+    body.light-theme .badge-emerald {
+      background: rgba(15, 118, 110, 0.1);
+      border-color: rgba(15, 118, 110, 0.34);
+      color: #0a564f;
+    }
+    body.light-theme .btn-mini-ghost {
+      background: rgba(20, 43, 40, 0.07);
+      border-color: rgba(20, 43, 40, 0.16);
+      color: #142b28;
+    }
+    body.light-theme .hero-secondary-row a {
+      background: rgba(20, 43, 40, 0.05);
+      color: #142b28;
+    }
+    body.light-theme .date-chip.chip-shamsi {
+      background: linear-gradient(145deg, rgba(201, 141, 20, 0.16), rgba(255, 250, 238, 0.9));
+    }
+    body.light-theme .date-chip.chip-hijri {
+      background: linear-gradient(145deg, rgba(15, 118, 110, 0.13), rgba(242, 252, 250, 0.9));
+    }
+    body.light-theme .date-chip.chip-hijri .date-chip-val { color: #0b5a53; }
+    body.light-theme .date-chip.chip-greg {
+      background: linear-gradient(145deg, rgba(29, 78, 216, 0.1), rgba(240, 246, 255, 0.92));
+    }
+    body.light-theme .date-chip.chip-greg .date-chip-val { color: #1e40af; }
+    body.light-theme .date-chip.chip-clock {
+      background: #fffdf8;
+      border-color: rgba(168, 120, 20, 0.3);
+    }
+    body.light-theme .date-chip.chip-clock .date-chip-val { color: #7a4c00; }
+
+    /* Apps Hub cards in light theme */
+    body.light-theme .app-showcase-card {
+      background: linear-gradient(155deg, #fffdf9, #f5eee0);
+      border-color: rgba(168, 120, 20, 0.36);
+      box-shadow: 0 12px 28px rgba(92, 66, 22, 0.1);
+    }
+    body.light-theme .app-card-title { color: #6e4600; }
+    body.light-theme .app-card-desc { color: #24403c; }
+    body.light-theme .app-card-sub,
+    body.light-theme .app-card-foot { color: #496662; }
+    body.light-theme .app-card-badge {
+      background: rgba(201, 141, 20, 0.14);
+      color: #7a4f00;
+    }
+
+    /* Calendar preview in light theme */
+    body.light-theme .calendar-card {
+      background: linear-gradient(155deg, #fffdf9, #f4ece0);
+      border-color: rgba(168, 120, 20, 0.42);
+    }
+    body.light-theme #dynamicAdBanner {
+      background: linear-gradient(135deg, rgba(201, 141, 20, 0.14), rgba(15, 118, 110, 0.08));
+      color: #7a4f00;
+    }
+    body.light-theme #todayTripleDate {
+      background: rgba(201, 141, 20, 0.1);
+      color: #142b28;
+    }
+    body.light-theme .cal-toolbar {
+      background: rgba(20, 43, 40, 0.06);
+    }
+    body.light-theme .cal-subpanel {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(20, 43, 40, 0.1);
+    }
+    body.light-theme #goTodayBtn {
+      background: rgba(15, 118, 110, 0.14) !important;
+      color: #0b5a53 !important;
+    }
+    body.light-theme .cal-day-btn {
+      background: rgba(255, 255, 255, 0.85) !important;
+      border-color: rgba(20, 43, 40, 0.12) !important;
+      color: #142b28 !important;
+    }
+    body.light-theme .cal-day-btn.is-friday { color: #b91c1c !important; }
+    body.light-theme .cal-day-btn.is-today {
+      background: rgba(15, 118, 110, 0.14) !important;
+      border-color: #0f766e !important;
+    }
+    body.light-theme .cal-day-btn.is-selected {
+      background: rgba(201, 141, 20, 0.24) !important;
+      border-color: #b77e0d !important;
+      color: #5c3a00 !important;
+    }
+
+    /* Install, Ghor card, FAQ, Privacy & Ads in light theme */
+    body.light-theme .install-steps li,
+    body.light-theme .faq-item {
+      background: rgba(255, 255, 255, 0.78) !important;
+      border-color: rgba(20, 43, 40, 0.1) !important;
+    }
+    body.light-theme .faq-item summary { color: #6e4600 !important; }
+    body.light-theme .ghor-card {
+      background: linear-gradient(145deg, rgba(201, 141, 20, 0.11), #fffaf0);
+    }
+    body.light-theme .ghor-footer a[dir="ltr"] { color: #7a4f00 !important; }
+    body.light-theme .privacy-box {
+      background: rgba(20, 43, 40, 0.045);
+      border-color: rgba(20, 43, 40, 0.11);
+    }
+    body.light-theme code {
+      background: rgba(20, 43, 40, 0.08);
+      color: #7a4f00;
+    }
+    body.light-theme .footer-admin-btn {
+      border-color: rgba(20, 43, 40, 0.2);
+      color: #496662;
+    }
+    body.light-theme .ads-hub-section {
+      background: #f8f3e8;
+      border-color: rgba(168, 120, 20, 0.35);
+    }
+    body.light-theme .ads-hub-header h2 { color: #8c5c00; }
+    body.light-theme .ads-click-stat,
+    body.light-theme .intl-ad-meta { color: #496662; }
+    body.light-theme .intl-ad-slot {
+      background: rgba(255, 255, 255, 0.85);
+      color: #2f4f4b;
+      border-color: rgba(15, 118, 110, 0.35);
+    }
+    body.light-theme .ads-format-badge {
+      background: rgba(201, 141, 20, 0.14);
+      border-color: rgba(168, 120, 20, 0.4);
+      color: #7a4f00;
+    }
   </style>
   <link rel="stylesheet" href="./ads-styles.css" />
   <link rel="stylesheet" href="./apps-styles.css" />
@@ -1030,6 +1253,7 @@
           </div>
         </a>
         <div class="nav-links">
+          <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="تغییر رنگ زمینه">☀️ روشن</button>
           <a href="./calendar.html" class="nav-pill nav-pill-gold" data-i18n="navCalendar">📅 تقویم آنلاین</a>
           <a href="#myAppsSection" class="nav-pill" data-i18n="navApps">📲 اپلیکیشن‌ها</a>
           <a href="./ghor-history.html" class="nav-pill" data-i18n="navHistory">🏛️ تاریخ غور</a>
@@ -1346,15 +1570,15 @@
       <section class="section-block card-box" aria-label="سوالات متداول">
         <h2 style="margin:0 0 12px; font-size:16.5px; color:var(--gold);">❓ سوالات متداول درباره تقویم منارجام</h2>
         <div style="display:flex; flex-direction:column; gap:10px; font-size:13.5px;">
-          <details style="background:rgba(0,0,0,0.22); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px 14px;">
+          <details class="faq-item" style="background:rgba(0,0,0,0.22); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px 14px;">
             <summary style="cursor:pointer; font-weight:700; color:#fff3c4;">تقویم منارجام (تقویم منار جام) چیست و چگونه دانلود کنیم؟</summary>
             <p style="margin:8px 0 0; color:var(--muted);">تقویم منار جام (تقویم منارجام) اپلیکیشن رسمی اندروید برای نمایش هم‌زمان تقویم هجری شمسی افغانی و ایرانی، قمری و میلادی، اوقات شرعی و قبله‌نما است. فایل رسمی APK آن را می‌توانید مستقیم و رایگان از دکمه دانلود در همین سایت دریافت کنید.</p>
           </details>
-          <details style="background:rgba(0,0,0,0.22); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px 14px;">
+          <details class="faq-item" style="background:rgba(0,0,0,0.22); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px 14px;">
             <summary style="cursor:pointer; font-weight:700; color:#fff3c4;">آیا تقویم منار جام اوقات شرعی و قبله‌نما دارد؟</summary>
             <p style="margin:8px 0 0; color:var(--muted);">بله، اپلیکیشن تقویم منار جام شامل محاسبه دقیق پنج وقت نماز، یادآور اذان، قبله‌نمای واقعی با حسگر گوشی و مبدل تاریخ است و همچنین می‌توانید از بخش <a href="./calendar.html" style="color:var(--gold);">تقویم آنلاین سایت</a> بدون نصب برنامه استفاده کنید.</p>
           </details>
-          <details style="background:rgba(0,0,0,0.22); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px 14px;">
+          <details class="faq-item" style="background:rgba(0,0,0,0.22); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px 14px;">
             <summary style="cursor:pointer; font-weight:700; color:#fff3c4;">چگونه اپلیکیشن افغان صدا را دانلود کنیم؟</summary>
             <p style="margin:8px 0 0; color:var(--muted);">در بخش <a href="#myAppsSection" style="color:var(--gold);">اپلیکیشن‌های ما</a> در صفحه اصلی همین سایت، کارت برنامه افغان صدا قرار دارد و می‌توانید فایل APK آن را با حجم حدود ۹.۷ مگابایت مستقیم دانلود کنید.</p>
           </details>
@@ -2308,11 +2532,12 @@
 
             var dayBox = document.createElement("button");
             dayBox.type = "button";
+            dayBox.className = "cal-day-btn" + (isFriday ? " is-friday" : "") + (isToday ? " is-today" : "") + (isSelected ? " is-selected" : "");
             dayBox.style.cssText =
               "background: " + (isSelected ? "linear-gradient(145deg, rgba(255,213,79,0.34), rgba(255,213,79,0.16))" : isToday ? "linear-gradient(145deg, rgba(94,234,212,0.24), rgba(77,182,172,0.12))" : "rgba(255,255,255,0.045)") + ";" +
               "border: 1px solid " + (isSelected ? "var(--gold)" : isToday ? "var(--emerald-bright)" : "rgba(255,255,255,0.08)") + ";" +
               "border-radius: 12px; padding: 7px 2px; font-size: 13.5px; font-weight: 800; font-family: inherit;" +
-              "color: " + (isFriday ? "var(--rose)" : isSelected ? "var(--gold)" : "#fff") + ";" +
+              "color: " + (isFriday ? "var(--rose)" : isSelected ? "var(--gold)" : "var(--text)") + ";" +
               "cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; transition: transform 0.1s ease;";
 
             dayBox.innerHTML =
@@ -2494,10 +2719,54 @@
         });
       }
 
+      // Theme switcher (synced with ghor-history.html)
+      var THEME_KEY = "minar_ghor_theme";
+      var themeBtn = document.getElementById("themeToggleBtn");
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+      function updateThemeBtnLabel(isLight) {
+        if (!themeBtn) return;
+        var labels = {
+          fa: isLight ? "🌙 تیره" : "☀️ روشن",
+          ps: isLight ? "🌙 تیاره" : "☀️ روښانه",
+          ar: isLight ? "🌙 داكن" : "☀️ فاتح",
+          ur: isLight ? "🌙 ڈارک" : "☀️ لائٹ",
+          en: isLight ? "🌙 Dark" : "☀️ Light",
+          tr: isLight ? "🌙 Koyu" : "☀️ Açık",
+          hi: isLight ? "🌙 डार्क" : "☀️ लाइट"
+        };
+        themeBtn.textContent = labels[currentLang] || labels.fa;
+      }
+
+      function applyTheme(mode) {
+        var isLight = mode === "light";
+        document.body.classList.toggle("light-theme", isLight);
+        updateThemeBtnLabel(isLight);
+        if (themeMeta) {
+          themeMeta.setAttribute("content", isLight ? "#f4ede0" : "#041917");
+        }
+      }
+
+      var savedTheme = "dark";
+      try { savedTheme = localStorage.getItem(THEME_KEY) || "dark"; } catch (e) {}
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = document.body.classList.contains("light-theme") ? "dark" : "light";
+          try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+          applyTheme(next);
+        });
+      }
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          updateThemeBtnLabel(document.body.classList.contains("light-theme"));
+        });
+      });
+
       // Initialize
       updateClock();
       setInterval(updateClock, 1000);
       applyLanguage(currentLang);
+      applyTheme(savedTheme);
     })();
   </script>
   <script src="./ads-manager.js"></script>
