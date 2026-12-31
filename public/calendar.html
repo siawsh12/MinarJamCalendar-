@@ -694,6 +694,194 @@
       .day-cell .sh { font-size: 15px; }
       .day-cell .sub-dates { font-size: 9px; }
     }
+    /* Theme Toggle & Warm Parchment Light Theme */
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+    .theme-toggle-btn:hover { transform: translateY(-1px); }
+
+    body.light-theme {
+      --bg-top: #fcf9f2;
+      --bg-mid: #f4ede0;
+      --bg-bot: #e9dec9;
+      --card-bg: rgba(255, 253, 249, 0.96);
+      --card-glass: #f8f3e8;
+      --card-glass-strong: #fffaf0;
+      --gold: #8c5c00;
+      --gold-solid: #c98d14;
+      --gold-deep: #9c6700;
+      --emerald: #0f766e;
+      --emerald-bright: #0b5a53;
+      --lapis: #1d4ed8;
+      --rose: #b91c1c;
+      --border-gold: rgba(168, 120, 20, 0.36);
+      --border-soft: rgba(20, 43, 40, 0.12);
+      --text: #142b28;
+      --muted: #496662;
+      --ink: #071e1c;
+      background-image:
+        radial-gradient(circle at 12% 4%, rgba(201, 141, 20, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(15, 118, 110, 0.11), transparent 42%),
+        repeating-linear-gradient(60deg, rgba(168, 120, 20, 0.03) 0 1px, transparent 1px 30px),
+        repeating-linear-gradient(-60deg, rgba(168, 120, 20, 0.03) 0 1px, transparent 1px 30px),
+        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bot) 100%);
+    }
+
+    body.light-theme .main-shell {
+      box-shadow: 0 22px 54px rgba(92, 66, 22, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    body.light-theme .top-nav { border-color: rgba(20, 43, 40, 0.12); }
+    body.light-theme .brand h1 {
+      background: linear-gradient(135deg, #7a4c00 0%, #b07408 58%, #0f5f57 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body.light-theme .btn-ghost {
+      background: rgba(20, 43, 40, 0.06);
+      color: #142b28;
+      border-color: rgba(20, 43, 40, 0.14);
+    }
+    body.light-theme .btn-emerald {
+      background: rgba(15, 118, 110, 0.12);
+      border-color: rgba(15, 118, 110, 0.42);
+      color: #0b5a53;
+    }
+    body.light-theme .theme-toggle-btn {
+      background: #142b28;
+      border-color: #142b28;
+      color: #ffe082;
+    }
+    body.light-theme .ad-banner {
+      background: linear-gradient(135deg, rgba(201, 141, 20, 0.14), rgba(15, 118, 110, 0.08));
+      color: #7a4f00;
+    }
+    body.light-theme .live-clock-card {
+      background: linear-gradient(145deg, #fffdf8, #f4ece0);
+      border-color: rgba(168, 120, 20, 0.36);
+    }
+    body.light-theme .clock-time { color: #7a4c00; }
+    body.light-theme .clock-weekday { color: #0b5a53; }
+
+    body.light-theme .date-pill.shamsi {
+      background: linear-gradient(145deg, rgba(201, 141, 20, 0.16), #fffaf0);
+      border-color: rgba(168, 120, 20, 0.36);
+    }
+    body.light-theme .date-pill.shamsi .val { color: #7a4c00; }
+    body.light-theme .date-pill.hijri {
+      background: linear-gradient(145deg, rgba(15, 118, 110, 0.13), #f2fcfa);
+      border-color: rgba(15, 118, 110, 0.32);
+    }
+    body.light-theme .date-pill.hijri .val { color: #0b5a53; }
+    body.light-theme .date-pill.greg {
+      background: linear-gradient(145deg, rgba(29, 78, 216, 0.1), #f0f6ff);
+      border-color: rgba(29, 78, 216, 0.28);
+    }
+    body.light-theme .date-pill.greg .val { color: #1e40af; }
+
+    body.light-theme .calendar-frame {
+      background: linear-gradient(155deg, #fffdf9, #f5eee0);
+      border-color: rgba(168, 120, 20, 0.38);
+    }
+    body.light-theme .variant-pills {
+      background: rgba(20, 43, 40, 0.08);
+      border-color: rgba(20, 43, 40, 0.12);
+    }
+    body.light-theme .variant-btn { color: #36524e; }
+    body.light-theme .variant-btn.active {
+      background: rgba(201, 141, 20, 0.24);
+      border-color: rgba(168, 120, 20, 0.55);
+      color: #6e4600;
+    }
+    body.light-theme .month-jump { color: #6e4600; }
+    body.light-theme .greg-span { color: #496662; }
+    body.light-theme .weekdays div {
+      background: rgba(20, 43, 40, 0.05);
+      color: #0b5a53;
+    }
+    body.light-theme .weekdays div:last-child { color: #b91c1c; }
+
+    body.light-theme .day-cell {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(20, 43, 40, 0.12);
+      color: #142b28;
+    }
+    body.light-theme .day-cell:hover {
+      background: #fff9ec;
+      border-color: rgba(168, 120, 20, 0.5);
+    }
+    body.light-theme .day-cell .sub-date { color: #496662; }
+    body.light-theme .day-cell.friday { color: #b91c1c; }
+    body.light-theme .day-cell.today {
+      background: linear-gradient(145deg, rgba(15, 118, 110, 0.18), rgba(15, 118, 110, 0.08));
+      border-color: #0f766e;
+      color: #063d38;
+    }
+    body.light-theme .day-cell.selected {
+      background: linear-gradient(145deg, rgba(201, 141, 20, 0.28), rgba(201, 141, 20, 0.14));
+      border-color: #b77e0d;
+      color: #5c3a00;
+    }
+
+    body.light-theme .card-box {
+      background: #f8f3e8;
+      border-color: rgba(20, 43, 40, 0.12);
+    }
+    body.light-theme .day-diff-pill {
+      background: rgba(201, 141, 20, 0.16);
+      border-color: rgba(168, 120, 20, 0.36);
+      color: #7a4f00;
+    }
+    body.light-theme .event-item {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(20, 43, 40, 0.1);
+      color: #142b28;
+    }
+    body.light-theme .converter-box {
+      background: rgba(255, 255, 255, 0.82);
+      border-color: rgba(20, 43, 40, 0.12);
+    }
+    body.light-theme .converter-result {
+      background: rgba(20, 43, 40, 0.05);
+      border-color: rgba(20, 43, 40, 0.14);
+      color: #142b28;
+    }
+    body.light-theme input,
+    body.light-theme select {
+      background: #ffffff !important;
+      color: #142b28 !important;
+      border-color: rgba(20, 43, 40, 0.22) !important;
+    }
+    body.light-theme .ads-hub-section {
+      background: #f8f3e8;
+      border-color: rgba(168, 120, 20, 0.35);
+    }
+    body.light-theme .ads-hub-header h2 { color: #8c5c00; }
+    body.light-theme .ads-click-stat,
+    body.light-theme .intl-ad-meta { color: #496662; }
+    body.light-theme .intl-ad-slot {
+      background: rgba(255, 255, 255, 0.88);
+      color: #2f4f4b;
+      border-color: rgba(15, 118, 110, 0.36);
+    }
+    body.light-theme .ads-format-badge {
+      background: rgba(201, 141, 20, 0.14);
+      border-color: rgba(168, 120, 20, 0.4);
+      color: #7a4f00;
+    }
   </style>
   <link rel="stylesheet" href="./ads-styles.css" />
 </head>
@@ -713,6 +901,7 @@
           </div>
         </a>
         <div class="nav-actions">
+          <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="تغییر رنگ زمینه">☀️ زمینه روشن</button>
           <a class="btn-mini btn-ghost" href="./index.html">← صفحه اصلی</a>
           <a class="btn-mini btn-ghost" href="./ghor-history.html">🏛️ تاریخ غور</a>
           <a class="btn-mini" href="./MinarJamCalendar.apk" download="MinarJamCalendar.apk">دانلود اپ</a>
@@ -1299,6 +1488,34 @@
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
           navigator.serviceWorker.register('./service-worker.js').catch(function () {});
+        });
+      }
+
+      // Theme switcher (synced with index.html & ghor-history.html)
+      var THEME_KEY = "minar_ghor_theme";
+      var themeBtn = document.getElementById("themeToggleBtn");
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(mode) {
+        var isLight = mode === "light";
+        document.body.classList.toggle("light-theme", isLight);
+        if (themeBtn) {
+          themeBtn.textContent = isLight ? "🌙 زمینه تیره" : "☀️ زمینه روشن";
+        }
+        if (themeMeta) {
+          themeMeta.setAttribute("content", isLight ? "#f4ede0" : "#041917");
+        }
+      }
+
+      var savedTheme = "dark";
+      try { savedTheme = localStorage.getItem(THEME_KEY) || "dark"; } catch (e) {}
+      applyTheme(savedTheme);
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = document.body.classList.contains("light-theme") ? "dark" : "light";
+          try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+          applyTheme(next);
         });
       }
 
