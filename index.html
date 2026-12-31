@@ -70,6 +70,10 @@
         "inLanguage": ["fa", "ps", "ar", "ur", "en", "tr", "hi"],
         "url": "https://minarjamcalendarapk.vercel.app/",
         "downloadUrl": "https://minarjamcalendarapk.vercel.app/MinarJamCalendar.apk",
+        "installUrl": "https://myket.ir/app/com.aistudio.multicalendar.qkzptm",
+        "sameAs": [
+          "https://myket.ir/app/com.aistudio.multicalendar.qkzptm"
+        ],
         "image": "https://minarjamcalendarapk.vercel.app/web-assets/minar-jam.jpg",
         "author": {
           "@type": "Person",
@@ -307,25 +311,35 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 13px;
-      min-height: 38px;
+      padding: 8px 14px;
+      min-height: 40px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-soft);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.06));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-bottom: 3px solid rgba(0, 0, 0, 0.45);
       color: var(--text);
       text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 700;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      font-size: 12.6px;
+      font-weight: 800;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.12s ease;
     }
     .nav-pill:hover {
-      background: rgba(255, 213, 79, 0.16);
-      border-color: rgba(255, 213, 79, 0.5);
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, rgba(255, 213, 79, 0.24), rgba(255, 213, 79, 0.12));
+      border-color: rgba(255, 213, 79, 0.65);
+      border-bottom-color: rgba(184, 126, 10, 0.85);
       color: var(--gold);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.34);
+    }
+    .nav-pill:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
     }
     .nav-pill-gold {
-      background: rgba(255, 213, 79, 0.14);
-      border-color: rgba(255, 213, 79, 0.45);
+      background: linear-gradient(180deg, rgba(255, 224, 130, 0.26), rgba(230, 168, 19, 0.16));
+      border-color: rgba(255, 213, 79, 0.62);
+      border-bottom: 3px solid rgba(168, 114, 10, 0.75);
       color: var(--gold);
     }
 
@@ -360,29 +374,37 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 12px;
-      min-height: 36px;
+      padding: 7px 13px;
+      min-height: 38px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
-      color: #d9eeeb;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-bottom: 3px solid rgba(0, 0, 0, 0.4);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+      color: #e4f4f1;
       font-family: inherit;
-      font-size: 12.2px;
-      font-weight: 700;
+      font-size: 12.3px;
+      font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.12s ease;
     }
     .lang-btn:hover {
-      background: rgba(255, 213, 79, 0.14);
-      border-color: rgba(255, 213, 79, 0.42);
+      transform: translateY(-1px);
+      background: rgba(255, 213, 79, 0.18);
+      border-color: rgba(255, 213, 79, 0.55);
       color: #fff;
     }
+    .lang-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    }
     .lang-btn.active {
-      background: linear-gradient(135deg, #ffe79a, #ffd54f);
+      background: linear-gradient(180deg, #ffea9f 0%, #ffd54f 60%, #e4a814 100%);
       border-color: #ffe082;
+      border-bottom: 3px solid #a87206;
       color: #061c1a;
-      box-shadow: 0 4px 14px rgba(255, 213, 79, 0.28);
+      box-shadow: 0 6px 18px rgba(255, 213, 79, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
 
     /* Hero Split Section */
@@ -470,20 +492,67 @@
       width: 100%;
       min-height: 62px;
       padding: 12px 20px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #ffe9a3 0%, #ffd54f 52%, #e6a813 100%);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffefb4 0%, #ffd54f 50%, #e6a813 100%);
+      border: 1px solid #ffe58a;
+      border-bottom: 4px solid #a87206;
       color: var(--ink);
       text-decoration: none;
       font-weight: 900;
       font-size: clamp(15px, 2.5vw, 17px);
-      box-shadow: 0 14px 34px rgba(232, 171, 22, 0.34);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 12px 28px rgba(220, 158, 12, 0.38), inset 0 1.5px 0 rgba(255, 255, 255, 0.72);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
     .btn-download:hover {
       transform: translateY(-2px);
-      box-shadow: 0 18px 42px rgba(232, 171, 22, 0.44);
+      box-shadow: 0 16px 36px rgba(220, 158, 12, 0.48), inset 0 1.5px 0 rgba(255, 255, 255, 0.8);
     }
-    .btn-download:active { transform: scale(0.99); }
+    .btn-download:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+      box-shadow: 0 5px 14px rgba(220, 158, 12, 0.34);
+    }
+
+    .btn-myket {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      margin-top: 10px;
+      padding: 10px 18px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, #32b2ff 0%, #0091ea 52%, #006cb8 100%);
+      border: 1px solid #64c4ff;
+      border-bottom: 4px solid #004980;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: clamp(14.5px, 2.3vw, 16px);
+      box-shadow: 0 10px 24px rgba(0, 145, 234, 0.36), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-myket:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 145, 234, 0.48), inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+    }
+    .btn-myket:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+      box-shadow: 0 4px 12px rgba(0, 145, 234, 0.3);
+    }
+    .myket-badge-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
+    }
 
     .btn-download-icon {
       width: 40px;
@@ -519,20 +588,29 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      min-height: 44px;
-      padding: 9px 14px;
-      border-radius: 13px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-soft);
+      min-height: 48px;
+      padding: 10px 15px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-bottom: 3px solid rgba(0, 0, 0, 0.42);
       color: var(--text);
       text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 7px 18px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.12s ease;
     }
     .hero-secondary-row a:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 213, 79, 0.42);
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, rgba(255, 213, 79, 0.2), rgba(255, 255, 255, 0.09));
+      border-color: rgba(255, 213, 79, 0.55);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34);
+    }
+    .hero-secondary-row a:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
     }
 
     /* Hero visual card */
@@ -1005,20 +1083,23 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 38px;
-      padding: 6px 13px;
+      min-height: 40px;
+      padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(255, 213, 79, 0.14);
-      border: 1px solid rgba(255, 213, 79, 0.48);
+      background: linear-gradient(180deg, rgba(255, 224, 130, 0.24), rgba(255, 213, 79, 0.12));
+      border: 1px solid rgba(255, 213, 79, 0.58);
+      border-bottom: 3px solid rgba(168, 114, 10, 0.72);
       color: var(--gold);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12.6px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.14s ease, background 0.15s ease;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.12s ease;
     }
-    .theme-toggle-btn:hover { transform: translateY(-1px); background: rgba(255, 213, 79, 0.22); }
+    .theme-toggle-btn:hover { transform: translateY(-2px); background: rgba(255, 213, 79, 0.26); }
+    .theme-toggle-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
 
     body.light-theme {
       --bg-top: #fcf9f2;
@@ -1053,32 +1134,47 @@
     body.light-theme .top-nav,
     body.light-theme .ghor-footer { border-color: rgba(20, 43, 40, 0.12); }
     body.light-theme .nav-pill {
-      background: rgba(20, 43, 40, 0.05);
-      color: var(--text);
+      background: linear-gradient(180deg, #ffffff 0%, #f1ebe0 100%);
+      border: 1px solid rgba(20, 43, 40, 0.22);
+      border-bottom: 3px solid rgba(20, 43, 40, 0.34);
+      color: #122926;
+      box-shadow: 0 5px 12px rgba(92, 66, 22, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    body.light-theme .nav-pill:hover {
+      background: linear-gradient(180deg, #fff6db 0%, #f4dfa2 100%);
+      border-color: #b77e0d;
+      border-bottom-color: #8c5c00;
+      color: #6e4600;
     }
     body.light-theme .nav-pill-gold {
-      background: rgba(201, 141, 20, 0.14);
-      border-color: rgba(168, 120, 20, 0.42);
-      color: #7c4f00;
+      background: linear-gradient(180deg, #fff3c9 0%, #f2d479 100%);
+      border: 1px solid #c9921e;
+      border-bottom: 3px solid #8c5c00;
+      color: #5c3a00;
     }
     body.light-theme .theme-toggle-btn {
-      background: #142b28;
-      border-color: #142b28;
+      background: linear-gradient(180deg, #1d3c38 0%, #0f2522 100%);
+      border: 1px solid #0d211f;
+      border-bottom: 3px solid #040d0c;
       color: #ffe082;
+      box-shadow: 0 5px 14px rgba(10, 28, 26, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
     body.light-theme .lang-bar {
-      background: rgba(20, 43, 40, 0.05);
-      border-color: rgba(20, 43, 40, 0.1);
+      background: rgba(20, 43, 40, 0.06);
+      border-color: rgba(20, 43, 40, 0.14);
     }
     body.light-theme .lang-btn {
-      background: rgba(255, 255, 255, 0.78);
-      border-color: rgba(20, 43, 40, 0.14);
-      color: #1e3d39;
+      background: linear-gradient(180deg, #ffffff 0%, #f2ece2 100%);
+      border: 1px solid rgba(20, 43, 40, 0.22);
+      border-bottom: 3px solid rgba(20, 43, 40, 0.32);
+      color: #163330;
+      box-shadow: 0 3px 8px rgba(92, 66, 22, 0.1), inset 0 1px 0 #fff;
     }
     body.light-theme .lang-btn.active {
-      background: linear-gradient(135deg, #f3c859, #d99b18);
+      background: linear-gradient(180deg, #f8d671 0%, #e0a31c 100%);
       color: #061c1a;
       border-color: #b77e0d;
+      border-bottom: 3px solid #7a4f00;
     }
     body.light-theme h1 {
       background: linear-gradient(135deg, #7a4c00 0%, #b07408 58%, #0f5f57 100%);
@@ -1108,8 +1204,17 @@
       color: #142b28;
     }
     body.light-theme .hero-secondary-row a {
-      background: rgba(20, 43, 40, 0.05);
-      color: #142b28;
+      background: linear-gradient(180deg, #ffffff 0%, #f1ebdf 100%);
+      border: 1px solid rgba(20, 43, 40, 0.22);
+      border-bottom: 3px solid rgba(20, 43, 40, 0.34);
+      color: #122926;
+      box-shadow: 0 7px 16px rgba(92, 66, 22, 0.13), inset 0 1px 0 #ffffff;
+    }
+    body.light-theme .hero-secondary-row a:hover {
+      background: linear-gradient(180deg, #fff6da 0%, #f5e2aa 100%);
+      border-color: #b77e0d;
+      border-bottom-color: #8c5c00;
+      color: #5c3a00;
     }
     body.light-theme .date-chip.chip-shamsi {
       background: linear-gradient(145deg, rgba(201, 141, 20, 0.16), rgba(255, 250, 238, 0.9));
@@ -1301,6 +1406,15 @@
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink:0;">
                 <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
+            </a>
+            <a id="myketDownloadBtn" class="btn-myket" href="https://myket.ir/app/com.aistudio.multicalendar.qkzptm" target="_blank" rel="noopener noreferrer">
+              <span class="myket-badge-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 7.5L12 3l8 4.5v9L12 21l-8-4.5v-9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M9.5 11.5l2.5 2.5 2.5-2.5M12 8.5v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span data-i18n="myketCta">دریافت نسخه رسمی از مایکت (Myket) ↗</span>
             </a>
             <div class="download-meta">
               <span id="apkMeta">فرمت: APK رسمی اندروید • حجم: حدود ۳.۷ مگابایت</span>
@@ -1625,6 +1739,7 @@
           heroSubtitle: "اپلیکیشن جامع تقویم هجری شمسی (افغانی و ایرانی)، هجری قمری و میلادی همراه با اوقات شرعی دقیق، قبله‌نمای واقعی، مبدل تاریخ، مناسبت‌ها و ویجت صفحه اصلی.",
           heritageQuote: "«از تمدن ارزشمند غوری‌ها تا ارزش‌های اسلامی؛ از حمایت شما مردم عزیز سپاس فراوان»",
           downloadCta: "دانلود مستقیم و رایگان (APK)",
+          myketCta: "دریافت نسخه رسمی از مایکت (Myket) ↗",
           apkMetaTpl: "فرمت: APK رسمی اندروید • حجم: {size} مگابایت",
           apkMetaDefault: "فرمت: APK رسمی اندروید • حجم: حدود ۳.۷ مگابایت",
           androidReq: "اندروید ۷.۰ به بالا",
@@ -1701,6 +1816,7 @@
           heroSubtitle: "بشپړ هجري شمسي (افغاني او ایراني)، هجري قمري او میلادي جنتري د دقیقو لمونځ وختونو، اصلي قبله‌نما، نېټه بدلونکي، مناسبتونو او ویجیټ سره.",
           heritageQuote: "«د غوریانو له ارزښتناک تمدن څخه تر اسلامي ارزښتونو پورې؛ ستاسو له ملاتړ څخه ډېره مننه»",
           downloadCta: "مستقیم او وړیا ډاونلوډ (APK)",
+          myketCta: "له مایکت څخه رسمي نسخه ترلاسه کړئ (Myket) ↗",
           apkMetaTpl: "بڼه: رسمي اندروید APK • اندازه: {size} MB",
           apkMetaDefault: "بڼه: رسمي اندروید APK • اندازه: نږدې ۳.۷ MB",
           androidReq: "اندروید ۷.۰ او پورته",
@@ -1777,6 +1893,7 @@
           heroSubtitle: "تطبيق شامل للتقويم الهجري الشمسي (الأفغاني والإيراني)، الهجري القمري، والميلادي مع مواقيت الصلاة الدقيقة، بوصلة القبلة الحقيقية، محول التاريخ والمناسبات.",
           heritageQuote: "«من حضارة الغوريين العريقة إلى القيم الإسلامية السامية؛ شكراً جزيلاً لدعمكم الكريم»",
           downloadCta: "تحميل مباشر ومجاني (APK)",
+          myketCta: "تحميل النسخة الرسمية من مايكت (Myket) ↗",
           apkMetaTpl: "الصيغة: APK رسمي لأندرويد • الحجم: {size} ميجابايت",
           apkMetaDefault: "الصيغة: APK رسمي لأندرويد • الحجم: حوالي 3.7 ميجابايت",
           androidReq: "أندرويد 7.0 فأحدث",
@@ -1853,6 +1970,7 @@
           heroSubtitle: "مکمل ہجری شمسی (افغانی اور ایرانی)، ہجری قمری اور عیسوی کیلنڈر، درست نماز کے اوقات، حقیقی قبلہ نما، تاریخ کنورٹر، ایونٹس اور ہوم ویجیٹ کے ساتھ۔",
           heritageQuote: "«غوریوں کی عظیم تہذیب سے اسلامی اقدار تک؛ آپ سب کے تعاون کا تہِ دل سے شکریہ»",
           downloadCta: "براہِ راست اور مفت ڈاؤن لوڈ (APK)",
+          myketCta: "مائکٹ سے آفیشل ورژن حاصل کریں (Myket) ↗",
           apkMetaTpl: "فارمیٹ: آفیشل اینڈرائیڈ APK • سائز: {size} MB",
           apkMetaDefault: "فارمیٹ: آفیشل اینڈرائیڈ APK • سائز: تقریباً 3.7 MB",
           androidReq: "اینڈرائیڈ 7.0 یا اوپر",
@@ -1929,6 +2047,7 @@
           heroSubtitle: "All-in-one Solar Hijri (Afghan & Iranian), Islamic Lunar Hijri, and Gregorian calendar with accurate prayer times, real sensor Qibla compass, date converter, and home widgets.",
           heritageQuote: "“From the treasured civilization of the Ghurids to Islamic values — thank you for your support.”",
           downloadCta: "Direct Free Download (APK)",
+          myketCta: "Get Official App on Myket ↗",
           apkMetaTpl: "Format: Official Android APK • Size: {size} MB",
           apkMetaDefault: "Format: Official Android APK • Size: ~3.7 MB",
           androidReq: "Android 7.0 or higher",
@@ -2005,6 +2124,7 @@
           heroSubtitle: "Hicri Şemsi (Afgan ve İran), Hicri Kameri ve Miladi takvimler; doğru namaz vakitleri, gerçek sensörlü kıble pusulası, tarih dönüştürücü ve widget desteğiyle tek uygulamada.",
           heritageQuote: "“Gurluların kıymetli medeniyetinden İslami değerlere — desteğiniz için çok teşekkürler.”",
           downloadCta: "Doğrudan ve Ücretsiz İndir (APK)",
+          myketCta: "Myket'ten Resmi Sürümü İndir ↗",
           apkMetaTpl: "Biçim: Resmi Android APK • Boyut: {size} MB",
           apkMetaDefault: "Biçim: Resmi Android APK • Boyut: ~3.7 MB",
           androidReq: "Android 7.0 ve üzeri",
@@ -2081,6 +2201,7 @@
           heroSubtitle: "सटीक नमाज़ के समय, असली क़िबला कंपास, तिथि परिवर्तक, त्योहारों और होम विजेट के साथ संपूर्ण हिजरी शम्सी (अफ़ग़ानी और ईरानी), हिजरी क़मरी और ग्रेगोरियन कैलेंडर।",
           heritageQuote: "“ग़ोरी सभ्यता की अमूल्य विरासत से इस्लामी मूल्यों तक — आपके सहयोग के लिए बहुत-बहुत धन्यवाद।”",
           downloadCta: "सीधा और मुफ़्त डाउनलोड (APK)",
+          myketCta: "Myket से आधिकारिक ऐप डाउनलोड करें ↗",
           apkMetaTpl: "फ़ॉर्मेट: आधिकारिक एंड्रॉइड APK • आकार: {size} MB",
           apkMetaDefault: "फ़ॉर्मेट: आधिकारिक एंड्रॉइड APK • आकार: लगभग 3.7 MB",
           androidReq: "एंड्रॉइड 7.0 या ऊपर",

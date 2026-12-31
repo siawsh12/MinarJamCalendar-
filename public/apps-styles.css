@@ -133,36 +133,77 @@
   justify-content: center;
   gap: 10px;
   width: 100%;
-  min-height: 50px;
+  min-height: 52px;
   padding: 10px 16px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #ffe79a 0%, #ffd54f 55%, #e6a813 100%);
+  background: linear-gradient(180deg, #ffefb4 0%, #ffd54f 55%, #e6a813 100%);
   color: #061c1a;
   text-decoration: none;
-  font-weight: 800;
+  font-weight: 900;
   font-size: 14px;
-  border: none;
+  border: 1px solid #ffe58a;
+  border-bottom: 4px solid #a87206;
   cursor: pointer;
   font-family: inherit;
-  box-shadow: 0 10px 24px rgba(232, 171, 22, 0.28);
-  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  box-shadow: 0 10px 24px rgba(220, 158, 12, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.68);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .app-card-dl-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 30px rgba(232, 171, 22, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(220, 158, 12, 0.44);
+}
+
+.app-card-dl-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+  box-shadow: 0 4px 12px rgba(220, 158, 12, 0.28);
+}
+
+.app-card-myket-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 9px 16px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #32b2ff 0%, #0091ea 55%, #006cb8 100%);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 13.5px;
+  border: 1px solid #64c4ff;
+  border-bottom: 4px solid #004980;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 9px 22px rgba(0, 145, 234, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.42);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.app-card-myket-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 28px rgba(0, 145, 234, 0.45);
+}
+
+.app-card-myket-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+  box-shadow: 0 4px 10px rgba(0, 145, 234, 0.28);
 }
 
 .app-card-dl-btn.is-secondary {
-  background: rgba(94, 234, 212, 0.14);
-  border: 1px solid rgba(94, 234, 212, 0.46);
+  background: linear-gradient(180deg, rgba(94, 234, 212, 0.2), rgba(94, 234, 212, 0.1));
+  border: 1px solid rgba(94, 234, 212, 0.52);
+  border-bottom: 3px solid rgba(15, 118, 110, 0.72);
   color: #ccfbf1;
-  box-shadow: none;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
 }
 
 .app-card-dl-btn.is-secondary:hover {
-  background: rgba(94, 234, 212, 0.22);
-  box-shadow: none;
+  background: rgba(94, 234, 212, 0.24);
+  box-shadow: 0 9px 18px rgba(0, 0, 0, 0.28);
 }
 
 .app-card-dl-btn img {

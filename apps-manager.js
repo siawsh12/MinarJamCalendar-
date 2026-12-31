@@ -69,6 +69,7 @@
       app1Sub: "نسخه ۱.۴ • اندروید ۷.۰ به بالا",
       app1Desc: "تقویم هجری شمسی (افغانی و ایرانی)، قمری و میلادی همراه با اوقات شرعی دقیق، قبله‌نمای واقعی و مناسبت‌های رسمی.",
       app1Cta: "دانلود تقویم منار جام (APK)",
+      app1Myket: "دریافت از مایکت (Myket) ↗",
       app1Foot: "فرمت: APK رسمی • حدود ۳.۷ مگابایت",
       app2BadgeActive: "اپلیکیشن دوم • جدید",
       app2BadgeSoon: "جایگاه اپلیکیشن دوم • به زودی",
@@ -88,6 +89,7 @@
       app1Sub: "نسخه ۱.۴ • اندروید ۷.۰+",
       app1Desc: "هجري شمسي، قمري او میلادي جنتري د دقیقو لمونځ وختونو او ریښتینې قبله‌نما سره.",
       app1Cta: "د منار جام جنتري ډاونلوډ",
+      app1Myket: "له مایکت څخه ترلاسه کړئ (Myket) ↗",
       app1Foot: "رسمي APK • نږدې ۳.۷ MB",
       app2BadgeActive: "دویم اپلیکیشن • نوی",
       app2BadgeSoon: "د دویم اپلیکیشن ځای • ژر",
@@ -107,6 +109,7 @@
       app1Sub: "الإصدار 1.4 • أندرويد 7.0+",
       app1Desc: "التقويم الشمسي والقمري والميلادي مع مواقيت الصلاة الدقيقة وبوصلة القبلة الحقيقية.",
       app1Cta: "تحميل تقويم منار جام (APK)",
+      app1Myket: "تحميل من مايكت (Myket) ↗",
       app1Foot: "صيغة APK رسمية • ~3.7 MB",
       app2BadgeActive: "التطبيق الثاني • جديد",
       app2BadgeSoon: "مكان التطبيق الثاني • قريباً",
@@ -126,6 +129,7 @@
       app1Sub: "ورژن 1.4 • اینڈرائیڈ 7.0+",
       app1Desc: "ہجری شمسی، قمری اور عیسوی کیلنڈر، درست نماز کے اوقات اور قبلہ نما کے ساتھ۔",
       app1Cta: "منار جام کیلنڈر ڈاؤن لوڈ",
+      app1Myket: "مائکٹ سے حاصل کریں (Myket) ↗",
       app1Foot: "آفیشل APK • تقریباً 3.7 MB",
       app2BadgeActive: "دوسری ایپ • نئی",
       app2BadgeSoon: "دوسری ایپ کی جگہ • جلد",
@@ -145,6 +149,7 @@
       app1Sub: "Version 1.4 • Android 7.0+",
       app1Desc: "Solar Hijri, Islamic Lunar, and Gregorian calendar with accurate prayer times and real Qibla compass.",
       app1Cta: "Download Minar Jam (APK)",
+      app1Myket: "Get on Myket ↗",
       app1Foot: "Official APK • ~3.7 MB",
       app2BadgeActive: "Second App • New",
       app2BadgeSoon: "Second App Slot • Coming Soon",
@@ -164,6 +169,7 @@
       app1Sub: "Sürüm 1.4 • Android 7.0+",
       app1Desc: "Hicri Şemsi, Kameri ve Miladi takvim, namaz vakitleri ve gerçek kıble pusulası.",
       app1Cta: "Minar Jam İndir (APK)",
+      app1Myket: "Myket'ten İndir ↗",
       app1Foot: "Resmi APK • ~3.7 MB",
       app2BadgeActive: "İkinci Uygulama • Yeni",
       app2BadgeSoon: "İkinci Uygulama • Yakında",
@@ -183,6 +189,7 @@
       app1Sub: "संस्करण 1.4 • एंड्रॉइड 7.0+",
       app1Desc: "हिजरी शम्सी, क़मरी और ग्रेगोरियन कैलेंडर, सटीक नमाज़ समय और क़िबला कंपास के साथ।",
       app1Cta: "मीनार जाम डाउनलोड (APK)",
+      app1Myket: "Myket से डाउनलोड करें ↗",
       app1Foot: "आधिकारिक APK • ~3.7 MB",
       app2BadgeActive: "दूसरा ऐप • नया",
       app2BadgeSoon: "दूसरा ऐप • जल्द आ रहा है",
@@ -379,6 +386,9 @@
           '<a class="app-card-dl-btn" href="./MinarJamCalendar.apk" download="MinarJamCalendar.apk">' +
             '<img src="./web-assets/app-icon.png" alt="" aria-hidden="true" />' +
             '<span>' + escapeHtml(t.app1Cta) + '</span>' +
+          '</a>' +
+          '<a class="app-card-myket-btn" href="https://myket.ir/app/com.aistudio.multicalendar.qkzptm" target="_blank" rel="noopener noreferrer">' +
+            '<span>🛍️ ' + escapeHtml(t.app1Myket) + '</span>' +
           '</a>' +
           '<div class="app-card-foot"><span>' + escapeHtml(t.app1Foot) + '</span><span dir="ltr">MinarJamCalendar.apk</span></div>' +
         '</div>' +
