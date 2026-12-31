@@ -18,6 +18,9 @@
   <meta name="theme-color" content="#05211e" />
   <link rel="icon" type="image/png" href="./web-assets/app-icon.png" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./ads-styles.css" />
   <script type="application/ld+json">
   {
@@ -47,8 +50,40 @@
       --border-gold: rgba(255, 213, 79, 0.36);
       --border-soft: rgba(255, 255, 255, 0.12);
       --text: #f5f9f8;
+      --text-body: #e4f0ee;
       --muted: #b9dad6;
       --ink: #071e1c;
+      --hero-bg: linear-gradient(135deg, rgba(255, 213, 79, 0.1), rgba(30, 75, 122, 0.2));
+      --featured-bg: linear-gradient(135deg, rgba(255, 213, 79, 0.08), rgba(11, 35, 35, 0.6));
+      --era-color: #a7f3d0;
+      --era-bg: rgba(77, 182, 172, 0.16);
+      --era-border: rgba(77, 182, 172, 0.36);
+      --ghost-bg: rgba(255, 255, 255, 0.08);
+      --shell-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 224, 130, 0.16);
+    }
+
+    body.light-theme {
+      --bg-top: #fcf9f2;
+      --bg-mid: #f4ede0;
+      --bg-bot: #ebe1ce;
+      --card-bg: rgba(255, 253, 249, 0.96);
+      --card-inner: #f8f3e8;
+      --gold: #8c5c00;
+      --gold-solid: #c48814;
+      --emerald: #0f766e;
+      --border-gold: rgba(168, 120, 20, 0.35);
+      --border-soft: rgba(24, 50, 47, 0.12);
+      --text: #142b28;
+      --text-body: #24403c;
+      --muted: #4b6864;
+      --ink: #fffdf7;
+      --hero-bg: linear-gradient(135deg, rgba(196, 136, 20, 0.11), rgba(15, 118, 110, 0.07));
+      --featured-bg: linear-gradient(135deg, rgba(196, 136, 20, 0.12), #fffaf0);
+      --era-color: #0b5a53;
+      --era-bg: rgba(15, 118, 110, 0.1);
+      --era-border: rgba(15, 118, 110, 0.28);
+      --ghost-bg: rgba(20, 43, 40, 0.06);
+      --shell-shadow: 0 18px 46px rgba(92, 66, 22, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -67,6 +102,16 @@
         repeating-linear-gradient(60deg, rgba(255, 213, 79, 0.025) 0 1px, transparent 1px 28px),
         repeating-linear-gradient(-60deg, rgba(255, 213, 79, 0.025) 0 1px, transparent 1px 28px),
         linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bot) 100%);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    body.light-theme {
+      background-image:
+        radial-gradient(circle at 16% 6%, rgba(196, 136, 20, 0.14), transparent 38%),
+        radial-gradient(circle at 86% 14%, rgba(15, 118, 110, 0.1), transparent 42%),
+        repeating-linear-gradient(60deg, rgba(168, 120, 20, 0.03) 0 1px, transparent 1px 30px),
+        repeating-linear-gradient(-60deg, rgba(168, 120, 20, 0.03) 0 1px, transparent 1px 30px),
+        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
     }
 
     .container { max-width: 900px; margin: 0 auto; }
@@ -76,7 +121,7 @@
       border: 1px solid var(--border-gold);
       border-radius: 26px;
       padding: 24px 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 224, 130, 0.16);
+      box-shadow: var(--shell-shadow);
       overflow: hidden;
     }
 
@@ -142,17 +187,35 @@
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--ghost-bg);
       color: var(--text);
       border: 1px solid var(--border-soft);
     }
+
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--ghost-bg);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      font-size: 13px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+    .theme-toggle-btn:hover { transform: translateY(-1px); }
 
     .hero-banner {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       gap: 18px;
       align-items: center;
-      background: linear-gradient(135deg, rgba(255, 213, 79, 0.1), rgba(30, 75, 122, 0.2));
+      background: var(--hero-bg);
       border: 1px solid var(--border-gold);
       border-radius: 22px;
       padding: 16px;
@@ -178,7 +241,7 @@
     .hero-banner p {
       margin: 0;
       font-size: 14px;
-      color: #e6f2f0;
+      color: var(--text-body);
     }
 
     .section-title {
@@ -233,9 +296,9 @@
     }
 
     .sultan-card.featured {
-      border-color: rgba(255, 213, 79, 0.48);
+      border-color: var(--border-gold);
       border-right: 4px solid var(--gold-solid);
-      background: linear-gradient(135deg, rgba(255, 213, 79, 0.08), rgba(11, 35, 35, 0.6));
+      background: var(--featured-bg);
     }
 
     .sultan-head {
@@ -257,9 +320,9 @@
     .sultan-era {
       font-size: 12px;
       font-weight: 700;
-      color: #a7f3d0;
-      background: rgba(77, 182, 172, 0.16);
-      border: 1px solid rgba(77, 182, 172, 0.36);
+      color: var(--era-color);
+      background: var(--era-bg);
+      border: 1px solid var(--era-border);
       border-radius: 999px;
       padding: 2px 10px;
     }
@@ -267,7 +330,107 @@
     .sultan-card p {
       margin: 0;
       font-size: 13.8px;
-      color: #e4f0ee;
+      color: var(--text-body);
+    }
+
+    /* Historical Gallery */
+    .history-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+
+    .gallery-card {
+      margin: 0;
+      background: var(--card-inner);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    body.light-theme .gallery-card {
+      box-shadow: 0 10px 26px rgba(92, 66, 22, 0.12);
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .gallery-card figcaption {
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    .gallery-card figcaption strong {
+      display: block;
+      color: var(--gold);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    /* Light-theme readability overrides for shared ads hub */
+    body.light-theme .ads-hub-section {
+      background: #f8f3e8;
+      border-color: rgba(168, 120, 20, 0.35);
+    }
+    body.light-theme .ads-hub-header h2 { color: #8c5c00; }
+    body.light-theme .ads-click-stat,
+    body.light-theme .intl-ad-meta { color: #4b6864; }
+    body.light-theme .intl-ad-slot {
+      background: rgba(255, 255, 255, 0.85);
+      color: #36524e;
+      border-color: rgba(15, 118, 110, 0.38);
+    }
+    body.light-theme .ads-format-badge {
+      background: rgba(196, 136, 20, 0.14);
+      border-color: rgba(168, 120, 20, 0.42);
+      color: #8c5c00;
+    }
+
+    /* Lightbox */
+    .lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10020;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      cursor: zoom-out;
+    }
+    .lightbox-overlay.open { display: flex; }
+    .lightbox-inner {
+      max-width: 960px;
+      width: 100%;
+      text-align: center;
+    }
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 224, 130, 0.6);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox-caption {
+      margin-top: 12px;
+      color: #fff3c4;
+      font-size: 14px;
+      font-weight: 700;
     }
 
     .legacy-grid {
@@ -310,6 +473,7 @@
     @media (max-width: 720px) {
       .hero-banner { grid-template-columns: 1fr; }
       .hero-banner img { height: 200px; }
+      .history-gallery { grid-template-columns: 1fr; }
       .main-shell { padding: 18px 14px; }
       .top-ornament { margin: -18px -14px 16px; }
     }
@@ -328,7 +492,8 @@
             <small>از پایتخت باشکوه فیروزکوه تا منار ماندگار جام</small>
           </div>
         </a>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="تغییر رنگ زمینه">☀️ زمینه روشن</button>
           <a class="btn-mini btn-ghost" href="./index.html">← صفحه اصلی</a>
           <a class="btn-mini btn-ghost" href="./calendar.html">📅 تقویم آنلاین</a>
           <a class="btn-mini" href="./MinarJamCalendar.apk" download="MinarJamCalendar.apk">دانلود اپ</a>
@@ -365,6 +530,24 @@
           <strong>فیروزکوه</strong>
           <span>پایتخت تاریخی سلسله غوریان در کنار هریرود</span>
         </div>
+      </section>
+
+      <h2 class="section-title">تصاویر و بازسازی تاریخی تمدن غوری‌ها</h2>
+      <section class="history-gallery" aria-label="گالری تصاویر تاریخی غوری‌ها">
+        <figure class="gallery-card">
+          <img class="zoomable-img" src="./web-assets/ghor-firozkoh.jpg" alt="تصویرسازی تاریخی پایتخت فیروزکوه در دره هریرود غور" loading="lazy" />
+          <figcaption>
+            <strong>پایتخت تاریخی فیروزکوه و دره هریرود</strong>
+            تصویرسازی تاریخی از دژهای کوهستانی، کاروان‌سراها و منار سربرافراشته غوری‌ها در کنار رود فیروزه‌ای هریرود.
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img class="zoomable-img" src="./web-assets/ghurid-herat-mosque.jpg" alt="معماری اسلامی دوره غوریان و مسجد جامع هرات با کاشی‌کاری فیروزه‌ای" loading="lazy" />
+          <figcaption>
+            <strong>شکوه معماری اسلامی؛ مسجد جامع هرات</strong>
+            تصویرسازی از ایوان‌های آجری، کاشی‌کاری‌های فیروزه‌ای و لاجوردی و کتیبه‌های کوفی یادگار عصر سلطان غیاث‌الدین غوری.
+          </figcaption>
+        </figure>
       </section>
 
       <h2 class="section-title">سلاطین برجسته سلسله غوری‌ها</h2>
@@ -500,6 +683,64 @@
       تقویم منار جام • از تمدن ارزشمند غوری‌ها تا ارزش‌های اسلامی • سپاس از همراهی شما مردم عزیز
     </footer>
   </div>
+
+  <div id="imgLightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="بزرگ‌نمایی تصویر">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <div id="lightboxCap" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var THEME_KEY = "minar_ghor_theme";
+      var toggleBtn = document.getElementById("themeToggleBtn");
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(mode) {
+        var isLight = mode === "light";
+        document.body.classList.toggle("light-theme", isLight);
+        if (toggleBtn) {
+          toggleBtn.textContent = isLight ? "🌙 زمینه تیره" : "☀️ زمینه روشن";
+        }
+        if (themeMeta) {
+          themeMeta.setAttribute("content", isLight ? "#f4ede0" : "#05211e");
+        }
+      }
+
+      var saved = "dark";
+      try {
+        saved = localStorage.getItem(THEME_KEY) || "dark";
+      } catch (e) {}
+      applyTheme(saved);
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          var next = document.body.classList.contains("light-theme") ? "dark" : "light";
+          try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+          applyTheme(next);
+        });
+      }
+
+      var lightbox = document.getElementById("imgLightbox");
+      var lbImg = document.getElementById("lightboxImg");
+      var lbCap = document.getElementById("lightboxCap");
+      document.querySelectorAll(".zoomable-img").forEach(function (img) {
+        img.addEventListener("click", function () {
+          if (!lightbox || !lbImg) return;
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || "";
+          if (lbCap) lbCap.textContent = img.alt || "";
+          lightbox.classList.add("open");
+        });
+      });
+      if (lightbox) {
+        lightbox.addEventListener("click", function () {
+          lightbox.classList.remove("open");
+        });
+      }
+    })();
+  </script>
   <script src="./ads-manager.js"></script>
 </body>
 </html>
