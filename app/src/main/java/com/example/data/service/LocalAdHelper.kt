@@ -148,7 +148,7 @@ object LocalAdHelper {
                 BitmapFactory.decodeStream(it, null, decodeOpts)
             } ?: return@withContext null
 
-            val maxDim = 360
+            val maxDim = 280
             val scale = minOf(maxDim.toFloat() / decoded.width, maxDim.toFloat() / decoded.height, 1f)
             val targetW = (decoded.width * scale).toInt().coerceAtLeast(1)
             val targetH = (decoded.height * scale).toInt().coerceAtLeast(1)
@@ -161,7 +161,7 @@ object LocalAdHelper {
             }
 
             val baos = ByteArrayOutputStream()
-            scaled.compress(Bitmap.CompressFormat.JPEG, 72, baos)
+            scaled.compress(Bitmap.CompressFormat.JPEG, 62, baos)
             scaled.recycle()
             Base64.encodeToString(baos.toByteArray(), Base64.NO_WRAP)
         } catch (_: Exception) {

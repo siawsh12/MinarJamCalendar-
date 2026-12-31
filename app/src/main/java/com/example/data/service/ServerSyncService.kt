@@ -51,6 +51,7 @@ data class CloudSyncPayload(
     val localAdWhatsapp: String? = null,
     val localAdImageUrl: String? = null,
     val localAdImageB64: String? = null,
+    val localAdUpdatedAt: Long = 0L,
     val isFromCache: Boolean = false
 )
 
@@ -414,10 +415,11 @@ object ServerSyncService {
 
             val localAdEn = if (dataObj.has("local_ad_enabled")) dataObj.optBoolean("local_ad_enabled") else null
             val localAdTit = dataObj.optString("local_ad_title", "").takeIf { it.isNotBlank() }
-            val localAdDsc = dataObj.optString("local_ad_description", "").takeIf { it.isNotBlank() }
+            val localAdDsc = if (dataObj.has("local_ad_description")) dataObj.optString("local_ad_description", "") else null
             val localAdWa = dataObj.optString("local_ad_whatsapp", "").takeIf { it.isNotBlank() }
             val localAdImgUrl = if (dataObj.has("local_ad_image_url")) dataObj.optString("local_ad_image_url", "") else null
             val localAdImgB64 = if (dataObj.has("local_ad_image_b64")) dataObj.optString("local_ad_image_b64", "") else null
+            val localAdUpdatedAt = dataObj.optLong("local_ad_updated_at", 0L)
 
             CloudSyncPayload(
                 onlineUsers = onlineUsers,
@@ -440,6 +442,7 @@ object ServerSyncService {
                 localAdWhatsapp = localAdWa,
                 localAdImageUrl = localAdImgUrl,
                 localAdImageB64 = localAdImgB64,
+                localAdUpdatedAt = localAdUpdatedAt,
                 isFromCache = isFromCache
             )
         } catch (e: Exception) {
@@ -464,6 +467,15 @@ object ServerSyncService {
             parseCloudJson(cached, isFromCache = true)
         } catch (_: Exception) {
             null
+        }
+    }
+
+    fun hasPendingPush(context: Context): Boolean {
+        return try {
+            val prefs = context.getSharedPreferences(CACHE_PREFS_NAME, Context.MODE_PRIVATE)
+            !prefs.getString(KEY_PENDING_PUSH_JSON, null).isNullOrBlank()
+        } catch (_: Exception) {
+            false
         }
     }
 
@@ -522,14 +534,21 @@ object ServerSyncService {
         for (attempt in 1..3) {
             var conn: HttpURLConnection? = null
             try {
-                val url = URL(s)
+                val fetchUrl = if (s.contains("api.restful-api.dev")) {
+                    val sep = if (s.contains("?")) "&" else "?"
+                    "$s${sep}_t=${System.currentTimeMillis()}"
+                } else {
+                    s
+                }
+                val url = URL(fetchUrl)
                 conn = (url.openConnection() as HttpURLConnection).apply {
                     requestMethod = "GET"
                     connectTimeout = 6000 + (attempt * 2000)
                     readTimeout = 6000 + (attempt * 2000)
                     setRequestProperty("Accept", "application/json")
-                    setRequestProperty("Cache-Control", "no-cache")
-                    setRequestProperty("User-Agent", "Mozilla/5.0 MinarJamCalendar-Android/1.3")
+                    setRequestProperty("Cache-Control", "no-cache, no-store")
+                    setRequestProperty("Pragma", "no-cache")
+                    setRequestProperty("User-Agent", "Mozilla/5.0 MinarJamCalendar-Android/1.4")
                 }
 
                 val code = conn.responseCode
@@ -587,6 +606,7 @@ object ServerSyncService {
         localAdWhatsapp: String? = null,
         localAdImageUrl: String? = null,
         localAdImageB64: String? = null,
+        localAdUpdatedAt: Long? = null,
         context: Context? = null
     ): CloudPushResult = withContext(Dispatchers.IO) {
         val effectiveUrl = if (serverUrl.isNullOrBlank()) DEFAULT_CLOUD_API_URL else serverUrl.trim()
@@ -599,8 +619,21 @@ object ServerSyncService {
             )
         }
 
-        // Read-before-write merge so we preserve existing cloud fields when partial updates occur
-        val existing = fetchCloudServerData(effectiveUrl) ?: context?.let { getCachedPayload(it) }
+        // Read-before-write merge on RAW JSON so we preserve existing/unknown cloud fields (e.g. website fields)
+        val existingRaw = fetchCloudServerRaw(effectiveUrl)
+        val existing = existingRaw?.first ?: context?.let { getCachedPayload(it) }
+        val existingRawDataObj = try {
+            val rawStr = existingRaw?.second
+                ?: context?.getSharedPreferences(CACHE_PREFS_NAME, Context.MODE_PRIVATE)?.getString(KEY_CACHED_JSON, null)
+            if (!rawStr.isNullOrBlank()) {
+                val root = JSONObject(rawStr.trim())
+                root.optJSONObject("data") ?: root
+            } else {
+                JSONObject()
+            }
+        } catch (_: Exception) {
+            JSONObject()
+        }
 
         var s = effectiveUrl
         if (!s.startsWith("http://") && !s.startsWith("https://")) {
@@ -612,7 +645,7 @@ object ServerSyncService {
         val method = if (isRestfulApiDev || isFirebaseRtdb || s.contains("/objects/")) "PUT" else "POST"
         val now = System.currentTimeMillis()
 
-        val innerData = JSONObject().apply {
+        val innerData = JSONObject(existingRawDataObj.toString()).apply {
             val effectiveMsg = broadcastMessage ?: existing?.broadcastMessage ?: ""
             put("message", effectiveMsg)
             put("broadcast_message", effectiveMsg)
@@ -636,75 +669,109 @@ object ServerSyncService {
             (localAdWhatsapp ?: existing?.localAdWhatsapp)?.let { put("local_ad_whatsapp", it) }
             (localAdImageUrl ?: existing?.localAdImageUrl)?.let { put("local_ad_image_url", it) }
             (localAdImageB64 ?: existing?.localAdImageB64)?.let { put("local_ad_image_b64", it) }
+            val effLocalTs = maxOf(localAdUpdatedAt ?: 0L, existing?.localAdUpdatedAt ?: 0L)
+            if (effLocalTs > 0L) {
+                put("local_ad_updated_at", effLocalTs)
+            }
             put("status", "فعال و آنلاین")
             put("sender", "مدیریت تقویم منار جام")
         }
 
-        val payloadJson = if (isRestfulApiDev) {
+        fun wrapPayload(data: JSONObject): String = if (isRestfulApiDev) {
             JSONObject().apply {
                 put("name", "MinarJamAnnouncement")
-                put("data", innerData)
-            }
+                put("data", data)
+            }.toString()
         } else {
-            innerData
+            data.toString()
         }
 
-        val payloadStr = payloadJson.toString()
+        val payloadStr = wrapPayload(innerData)
 
         // Always update local cache optimistically so local UI stays in sync
         if (context != null) {
             saveCachedJson(context, payloadStr)
         }
 
-        var lastCode = 0
-        var lastException: Exception? = null
-
-        for (attempt in 1..3) {
+        fun executePut(body: String): Pair<Int, Exception?> {
             var conn: HttpURLConnection? = null
-            try {
+            return try {
                 val url = URL(s)
                 conn = (url.openConnection() as HttpURLConnection).apply {
                     requestMethod = method
-                    connectTimeout = 7000 + (attempt * 2000)
-                    readTimeout = 7000 + (attempt * 2000)
+                    connectTimeout = 8000
+                    readTimeout = 9000
                     doOutput = true
                     setRequestProperty("Content-Type", "application/json; charset=UTF-8")
                     setRequestProperty("Accept", "application/json")
-                    setRequestProperty("User-Agent", "MinarJamCalendar-Android/1.3")
+                    setRequestProperty("User-Agent", "MinarJamCalendar-Android/1.4")
                 }
-
                 OutputStreamWriter(conn.outputStream, "UTF-8").use { writer ->
-                    writer.write(payloadStr)
+                    writer.write(body)
                     writer.flush()
                 }
+                conn.responseCode to null
+            } catch (e: Exception) {
+                0 to e
+            } finally {
+                conn?.disconnect()
+            }
+        }
 
-                val responseCode = conn.responseCode
-                lastCode = responseCode
-                if (responseCode in 200..299) {
-                    // Clear any queued push since we just succeeded
-                    context?.getSharedPreferences(CACHE_PREFS_NAME, Context.MODE_PRIVATE)
-                        ?.edit()
-                        ?.remove(KEY_PENDING_PUSH_JSON)
-                        ?.remove(KEY_PENDING_PUSH_URL)
-                        ?.apply()
+        var lastCode = 0
+        var lastException: Exception? = null
+        var droppedImageForSize = false
 
-                    return@withContext CloudPushResult(
-                        success = true,
-                        statusCode = responseCode,
-                        message = "اطلاعات با موفقیت در سرور ابری ثبت شد (کد $responseCode) و روی تمام گوشی‌های کاربران مخابره گردید.",
-                        timestamp = now
-                    )
-                }
+        for (attempt in 1..3) {
+            val (responseCode, err) = executePut(payloadStr)
+            lastCode = responseCode
+            if (err != null) {
+                lastException = err
+                Log.w(TAG, "pushDataToCloudServer attempt $attempt failed: ${err.message}")
+            } else if (responseCode in 200..299) {
+                context?.getSharedPreferences(CACHE_PREFS_NAME, Context.MODE_PRIVATE)
+                    ?.edit()
+                    ?.remove(KEY_PENDING_PUSH_JSON)
+                    ?.remove(KEY_PENDING_PUSH_URL)
+                    ?.apply()
 
+                return@withContext CloudPushResult(
+                    success = true,
+                    statusCode = responseCode,
+                    message = "تبلیغ و تنظیمات با موفقیت روی سرور ابری ثبت شد؛ به محض آنلاین شدن کاربران روی گوشی‌ها و سایت به‌روزرسانی می‌شود.",
+                    timestamp = now
+                )
+            } else {
                 Log.w(TAG, "pushDataToCloudServer attempt $attempt returned HTTP $responseCode")
+                // If server rejected payload (likely oversized base64 image), retry once without image bytes so text/link still goes live
+                if ((responseCode == 400 || responseCode == 413 || responseCode == 500) &&
+                    innerData.optString("local_ad_image_b64", "").isNotBlank() &&
+                    !droppedImageForSize
+                ) {
+                    droppedImageForSize = true
+                    val slimData = JSONObject(innerData.toString()).apply {
+                        put("local_ad_image_b64", "")
+                    }
+                    val slimPayload = wrapPayload(slimData)
+                    val (slimCode, _) = executePut(slimPayload)
+                    if (slimCode in 200..299) {
+                        context?.let { saveCachedJson(it, slimPayload) }
+                        context?.getSharedPreferences(CACHE_PREFS_NAME, Context.MODE_PRIVATE)
+                            ?.edit()
+                            ?.remove(KEY_PENDING_PUSH_JSON)
+                            ?.remove(KEY_PENDING_PUSH_URL)
+                            ?.apply()
+                        return@withContext CloudPushResult(
+                            success = true,
+                            statusCode = slimCode,
+                            message = "متن و لینک تبلیغ برای همه کاربران منتشر شد؛ اما حجم عکس برای سرور زیاد بود (برای عکس بهتر است از لینک مستقیم استفاده کنید).",
+                            timestamp = now
+                        )
+                    }
+                }
                 if (responseCode in 400..499 && responseCode != 429 && responseCode != 408) {
                     break
                 }
-            } catch (e: Exception) {
-                lastException = e
-                Log.w(TAG, "pushDataToCloudServer attempt $attempt failed: ${e.message}")
-            } finally {
-                conn?.disconnect()
             }
 
             if (attempt < 3) {
@@ -805,11 +872,26 @@ object ServerSyncService {
             // Flush any queued push before reading
             flushPendingPushIfAny(context)
 
-            // 1. Fetch current cloud state using this device's internet (with retries + fallback)
-            val currentPayload = fetchCloudServerDataWithFallback(context, effectiveUrl)
-                ?: return@withContext null
+            // If a local admin push is still waiting to reach the cloud, do NOT overwrite local UI with stale cloud state
+            if (hasPendingPush(context)) {
+                return@withContext getCachedPayload(context)
+            }
 
-            // 2. Register daily visit once per day (prevents unnecessary PUT quota exhaustion)
+            // 1. Fetch raw + parsed current cloud state using this device's internet
+            val rawResult = fetchCloudServerRaw(effectiveUrl)
+            val currentPayload: CloudSyncPayload
+            val rawJson: String?
+            if (rawResult != null) {
+                currentPayload = rawResult.first
+                rawJson = rawResult.second
+                if (rawJson != null) {
+                    saveCachedJson(context, rawJson)
+                }
+            } else {
+                return@withContext getCachedPayload(context)
+            }
+
+            // 2. Register daily visit once per day by patching raw JSON directly (prevents wiping newer/unknown fields!)
             val todayStr = try {
                 SimpleDateFormat("yyyyMMdd", Locale.getDefault()).format(Date())
             } catch (_: Exception) {
@@ -819,34 +901,44 @@ object ServerSyncService {
             val lastHeartbeatDay = prefs.getString("last_heartbeat_day", null)
             val isNewDayVisit = lastHeartbeatDay != todayStr
 
-            if (!currentPayload.isFromCache && !isTelegramUrl(effectiveUrl) && isNewDayVisit) {
+            if (!currentPayload.isFromCache && !isTelegramUrl(effectiveUrl) && isNewDayVisit && !rawJson.isNullOrBlank()) {
+                var conn: HttpURLConnection? = null
                 try {
                     val currentVisits = currentPayload.todayVisits ?: 1150
                     val updatedVisits = currentVisits + 1
+                    val root = JSONObject(rawJson.trim())
+                    val isRestfulApiDev = effectiveUrl.contains("api.restful-api.dev")
+                    val targetUrl = if (!effectiveUrl.startsWith("http://") && !effectiveUrl.startsWith("https://")) {
+                        "https://$effectiveUrl"
+                    } else effectiveUrl
+                    val patchedStr = if (isRestfulApiDev || root.has("data")) {
+                        val dataObj = root.optJSONObject("data") ?: JSONObject()
+                        dataObj.put("today_visits", updatedVisits)
+                        JSONObject().apply {
+                            put("name", root.optString("name", "MinarJamAnnouncement"))
+                            put("data", dataObj)
+                        }.toString()
+                    } else {
+                        root.put("today_visits", updatedVisits)
+                        root.toString()
+                    }
 
-                    val res = pushDataToCloudServer(
-                        serverUrl = effectiveUrl,
-                        broadcastMessage = currentPayload.broadcastMessage,
-                        onlineUsers = currentPayload.onlineUsers,
-                        monthlyUsers = currentPayload.monthlyUsers,
-                        todayVisits = updatedVisits,
-                        startAppAppId = currentPayload.startAppAppId,
-                        customChannelUrl = currentPayload.customChannelUrl,
-                        adMobPublisherId = currentPayload.adMobPublisherId,
-                        adMobBannerId = currentPayload.adMobBannerId,
-                        adMobEnabled = currentPayload.adMobEnabled,
-                        startIoEnabled = currentPayload.startIoEnabled,
-                        appDownloadUrl = currentPayload.appDownloadUrl,
-                        localAdEnabled = currentPayload.localAdEnabled,
-                        localAdTitle = currentPayload.localAdTitle,
-                        localAdDesc = currentPayload.localAdDesc,
-                        localAdWhatsapp = currentPayload.localAdWhatsapp,
-                        localAdImageUrl = currentPayload.localAdImageUrl,
-                        localAdImageB64 = currentPayload.localAdImageB64,
-                        context = context
-                    )
-
-                    if (res.success) {
+                    val method = if (isRestfulApiDev || targetUrl.contains("firebaseio.com") || targetUrl.contains("/objects/")) "PUT" else "POST"
+                    conn = (URL(targetUrl).openConnection() as HttpURLConnection).apply {
+                        requestMethod = method
+                        connectTimeout = 7000
+                        readTimeout = 7000
+                        doOutput = true
+                        setRequestProperty("Content-Type", "application/json; charset=UTF-8")
+                        setRequestProperty("Accept", "application/json")
+                        setRequestProperty("User-Agent", "MinarJamCalendar-Android/1.4")
+                    }
+                    OutputStreamWriter(conn.outputStream, "UTF-8").use {
+                        it.write(patchedStr)
+                        it.flush()
+                    }
+                    if (conn.responseCode in 200..299) {
+                        saveCachedJson(context, patchedStr)
                         prefs.edit()
                             .putString("last_heartbeat_day", todayStr)
                             .putLong("last_heartbeat_timestamp", System.currentTimeMillis())
@@ -856,6 +948,8 @@ object ServerSyncService {
                     }
                 } catch (e: Exception) {
                     Log.w(TAG, "Autonomous heartbeat sync failed: ${e.message}")
+                } finally {
+                    conn?.disconnect()
                 }
             }
 

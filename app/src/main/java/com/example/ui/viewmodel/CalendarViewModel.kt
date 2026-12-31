@@ -92,6 +92,7 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
     val localAdDescription = MutableStateFlow(prefs.getString("local_ad_description", "برای درج آگهی و تبلیغات کسب‌وکار خود در تقویم منار جام با ما تماس بگیرید.") ?: "برای درج آگهی و تبلیغات کسب‌وکار خود در تقویم منار جام با ما تماس بگیرید.")
     val localAdImageUrl = MutableStateFlow(prefs.getString("local_ad_image_url", "") ?: "")
     val localAdImageB64 = MutableStateFlow(prefs.getString("local_ad_image_b64", "") ?: "")
+    val localAdUpdatedAt = MutableStateFlow(prefs.getLong("local_ad_updated_at", 0L))
 
     // Start.io (StartApp) Advertising Configuration
     val startIoEnabled = MutableStateFlow(prefs.getBoolean("startio_enabled", true))
@@ -244,6 +245,7 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
                 localAdWhatsapp = whatsappNumber.value,
                 localAdImageUrl = localAdImageUrl.value,
                 localAdImageB64 = localAdImageB64.value,
+                localAdUpdatedAt = localAdUpdatedAt.value,
                 context = getApplication()
             )
             lastSyncPushResult.value = result
@@ -354,20 +356,24 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
                         }
                     }
 
-                    // Sync Local Ad config & product image from cloud server
+                    // Sync Local Ad config & product image from cloud server (respect pending offline admin edits + timestamp order)
                     val hasCloudLocalUpdate = data.localAdEnabled != null ||
                         data.localAdTitle != null ||
                         data.localAdDesc != null ||
                         data.localAdWhatsapp != null ||
                         data.localAdImageUrl != null ||
                         data.localAdImageB64 != null
-                    if (hasCloudLocalUpdate) {
+                    val pendingLocalPush = ServerSyncService.hasPendingPush(appCtx)
+                    val isNewerOrInitialCloudAd = (data.localAdUpdatedAt > 0L && data.localAdUpdatedAt >= localAdUpdatedAt.value) ||
+                        (localAdUpdatedAt.value == 0L && hasCloudLocalUpdate)
+                    if (hasCloudLocalUpdate && !pendingLocalPush && isNewerOrInitialCloudAd) {
                         val newEn = data.localAdEnabled ?: localAdEnabled.value
                         val newTitle = data.localAdTitle ?: localAdTitle.value
                         val newDesc = data.localAdDesc ?: localAdDescription.value
                         val newWa = data.localAdWhatsapp ?: whatsappNumber.value
                         val newImgUrl = data.localAdImageUrl ?: localAdImageUrl.value
                         val newImgB64 = data.localAdImageB64 ?: localAdImageB64.value
+                        val newTs = maxOf(data.localAdUpdatedAt, localAdUpdatedAt.value)
 
                         localAdEnabled.value = newEn
                         localAdTitle.value = newTitle
@@ -375,6 +381,7 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
                         whatsappNumber.value = newWa
                         localAdImageUrl.value = newImgUrl
                         localAdImageB64.value = newImgB64
+                        localAdUpdatedAt.value = newTs
 
                         prefs.edit()
                             .putBoolean("local_ad_enabled", newEn)
@@ -383,6 +390,7 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
                             .putString("whatsapp_number", newWa)
                             .putString("local_ad_image_url", newImgUrl)
                             .putString("local_ad_image_b64", newImgB64)
+                            .putLong("local_ad_updated_at", newTs)
                             .apply()
 
                         com.example.data.service.LocalAdHelper.updateConfig(
@@ -465,10 +473,12 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
         title: String,
         desc: String,
         imageUrl: String = localAdImageUrl.value,
-        imageB64: String = localAdImageB64.value
+        imageB64: String = localAdImageB64.value,
+        onResult: ((CloudPushResult) -> Unit)? = null
     ) {
         val cleanUrl = imageUrl.trim()
         val cleanB64 = imageB64.trim()
+        val nowTs = System.currentTimeMillis()
         localAdEnabled.value = enabled
         developerName.value = devName
         whatsappNumber.value = whatsapp
@@ -477,6 +487,7 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
         localAdDescription.value = desc
         localAdImageUrl.value = cleanUrl
         localAdImageB64.value = cleanB64
+        localAdUpdatedAt.value = nowTs
 
         prefs.edit()
             .putBoolean("local_ad_enabled", enabled)
@@ -487,6 +498,7 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
             .putString("local_ad_description", desc)
             .putString("local_ad_image_url", cleanUrl)
             .putString("local_ad_image_b64", cleanB64)
+            .putLong("local_ad_updated_at", nowTs)
             .apply()
 
         com.example.data.service.LocalAdHelper.updateConfig(
@@ -501,9 +513,7 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
             imageB64 = cleanB64
         )
 
-        viewModelScope.launch {
-            syncBroadcastWithServer()
-        }
+        syncBroadcastWithServer(onResult = onResult)
     }
 
     fun updateAdMobConfig(

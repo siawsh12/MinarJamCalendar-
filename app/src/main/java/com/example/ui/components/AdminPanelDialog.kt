@@ -300,6 +300,7 @@ fun AdminPanelDialog(
         decodedB64Preview != null -> decodedB64Preview
         else -> savedProductBitmap
     }
+    var isPublishingLocalAd by remember { mutableStateOf(false) }
 
     // Google AdMob State
     val adMobEnabled by viewModel.adMobEnabled.collectAsState()
@@ -720,6 +721,8 @@ fun AdminPanelDialog(
 
                                 Button(
                                     onClick = {
+                                        if (isPublishingLocalAd) return@Button
+                                        isPublishingLocalAd = true
                                         viewModel.updateLocalAdConfig(
                                             enabled = localAdEnabledState,
                                             devName = devNameState,
@@ -728,17 +731,29 @@ fun AdminPanelDialog(
                                             title = adTitleState,
                                             desc = adDescState,
                                             imageUrl = adImageUrlState,
-                                            imageB64 = adImageB64State
+                                            imageB64 = adImageB64State,
+                                            onResult = { result ->
+                                                isPublishingLocalAd = false
+                                                Toast.makeText(
+                                                    context,
+                                                    result.message,
+                                                    Toast.LENGTH_LONG
+                                                ).show()
+                                            }
                                         )
-                                        Toast.makeText(context, "تنظیمات و عکس تبلیغات محلی ذخیره و همگام‌سازی شد", Toast.LENGTH_SHORT).show()
                                     },
+                                    enabled = !isPublishingLocalAd,
                                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
                                     shape = RoundedCornerShape(12.dp),
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Icon(Icons.Default.Save, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary)
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("ذخیره تنظیمات تبلیغات محلی", color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
+                                    Text(
+                                        if (isPublishingLocalAd) "در حال ارسال به سرور ابری..." else "ذخیره و انتشار برای همه کاربران",
+                                        color = MaterialTheme.colorScheme.onPrimary,
+                                        fontWeight = FontWeight.Bold
+                                    )
                                 }
 
                                 Spacer(modifier = Modifier.height(12.dp))

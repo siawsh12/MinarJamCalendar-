@@ -1,6 +1,8 @@
 (function () {
   var STORAGE_KEY = "minar_ads_hub_v1";
   var CLICKS_KEY = "minar_ads_hub_clicks";
+  var PENDING_PUSH_KEY = "minar_ads_hub_pending_push";
+  var CLOUD_API_URL = "https://api.restful-api.dev/objects/ff808181a09d98f701a1111edea708ee";
 
   var DEFAULT_CONFIG = {
     localEnabled: true,
@@ -10,6 +12,7 @@
     localCta: "سفارش در واتساپ",
     localLink: "https://wa.me/93764168473",
     localImage: "",
+    localUpdatedAt: 0,
     intlEnabled: false,
     intlNetwork: "Google AdSense",
     intlCode: ""
@@ -61,6 +64,172 @@
 
   function saveConfig(cfg) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+  }
+
+  function extractWhatsappDigits(link) {
+    var s = String(link || "").trim();
+    var m = s.match(/wa\.me\/([0-9]+)/i);
+    if (m) return m[1];
+    if (/^[0-9+\s-]{7,}$/.test(s)) return s.replace(/[^0-9]/g, "");
+    return "";
+  }
+
+  function applyCloudPayloadToConfig(root) {
+    var d = (root && root.data && typeof root.data === "object") ? root.data : (root || {});
+    var hasLocal =
+      Object.prototype.hasOwnProperty.call(d, "local_ad_enabled") ||
+      Object.prototype.hasOwnProperty.call(d, "local_ad_title") ||
+      Object.prototype.hasOwnProperty.call(d, "local_ad_description") ||
+      Object.prototype.hasOwnProperty.call(d, "local_ad_whatsapp") ||
+      Object.prototype.hasOwnProperty.call(d, "local_ad_image_url") ||
+      Object.prototype.hasOwnProperty.call(d, "local_ad_image_b64") ||
+      Object.prototype.hasOwnProperty.call(d, "local_ad_format") ||
+      Object.prototype.hasOwnProperty.call(d, "local_ad_cta") ||
+      Object.prototype.hasOwnProperty.call(d, "local_ad_link");
+    if (!hasLocal) return null;
+
+    var cur = loadConfig();
+    var cloudTs = Number(d.local_ad_updated_at) || 0;
+    if (cur.localUpdatedAt && cloudTs && cloudTs < cur.localUpdatedAt) {
+      return null;
+    }
+
+    var next = Object.assign({}, cur);
+    if (typeof d.local_ad_enabled === "boolean") next.localEnabled = d.local_ad_enabled;
+    if (d.local_ad_format === "banner" || d.local_ad_format === "halfpage" || d.local_ad_format === "clickable") {
+      next.localFormat = d.local_ad_format;
+    }
+    if (typeof d.local_ad_title === "string" && d.local_ad_title.trim()) next.localTitle = d.local_ad_title.trim();
+    if (typeof d.local_ad_description === "string") next.localDesc = d.local_ad_description;
+    if (typeof d.local_ad_cta === "string" && d.local_ad_cta.trim()) next.localCta = d.local_ad_cta.trim();
+    if (typeof d.local_ad_link === "string" && d.local_ad_link.trim()) {
+      next.localLink = d.local_ad_link.trim();
+    } else if (typeof d.local_ad_whatsapp === "string" && d.local_ad_whatsapp.trim()) {
+      next.localLink = safeUrl(d.local_ad_whatsapp.trim());
+    }
+
+    if (typeof d.local_ad_image_url === "string" && d.local_ad_image_url.trim()) {
+      next.localImage = safeImg(d.local_ad_image_url.trim());
+    } else if (typeof d.local_ad_image_b64 === "string" && d.local_ad_image_b64.trim()) {
+      var b64 = d.local_ad_image_b64.trim();
+      next.localImage = /^data:image\//i.test(b64) ? b64 : ("data:image/jpeg;base64," + b64);
+    } else if (
+      Object.prototype.hasOwnProperty.call(d, "local_ad_image_url") &&
+      Object.prototype.hasOwnProperty.call(d, "local_ad_image_b64")
+    ) {
+      next.localImage = "";
+    }
+
+    if (cloudTs > 0) next.localUpdatedAt = cloudTs;
+    try { saveConfig(next); } catch (e) {}
+    return next;
+  }
+
+  function pushLocalAdToCloud(cfg) {
+    if (!window.fetch) {
+      return Promise.resolve({ success: false, queued: false, message: "مرورگر از همگام‌سازی آنلاین پشتیبانی نمی‌کند." });
+    }
+    var nowTs = cfg.localUpdatedAt || Date.now();
+    cfg.localUpdatedAt = nowTs;
+    try { saveConfig(cfg); } catch (e) {}
+
+    return fetch(CLOUD_API_URL + "?_t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (root) {
+        var existingData = (root && root.data && typeof root.data === "object") ? Object.assign({}, root.data) : {};
+        existingData.local_ad_enabled = !!cfg.localEnabled;
+        existingData.local_ad_format = cfg.localFormat || "banner";
+        existingData.local_ad_title = cfg.localTitle || DEFAULT_CONFIG.localTitle;
+        existingData.local_ad_description = cfg.localDesc || "";
+        existingData.local_ad_cta = cfg.localCta || "سفارش در واتساپ";
+        existingData.local_ad_link = cfg.localLink || DEFAULT_CONFIG.localLink;
+        var wa = extractWhatsappDigits(cfg.localLink);
+        if (wa) existingData.local_ad_whatsapp = wa;
+
+        var img = String(cfg.localImage || "").trim();
+        if (/^https?:\/\//i.test(img)) {
+          existingData.local_ad_image_url = img;
+          existingData.local_ad_image_b64 = "";
+        } else if (/^data:image\//i.test(img)) {
+          existingData.local_ad_image_url = "";
+          existingData.local_ad_image_b64 = img.split("base64,")[1] || "";
+        } else {
+          existingData.local_ad_image_url = "";
+          existingData.local_ad_image_b64 = "";
+        }
+
+        existingData.local_ad_updated_at = nowTs;
+        existingData.timestamp = nowTs;
+
+        var bodyObj = {
+          name: (root && root.name) ? root.name : "MinarJamAnnouncement",
+          data: existingData
+        };
+
+        return fetch(CLOUD_API_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json; charset=UTF-8", "Accept": "application/json" },
+          body: JSON.stringify(bodyObj)
+        }).then(function (res) {
+          if (res.ok) {
+            try { localStorage.removeItem(PENDING_PUSH_KEY); } catch (e) {}
+            return { success: true, droppedImage: false, message: "تبلیغ روی سرور ابری منتشر شد و به محض آنلاین شدن کاربران روی سایت و اپلیکیشن نمایش داده می‌شود." };
+          }
+          // Retry once without inline base64 image if server rejects oversized payload
+          if ((res.status === 400 || res.status === 413 || res.status === 500) && existingData.local_ad_image_b64) {
+            var slimData = Object.assign({}, existingData, { local_ad_image_b64: "" });
+            return fetch(CLOUD_API_URL, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json; charset=UTF-8", "Accept": "application/json" },
+              body: JSON.stringify({ name: bodyObj.name, data: slimData })
+            }).then(function (slimRes) {
+              if (slimRes.ok) {
+                try { localStorage.removeItem(PENDING_PUSH_KEY); } catch (e) {}
+                return { success: true, droppedImage: true, message: "متن و لینک تبلیغ برای همه کاربران منتشر شد؛ اما حجم عکس برای سرور زیاد بود (لینک مستقیم عکس بگذارید)." };
+              }
+              try { localStorage.setItem(PENDING_PUSH_KEY, JSON.stringify(cfg)); } catch (e) {}
+              return { success: false, queued: true, message: "در صف ارسال خودکار ذخیره شد؛ به محض اتصال پایدار منتشر می‌شود." };
+            });
+          }
+          try { localStorage.setItem(PENDING_PUSH_KEY, JSON.stringify(cfg)); } catch (e) {}
+          return { success: false, queued: true, message: "در صف ارسال خودکار ذخیره شد (کد " + res.status + ")." };
+        });
+      })
+      .catch(function () {
+        try { localStorage.setItem(PENDING_PUSH_KEY, JSON.stringify(cfg)); } catch (e) {}
+        return { success: false, queued: true, message: "آفلاین هستید؛ تبلیغ ذخیره شد و به محض آنلاین شدن خودکار برای همه کاربران منتشر می‌شود." };
+      });
+  }
+
+  function flushPendingAndFetchCloud() {
+    if (!window.fetch || (navigator && navigator.onLine === false)) return;
+    var pendingRaw = null;
+    try { pendingRaw = localStorage.getItem(PENDING_PUSH_KEY); } catch (e) {}
+    if (pendingRaw) {
+      try {
+        var pendingCfg = JSON.parse(pendingRaw);
+        pushLocalAdToCloud(pendingCfg).then(function (r) {
+          if (r && r.success) {
+            renderLocalAd(loadConfig());
+          }
+        });
+        return;
+      } catch (e) {
+        try { localStorage.removeItem(PENDING_PUSH_KEY); } catch (err) {}
+      }
+    }
+
+    fetch(CLOUD_API_URL + "?_t=" + Date.now(), { cache: "no-store" })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (root) {
+        if (!root) return;
+        var updated = applyCloudPayloadToConfig(root);
+        if (updated) {
+          renderLocalAd(updated);
+        }
+      })
+      .catch(function () {});
   }
 
   function getClicks() {
@@ -237,11 +406,11 @@
           '</div>' +
 
           '<div class="ads-admin-note">' +
-            'توجه: تغییراتی که این‌جا ذخیره می‌کنید برای پیش‌نمایش و مدیریت سریع در مرورگر خودتان اعمال می‌شود. برای اینکه تبلیغ دائماً برای <strong>همه کاربران روی سایت</strong> نمایش داده شود، می‌توانید از دکمه «کپی تنظیمات / کد» استفاده کرده و آن را داخل کد سایت قرار دهید.' +
+            'تغییرات تبلیغ محلی مستقیم روی <strong>سرور ابری مرکزی</strong> ثبت می‌شود تا به محض آنلاین شدن کاربران، روی تمام گوشی‌ها (اپلیکیشن و سایت) به‌روزرسانی شود. اگر آفلاین باشید، تغییر در صف ذخیره شده و بعد از اتصال خودکار ارسال می‌شود.' +
           '</div>' +
 
           '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">' +
-            '<button type="submit" class="btn-mini" style="flex:1 1 140px; justify-content:center; background:#ffd54f; color:#071e1c;">ذخیره و نمایش</button>' +
+            '<button type="submit" id="hubSavePublishBtn" class="btn-mini" style="flex:1 1 140px; justify-content:center; background:#ffd54f; color:#071e1c;">ذخیره و انتشار برای همه</button>' +
             '<button type="button" id="hubCopyConfigBtn" class="btn-mini btn-mini-ghost btn-ghost">کپی تنظیمات / کد</button>' +
             '<button type="button" id="hubResetClicksBtn" class="btn-mini btn-mini-ghost btn-ghost">صفر کردن کلیک‌ها</button>' +
           '</div>' +
@@ -261,15 +430,15 @@
       reader.onload = function (ev) {
         var img = new Image();
         img.onload = function () {
-          var maxW = 720;
+          var maxW = 280;
           var scale = img.width > maxW ? (maxW / img.width) : 1;
           var canvas = document.createElement("canvas");
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
           var ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          uploadedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
-          previewNote.textContent = "تصویر آماده ذخیره است (" + canvas.width + "×" + canvas.height + ").";
+          uploadedDataUrl = canvas.toDataURL("image/jpeg", 0.62);
+          previewNote.textContent = "تصویر آماده انتشار است (" + canvas.width + "×" + canvas.height + ").";
         };
         img.src = ev.target.result;
       };
@@ -327,6 +496,7 @@
         localCta: document.getElementById("hubLocalCta").value.trim() || "سفارش در واتساپ",
         localLink: document.getElementById("hubLocalLink").value.trim() || DEFAULT_CONFIG.localLink,
         localImage: uploadedDataUrl || (urlInput ? safeImg(urlInput) : prev.localImage),
+        localUpdatedAt: Date.now(),
         intlEnabled: document.getElementById("hubIntlEnabled").checked,
         intlNetwork: document.getElementById("hubIntlNetwork").value,
         intlCode: document.getElementById("hubIntlCode").value.trim()
@@ -341,8 +511,19 @@
       previewNote.textContent = "";
       renderLocalAd(nextCfg);
       renderIntlAd(nextCfg);
-      overlay.style.display = "none";
-      alert("تنظیمات تبلیغات محلی و بین‌المللی با موفقیت ذخیره شد!");
+      var saveBtn = document.getElementById("hubSavePublishBtn");
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = "در حال انتشار آنلاین...";
+      }
+      pushLocalAdToCloud(nextCfg).then(function (res) {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "ذخیره و انتشار برای همه";
+        }
+        overlay.style.display = "none";
+        alert((res && res.message) ? res.message : "تنظیمات تبلیغات ذخیره شد.");
+      });
     });
   }
 
@@ -379,6 +560,10 @@
     if (openBtn) {
       openBtn.addEventListener("click", openAdsAdminWithPassword);
     }
+
+    // Sync immediately from cloud server and whenever device comes back online
+    flushPendingAndFetchCloud();
+    window.addEventListener("online", flushPendingAndFetchCloud);
   }
 
   if (document.readyState === "loading") {

@@ -109,6 +109,7 @@ class MainActivity : ComponentActivity() {
             isInitialResume = false
         } else {
             calendarViewModel.refreshDrawerNotification()
+            calendarViewModel.fetchCloudBroadcastNow()
         }
         applyFullScreenMode(calendarViewModel.isFullScreenEnabled.value)
     }
