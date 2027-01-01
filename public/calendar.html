@@ -122,8 +122,8 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 18px;
-      padding-bottom: 16px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     }
 
@@ -223,44 +223,46 @@
     .ad-banner {
       background: linear-gradient(135deg, rgba(255, 213, 79, 0.14), rgba(77, 182, 172, 0.12));
       border: 1px dashed rgba(255, 213, 79, 0.55);
-      border-radius: 15px;
-      padding: 10px 15px;
-      margin-bottom: 18px;
+      border-radius: 13px;
+      padding: 7px 12px;
+      margin-bottom: 12px;
       text-align: center;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--gold);
     }
 
-    /* Live Hero Clock + Today Dashboard */
+    /* Live Hero Clock + 3 Date Cards Row Underneath */
     .hero-dashboard {
-      display: grid;
-      grid-template-columns: 0.9fr 2.1fr;
-      gap: 12px;
-      margin-bottom: 20px;
-      align-items: stretch;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
     }
 
     .live-clock-card {
-      background: linear-gradient(155deg, rgba(255, 213, 79, 0.14), rgba(11, 35, 35, 0.9));
-      border: 1px solid rgba(255, 213, 79, 0.45);
-      border-radius: 20px;
-      padding: 16px 14px;
+      background: linear-gradient(135deg, rgba(255, 213, 79, 0.15), rgba(11, 35, 35, 0.92));
+      border: 1px solid rgba(255, 213, 79, 0.48);
+      border-bottom: 3px solid rgba(184, 132, 16, 0.45);
+      border-radius: 18px;
+      padding: 10px 18px;
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 8px 14px;
       text-align: center;
-      box-shadow: inset 0 1px 0 rgba(255, 235, 170, 0.2);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 235, 170, 0.22);
     }
 
     .clock-label {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
 
     .pulse-dot {
@@ -278,41 +280,49 @@
     }
 
     .clock-time {
-      font-size: clamp(24px, 4.2vw, 31px);
+      font-size: clamp(22px, 5vw, 30px);
       font-weight: 900;
       color: #fff6d1;
-      letter-spacing: 0.8px;
-      line-height: 1.25;
+      letter-spacing: 0.9px;
+      line-height: 1.15;
       direction: ltr;
       unicode-bidi: isolate;
       white-space: nowrap;
-      margin: 4px 0 2px;
+      margin: 0;
       font-variant-numeric: tabular-nums;
     }
 
     .clock-weekday {
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 800;
       color: var(--emerald-bright);
+      background: rgba(94, 234, 212, 0.12);
+      border: 1px solid rgba(94, 234, 212, 0.34);
+      border-radius: 999px;
+      padding: 3px 11px;
+      white-space: nowrap;
     }
 
     .triple-today {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
     }
 
     .date-pill {
       position: relative;
       background: var(--card-glass);
       border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 15px 12px;
+      border-radius: 15px;
+      padding: 10px 8px;
       text-align: center;
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 2px;
+      min-width: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
@@ -320,30 +330,35 @@
 
     .date-pill.shamsi {
       border-color: rgba(255, 213, 79, 0.48);
-      background: linear-gradient(155deg, rgba(255, 213, 79, 0.13), rgba(255, 213, 79, 0.03));
+      border-top: 3px solid #ffd54f;
+      background: linear-gradient(160deg, rgba(255, 213, 79, 0.15), rgba(255, 213, 79, 0.04));
     }
 
     .date-pill.hijri {
       border-color: rgba(94, 234, 212, 0.42);
-      background: linear-gradient(155deg, rgba(94, 234, 212, 0.12), rgba(77, 182, 172, 0.02));
+      border-top: 3px solid #2dd4bf;
+      background: linear-gradient(160deg, rgba(94, 234, 212, 0.14), rgba(77, 182, 172, 0.03));
     }
 
     .date-pill.greg {
       border-color: rgba(96, 165, 250, 0.42);
-      background: linear-gradient(155deg, rgba(96, 165, 250, 0.13), rgba(30, 75, 122, 0.06));
+      border-top: 3px solid #60a5fa;
+      background: linear-gradient(160deg, rgba(96, 165, 250, 0.14), rgba(30, 75, 122, 0.05));
     }
 
     .date-pill .lbl {
-      font-size: 11.5px;
+      font-size: 10.5px;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     .date-pill .val {
-      font-size: 15.5px;
+      font-size: clamp(11.5px, 2.9vw, 15px);
       font-weight: 800;
       color: #fff8db;
-      line-height: 1.4;
+      line-height: 1.32;
+      word-break: break-word;
     }
 
     .date-pill.hijri .val { color: #b5f9ee; }
@@ -353,8 +368,8 @@
     .calendar-frame {
       background: linear-gradient(180deg, rgba(0, 0, 0, 0.24), rgba(0, 0, 0, 0.34));
       border: 1px solid rgba(255, 213, 79, 0.28);
-      border-radius: 24px;
-      padding: 18px 16px 16px;
+      border-radius: 22px;
+      padding: 14px 14px 14px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
 
@@ -700,20 +715,76 @@
     }
 
     @media (max-width: 780px) {
-      .hero-dashboard { grid-template-columns: 1fr; }
       .detail-grid { grid-template-columns: 1fr; }
       .converter-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
-      .triple-today { grid-template-columns: 1fr; }
-      .main-shell { padding: 18px 12px 22px; border-radius: 22px; }
-      .top-ornament { margin: -18px -12px 16px; }
-      .calendar-frame { padding: 12px 8px; border-radius: 18px; }
-      .weekdays, .days-grid { gap: 5px; }
-      .day-cell { min-height: 54px; border-radius: 11px; padding: 5px 2px 4px; }
-      .day-cell .sh { font-size: 15px; }
-      .day-cell .sub-dates { font-size: 9px; }
+      body { padding: 10px 8px 40px; }
+      .main-shell { padding: 14px 10px 18px; border-radius: 20px; }
+      .top-ornament { margin: -14px -10px 12px; }
+      .live-clock-card {
+        padding: 9px 12px;
+        justify-content: center;
+        gap: 6px 10px;
+      }
+      .clock-time { font-size: clamp(20px, 6.2vw, 25px); }
+      .triple-today {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .date-pill {
+        padding: 8px 4px;
+        border-radius: 13px;
+      }
+      .date-pill .lbl { font-size: 9.8px; }
+      .date-pill .val { font-size: 11px; line-height: 1.28; }
+      .calendar-frame { padding: 11px 8px 12px; border-radius: 18px; }
+      .cal-controls {
+        gap: 7px;
+        margin-bottom: 10px;
+      }
+      #prevMonthBtn { order: 1; flex: 1 1 44%; min-height: 38px; padding: 6px 10px; font-size: 12.2px; }
+      #nextMonthBtn { order: 2; flex: 1 1 44%; min-height: 38px; padding: 6px 10px; font-size: 12.2px; }
+      .month-jump {
+        order: 3;
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 78px auto;
+        gap: 6px;
+      }
+      .month-jump select,
+      .month-jump input,
+      .month-jump button {
+        width: 100% !important;
+        min-height: 38px;
+        font-size: 12.5px;
+        padding: 6px 8px;
+      }
+      .variant-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 7px;
+        margin-bottom: 10px;
+        padding-bottom: 9px;
+      }
+      .variant-pills {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+      }
+      .variant-btn {
+        font-size: 11.2px;
+        padding: 5px 4px;
+        min-height: 34px;
+        white-space: nowrap;
+      }
+      .greg-span { text-align: center; font-size: 11.2px; }
+      .weekdays, .days-grid { gap: 4px; }
+      .weekdays { margin-bottom: 6px; padding: 4px 0; font-size: 11.5px; }
+      .day-cell { min-height: 48px; border-radius: 10px; padding: 4px 2px 3px; }
+      .day-cell .sh { font-size: 14px; }
+      .day-cell .sub-dates { font-size: 8.5px; }
     }
     /* Theme Toggle & Warm Parchment Light Theme */
     .theme-toggle-btn {
@@ -791,25 +862,37 @@
       color: #7a4f00;
     }
     body.light-theme .live-clock-card {
-      background: linear-gradient(145deg, #fffdf8, #f4ece0);
-      border-color: rgba(168, 120, 20, 0.36);
+      background: linear-gradient(135deg, #fffdf8, #f3e8d4);
+      border-color: rgba(168, 120, 20, 0.42);
+      border-bottom: 3px solid rgba(168, 120, 20, 0.46);
+      box-shadow: 0 8px 20px rgba(92, 66, 22, 0.1), inset 0 1px 0 #fff;
     }
     body.light-theme .clock-time { color: #7a4c00; }
-    body.light-theme .clock-weekday { color: #0b5a53; }
+    body.light-theme .clock-weekday {
+      color: #0b5a53;
+      background: rgba(15, 118, 110, 0.11);
+      border-color: rgba(15, 118, 110, 0.3);
+    }
 
+    body.light-theme .date-pill {
+      box-shadow: 0 5px 14px rgba(92, 66, 22, 0.08), inset 0 1px 0 #fff;
+    }
     body.light-theme .date-pill.shamsi {
-      background: linear-gradient(145deg, rgba(201, 141, 20, 0.16), #fffaf0);
-      border-color: rgba(168, 120, 20, 0.36);
+      background: linear-gradient(160deg, rgba(201, 141, 20, 0.17), #fffaf0);
+      border-color: rgba(168, 120, 20, 0.38);
+      border-top: 3px solid #c98d14;
     }
     body.light-theme .date-pill.shamsi .val { color: #7a4c00; }
     body.light-theme .date-pill.hijri {
-      background: linear-gradient(145deg, rgba(15, 118, 110, 0.13), #f2fcfa);
-      border-color: rgba(15, 118, 110, 0.32);
+      background: linear-gradient(160deg, rgba(15, 118, 110, 0.14), #f2fcfa);
+      border-color: rgba(15, 118, 110, 0.34);
+      border-top: 3px solid #0f766e;
     }
     body.light-theme .date-pill.hijri .val { color: #0b5a53; }
     body.light-theme .date-pill.greg {
-      background: linear-gradient(145deg, rgba(29, 78, 216, 0.1), #f0f6ff);
-      border-color: rgba(29, 78, 216, 0.28);
+      background: linear-gradient(160deg, rgba(29, 78, 216, 0.11), #f0f6ff);
+      border-color: rgba(29, 78, 216, 0.3);
+      border-top: 3px solid #2563eb;
     }
     body.light-theme .date-pill.greg .val { color: #1e40af; }
 
