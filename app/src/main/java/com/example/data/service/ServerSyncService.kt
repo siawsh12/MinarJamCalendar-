@@ -900,27 +900,39 @@ object ServerSyncService {
 
             val lastHeartbeatDay = prefs.getString("last_heartbeat_day", null)
             val isNewDayVisit = lastHeartbeatDay != todayStr
+            val installReported = prefs.getBoolean("install_reported_v1", false)
+            val needsInstallReport = !installReported
 
-            if (!currentPayload.isFromCache && !isTelegramUrl(effectiveUrl) && isNewDayVisit && !rawJson.isNullOrBlank()) {
+            if (!currentPayload.isFromCache && !isTelegramUrl(effectiveUrl) && (isNewDayVisit || needsInstallReport) && !rawJson.isNullOrBlank()) {
                 var conn: HttpURLConnection? = null
                 try {
                     val currentVisits = currentPayload.todayVisits ?: 1150
-                    val updatedVisits = currentVisits + 1
+                    val updatedVisits = if (isNewDayVisit) currentVisits + 1 else currentVisits
                     val root = JSONObject(rawJson.trim())
                     val isRestfulApiDev = effectiveUrl.contains("api.restful-api.dev")
                     val targetUrl = if (!effectiveUrl.startsWith("http://") && !effectiveUrl.startsWith("https://")) {
                         "https://$effectiveUrl"
                     } else effectiveUrl
+                    val targetDataObj = if (isRestfulApiDev || root.has("data")) {
+                        root.optJSONObject("data") ?: JSONObject()
+                    } else {
+                        root
+                    }
+                    if (isNewDayVisit) {
+                        targetDataObj.put("today_visits", updatedVisits)
+                    }
+                    var updatedInstalls = targetDataObj.optInt("app_installs", 0).coerceAtLeast(0)
+                    if (needsInstallReport) {
+                        updatedInstalls += 1
+                        targetDataObj.put("app_installs", updatedInstalls)
+                    }
                     val patchedStr = if (isRestfulApiDev || root.has("data")) {
-                        val dataObj = root.optJSONObject("data") ?: JSONObject()
-                        dataObj.put("today_visits", updatedVisits)
                         JSONObject().apply {
                             put("name", root.optString("name", "MinarJamAnnouncement"))
-                            put("data", dataObj)
+                            put("data", targetDataObj)
                         }.toString()
                     } else {
-                        root.put("today_visits", updatedVisits)
-                        root.toString()
+                        targetDataObj.toString()
                     }
 
                     val method = if (isRestfulApiDev || targetUrl.contains("firebaseio.com") || targetUrl.contains("/objects/")) "PUT" else "POST"
@@ -939,11 +951,16 @@ object ServerSyncService {
                     }
                     if (conn.responseCode in 200..299) {
                         saveCachedJson(context, patchedStr)
-                        prefs.edit()
-                            .putString("last_heartbeat_day", todayStr)
-                            .putLong("last_heartbeat_timestamp", System.currentTimeMillis())
-                            .apply()
-                        Log.d(TAG, "Autonomous device heartbeat registered for $deviceId (visits: $updatedVisits)")
+                        val editor = prefs.edit()
+                        if (isNewDayVisit) {
+                            editor.putString("last_heartbeat_day", todayStr)
+                                .putLong("last_heartbeat_timestamp", System.currentTimeMillis())
+                        }
+                        if (needsInstallReport) {
+                            editor.putBoolean("install_reported_v1", true)
+                        }
+                        editor.apply()
+                        Log.d(TAG, "Autonomous device heartbeat registered for $deviceId (visits: $updatedVisits, installs: $updatedInstalls)")
                         return@withContext currentPayload.copy(todayVisits = updatedVisits)
                     }
                 } catch (e: Exception) {
