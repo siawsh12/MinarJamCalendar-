@@ -245,15 +245,47 @@
       border: 1px solid rgba(255, 213, 79, 0.48);
       border-bottom: 3px solid rgba(184, 132, 16, 0.45);
       border-radius: 18px;
-      padding: 10px 18px;
+      padding: 10px 16px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px 14px;
+      gap: 12px;
       text-align: center;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 235, 170, 0.22);
     }
+
+    .clock-digital-group {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .clock-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .analog-clock {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.35));
+    }
+    .ac-bezel { fill: #072220; stroke: #ffd54f; stroke-width: 2.8; }
+    .ac-inner-ring { fill: none; stroke: rgba(255, 213, 79, 0.25); stroke-width: 1; }
+    .ac-tick { stroke: rgba(255, 224, 130, 0.52); stroke-width: 1.4; stroke-linecap: round; }
+    .ac-tick-major { stroke: #ffd54f; stroke-width: 2.1; }
+    .ac-num { fill: #fff3c4; font-size: 9px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+    .ac-hand-hour { stroke: #ffe082; stroke-width: 3.1; stroke-linecap: round; }
+    .ac-hand-min { stroke: #5eead4; stroke-width: 2.2; stroke-linecap: round; }
+    .ac-hand-sec { stroke: #ff6b6b; stroke-width: 1.3; stroke-linecap: round; }
+    .ac-cap { fill: #ffd54f; stroke: #072220; stroke-width: 1.2; }
 
     .clock-label {
       font-size: 12px;
@@ -725,10 +757,10 @@
       .top-ornament { margin: -14px -10px 12px; }
       .live-clock-card {
         padding: 9px 12px;
-        justify-content: center;
-        gap: 6px 10px;
+        gap: 10px;
       }
-      .clock-time { font-size: clamp(20px, 6.2vw, 25px); }
+      .analog-clock { width: 58px; height: 58px; }
+      .clock-time { font-size: clamp(19px, 5.8vw, 24px); }
       .triple-today {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 6px;
@@ -868,6 +900,16 @@
       box-shadow: 0 8px 20px rgba(92, 66, 22, 0.1), inset 0 1px 0 #fff;
     }
     body.light-theme .clock-time { color: #7a4c00; }
+    body.light-theme .analog-clock { filter: drop-shadow(0 4px 8px rgba(92, 66, 22, 0.16)); }
+    body.light-theme .ac-bezel { fill: #fffdf8; stroke: #c98d14; }
+    body.light-theme .ac-inner-ring { stroke: rgba(168, 120, 20, 0.25); }
+    body.light-theme .ac-tick { stroke: rgba(20, 43, 40, 0.35); }
+    body.light-theme .ac-tick-major { stroke: #9c6700; }
+    body.light-theme .ac-num { fill: #142b28; }
+    body.light-theme .ac-hand-hour { stroke: #142b28; }
+    body.light-theme .ac-hand-min { stroke: #0f766e; }
+    body.light-theme .ac-hand-sec { stroke: #dc2626; }
+    body.light-theme .ac-cap { fill: #c98d14; stroke: #fffdf8; }
     body.light-theme .clock-weekday {
       color: #0b5a53;
       background: rgba(15, 118, 110, 0.11);
@@ -1019,9 +1061,37 @@
       <!-- Live Clock & Triple Today Dashboard -->
       <section class="hero-dashboard" aria-label="ساعت زنده و تاریخ امروز">
         <div class="live-clock-card">
-          <span class="clock-label"><span class="pulse-dot" aria-hidden="true"></span> ساعت زنده</span>
-          <div id="liveClock" class="clock-time">—:—:—</div>
-          <div id="todayWeekday" class="clock-weekday">—</div>
+          <svg class="analog-clock" viewBox="0 0 100 100" role="img" aria-label="ساعت عقربه‌دار زنده">
+            <circle class="ac-bezel" cx="50" cy="50" r="46" />
+            <circle class="ac-inner-ring" cx="50" cy="50" r="39" />
+            <line class="ac-tick ac-tick-major" x1="50" y1="8" x2="50" y2="14" />
+            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(30 50 50)" />
+            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(60 50 50)" />
+            <line class="ac-tick ac-tick-major" x1="50" y1="8" x2="50" y2="14" transform="rotate(90 50 50)" />
+            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(120 50 50)" />
+            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(150 50 50)" />
+            <line class="ac-tick ac-tick-major" x1="50" y1="8" x2="50" y2="14" transform="rotate(180 50 50)" />
+            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(210 50 50)" />
+            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(240 50 50)" />
+            <line class="ac-tick ac-tick-major" x1="50" y1="8" x2="50" y2="14" transform="rotate(270 50 50)" />
+            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(300 50 50)" />
+            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(330 50 50)" />
+            <text class="ac-num" x="50" y="21">۱۲</text>
+            <text class="ac-num" x="79" y="50">۳</text>
+            <text class="ac-num" x="50" y="79">۶</text>
+            <text class="ac-num" x="21" y="50">۹</text>
+            <line id="calHandHour" class="ac-hand-hour" x1="50" y1="53" x2="50" y2="27" />
+            <line id="calHandMin" class="ac-hand-min" x1="50" y1="55" x2="50" y2="19" />
+            <line id="calHandSec" class="ac-hand-sec" x1="50" y1="59" x2="50" y2="15" />
+            <circle class="ac-cap" cx="50" cy="50" r="3.4" />
+          </svg>
+          <div class="clock-digital-group">
+            <div class="clock-meta-row">
+              <span class="clock-label"><span class="pulse-dot" aria-hidden="true"></span> ساعت زنده</span>
+              <div id="todayWeekday" class="clock-weekday">—</div>
+            </div>
+            <div id="liveClock" class="clock-time">—:—:—</div>
+          </div>
         </div>
         <div class="triple-today">
           <div class="date-pill shamsi">
@@ -1286,9 +1356,21 @@
 
       var monthVariant = localStorage.getItem("minar_month_variant") || "both";
       function monthLabel(mIdx) {
-        if (monthVariant === "af") return afghanMonths[mIdx];
-        if (monthVariant === "ir") return persianMonths[mIdx];
-        return afghanMonths[mIdx] + " / " + persianMonths[mIdx];
+        var num = toFaDigits(mIdx + 1);
+        if (monthVariant === "af") return num + " - " + afghanMonths[mIdx];
+        if (monthVariant === "ir") return num + " - " + persianMonths[mIdx];
+        return num + " - " + afghanMonths[mIdx] + " / " + persianMonths[mIdx];
+      }
+      function inlineMonthLabel(mIdx) {
+        var num = toFaDigits(mIdx + 1);
+        if (monthVariant === "af") return afghanMonths[mIdx] + " (" + num + ")";
+        if (monthVariant === "ir") return persianMonths[mIdx] + " (" + num + ")";
+        return afghanMonths[mIdx] + "/" + persianMonths[mIdx] + " (" + num + ")";
+      }
+      function getHijriMonthNum(date) {
+        try {
+          return new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura", { month: "numeric" }).format(date);
+        } catch (e) { return ""; }
       }
 
       var defaultEvents = {
@@ -1326,13 +1408,25 @@
       function updateClock() {
         var d = new Date();
         var rawH = d.getHours();
+        var rawM = d.getMinutes();
+        var rawS = d.getSeconds();
         var ampm = rawH >= 12 ? "PM" : "AM";
         var h12 = rawH % 12 || 12;
         var hh = String(h12).padStart(2, "0");
-        var mm = String(d.getMinutes()).padStart(2, "0");
-        var ss = String(d.getSeconds()).padStart(2, "0");
+        var mm = String(rawM).padStart(2, "0");
+        var ss = String(rawS).padStart(2, "0");
         var el = document.getElementById("liveClock");
         if (el) el.textContent = toFaDigits(hh + ":" + mm + ":" + ss) + " " + ampm;
+
+        var hDeg = ((rawH % 12) + rawM / 60 + rawS / 3600) * 30;
+        var mDeg = (rawM + rawS / 60) * 6;
+        var sDeg = rawS * 6;
+        var hEl = document.getElementById("calHandHour");
+        var mEl = document.getElementById("calHandMin");
+        var sEl = document.getElementById("calHandSec");
+        if (hEl) hEl.setAttribute("transform", "rotate(" + hDeg.toFixed(2) + " 50 50)");
+        if (mEl) mEl.setAttribute("transform", "rotate(" + mDeg.toFixed(2) + " 50 50)");
+        if (sEl) sEl.setAttribute("transform", "rotate(" + sDeg.toFixed(2) + " 50 50)");
       }
       updateClock();
       setInterval(updateClock, 1000);
@@ -1340,9 +1434,12 @@
       function renderTodaySummary() {
         document.getElementById("todayWeekday").textContent = weekDaysFa[now.getDay()];
         document.getElementById("todayShamsi").textContent =
-          toFaDigits(todayJ.jd) + " " + monthLabel(todayJ.jm - 1) + " " + toFaDigits(todayJ.jy);
-        document.getElementById("todayHijri").textContent = formatHijri(now);
-        document.getElementById("todayGreg").textContent = formatGregorian(now);
+          toFaDigits(todayJ.jd) + " " + inlineMonthLabel(todayJ.jm - 1) + " " + toFaDigits(todayJ.jy);
+        var hNum = getHijriMonthNum(now);
+        document.getElementById("todayHijri").textContent =
+          formatHijri(now) + (hNum ? " (" + toFaDigits(hNum) + ")" : "");
+        document.getElementById("todayGreg").textContent =
+          formatGregorian(now) + " (" + (now.getMonth() + 1) + ")";
       }
 
       var monthSelect = document.getElementById("monthSelect");
@@ -1420,9 +1517,11 @@
         else diffEl.textContent = toFaDigits(Math.abs(diffDays)) + " روز پیش";
 
         document.getElementById("selectedDayTitle").textContent =
-          weekDaysFa[gDate.getDay()] + "، " + toFaDigits(selectedDay.jd) + " " + monthLabel(mIdx) + " " + toFaDigits(selectedDay.jy);
+          weekDaysFa[gDate.getDay()] + "، " + toFaDigits(selectedDay.jd) + " " + inlineMonthLabel(mIdx) + " " + toFaDigits(selectedDay.jy);
+        var selHNum = getHijriMonthNum(gDate);
         document.getElementById("selectedDaySub").innerHTML =
-          escapeHtml(formatHijri(gDate)) + ' • <span dir="ltr">' + escapeHtml(formatGregorian(gDate)) + '</span>';
+          escapeHtml(formatHijri(gDate) + (selHNum ? " (" + toFaDigits(selHNum) + ")" : "")) +
+          ' • <span dir="ltr">' + escapeHtml(formatGregorian(gDate) + " (" + (gDate.getMonth() + 1) + ")") + '</span>';
 
         var ul = document.getElementById("selectedDayEvents");
         ul.innerHTML = "";
