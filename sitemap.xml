@@ -1,11 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://minarjamcalendarapk.vercel.app/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minarjamcalendarapk.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://minarjamcalendarapk.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="fa-AF" href="https://minarjamcalendarapk.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="ps" href="https://minarjamcalendarapk.vercel.app/?lang=ps" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://minarjamcalendarapk.vercel.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://minarjamcalendarapk.vercel.app/?lang=ur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://minarjamcalendarapk.vercel.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://minarjamcalendarapk.vercel.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://minarjamcalendarapk.vercel.app/?lang=hi" />
     <image:image>
       <image:loc>https://minarjamcalendarapk.vercel.app/web-assets/minar-jam.jpg</image:loc>
       <image:title>تقویم منار جام — منار تاریخی جام در ولایت غور</image:title>
@@ -14,6 +24,90 @@
       <image:loc>https://minarjamcalendarapk.vercel.app/web-assets/app-icon.png</image:loc>
       <image:title>آیکون رسمی برنامه تقویم منار جام</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://minarjamcalendarapk.vercel.app/?lang=en</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minarjamcalendarapk.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://minarjamcalendarapk.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="ps" href="https://minarjamcalendarapk.vercel.app/?lang=ps" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://minarjamcalendarapk.vercel.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://minarjamcalendarapk.vercel.app/?lang=ur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://minarjamcalendarapk.vercel.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://minarjamcalendarapk.vercel.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://minarjamcalendarapk.vercel.app/?lang=hi" />
+  </url>
+  <url>
+    <loc>https://minarjamcalendarapk.vercel.app/?lang=tr</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minarjamcalendarapk.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://minarjamcalendarapk.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="ps" href="https://minarjamcalendarapk.vercel.app/?lang=ps" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://minarjamcalendarapk.vercel.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://minarjamcalendarapk.vercel.app/?lang=ur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://minarjamcalendarapk.vercel.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://minarjamcalendarapk.vercel.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://minarjamcalendarapk.vercel.app/?lang=hi" />
+  </url>
+  <url>
+    <loc>https://minarjamcalendarapk.vercel.app/?lang=ps</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minarjamcalendarapk.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://minarjamcalendarapk.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="ps" href="https://minarjamcalendarapk.vercel.app/?lang=ps" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://minarjamcalendarapk.vercel.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://minarjamcalendarapk.vercel.app/?lang=ur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://minarjamcalendarapk.vercel.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://minarjamcalendarapk.vercel.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://minarjamcalendarapk.vercel.app/?lang=hi" />
+  </url>
+  <url>
+    <loc>https://minarjamcalendarapk.vercel.app/?lang=ar</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minarjamcalendarapk.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://minarjamcalendarapk.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="ps" href="https://minarjamcalendarapk.vercel.app/?lang=ps" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://minarjamcalendarapk.vercel.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://minarjamcalendarapk.vercel.app/?lang=ur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://minarjamcalendarapk.vercel.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://minarjamcalendarapk.vercel.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://minarjamcalendarapk.vercel.app/?lang=hi" />
+  </url>
+  <url>
+    <loc>https://minarjamcalendarapk.vercel.app/?lang=ur</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minarjamcalendarapk.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://minarjamcalendarapk.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="ps" href="https://minarjamcalendarapk.vercel.app/?lang=ps" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://minarjamcalendarapk.vercel.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://minarjamcalendarapk.vercel.app/?lang=ur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://minarjamcalendarapk.vercel.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://minarjamcalendarapk.vercel.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://minarjamcalendarapk.vercel.app/?lang=hi" />
+  </url>
+  <url>
+    <loc>https://minarjamcalendarapk.vercel.app/?lang=hi</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://minarjamcalendarapk.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="fa" href="https://minarjamcalendarapk.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="ps" href="https://minarjamcalendarapk.vercel.app/?lang=ps" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://minarjamcalendarapk.vercel.app/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="ur" href="https://minarjamcalendarapk.vercel.app/?lang=ur" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://minarjamcalendarapk.vercel.app/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://minarjamcalendarapk.vercel.app/?lang=tr" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://minarjamcalendarapk.vercel.app/?lang=hi" />
   </url>
   <url>
     <loc>https://minarjamcalendarapk.vercel.app/calendar.html</loc>

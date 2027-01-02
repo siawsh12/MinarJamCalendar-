@@ -1,4 +1,4 @@
-const CACHE_NAME = 'minar-jam-cache-v3';
+const CACHE_NAME = 'minar-jam-cache-v4';
 const STATIC_ASSETS = [
   './web-assets/app-icon.png',
   './web-assets/minar-jam.jpg',
@@ -24,6 +24,7 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('.apk')) return;
 
   // Network-first for HTML, JS, CSS and navigation so site updates appear immediately

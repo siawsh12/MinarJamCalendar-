@@ -7,9 +7,24 @@
   var SEED_TODAY_VISITS = 1150;
   var MYKET_HOST = "myket.ir";
 
+  // Fast live refresh settings
+  var POLL_ACTIVE_MS = 6000;
+  var POLL_ERROR_BACKOFF_MS = 20000;
+  var FETCH_TIMEOUT_MS = 6000;
+  var MIN_EVENT_GAP_MS = 2000;
+
+  var inFlight = false;
+  var pollTimer = null;
+  var currentPollMs = POLL_ACTIVE_MS;
+  var lastSyncStartAt = 0;
+  var lastSuccessAt = 0;
+  var lastRenderedSnapshot = "";
+
   var LABELS = {
     fa: {
       badge: "آمار واقعی و زنده",
+      updatedTpl: "آمار زنده • {t}",
+      refreshTip: "برای تازه‌سازی فوری کلیک کنید",
       visitors: "کاربران سایت",
       visitorsSub: "بازدیدکننده یکتا",
       downloads: "دانلود از سایت",
@@ -23,6 +38,8 @@
     },
     ps: {
       badge: "ریښتیني ژوندۍ شمېرې",
+      updatedTpl: "ژوندۍ شمېرې • {t}",
+      refreshTip: "د فوري تازه کولو لپاره کلیک وکړئ",
       visitors: "د سایټ کاروونکي",
       visitorsSub: "بېلابېل لیدونکي",
       downloads: "له سایټه ډاونلوډ",
@@ -36,6 +53,8 @@
     },
     ar: {
       badge: "إحصائيات حقيقية مباشرة",
+      updatedTpl: "إحصائيات مباشرة • {t}",
+      refreshTip: "انقر للتحديث الفوري",
       visitors: "زوار الموقع",
       visitorsSub: "زائر فريد",
       downloads: "التنزيلات من الموقع",
@@ -49,6 +68,8 @@
     },
     ur: {
       badge: "اصل لائیو اعداد و شمار",
+      updatedTpl: "لائیو اعداد • {t}",
+      refreshTip: "فوری ریفریش کے لیے کلک کریں",
       visitors: "ویب سائٹ صارفین",
       visitorsSub: "منفرد وزٹرز",
       downloads: "سائٹ سے ڈاؤن لوڈز",
@@ -62,6 +83,8 @@
     },
     en: {
       badge: "Live Real Stats",
+      updatedTpl: "Live stats • {t}",
+      refreshTip: "Tap to refresh now",
       visitors: "Site Visitors",
       visitorsSub: "Unique browsers",
       downloads: "Site Downloads",
@@ -75,6 +98,8 @@
     },
     tr: {
       badge: "Canlı Gerçek İstatistik",
+      updatedTpl: "Canlı veri • {t}",
+      refreshTip: "Anında yenilemek için dokunun",
       visitors: "Site Ziyaretçisi",
       visitorsSub: "Tekil tarayıcı",
       downloads: "Siteden İndirme",
@@ -88,6 +113,8 @@
     },
     hi: {
       badge: "लाइव वास्तविक आंकड़े",
+      updatedTpl: "लाइव डेटा • {t}",
+      refreshTip: "तुरंत रीफ़्रेश करने के लिए टैप करें",
       visitors: "साइट विज़िटर्स",
       visitorsSub: "अद्वितीय ब्राउज़र",
       downloads: "साइट से डाउनलोड",
@@ -114,6 +141,18 @@
       return s.replace(/\d/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[Number(d)]; });
     }
     return s;
+  }
+
+  function formatClock(ms, lang) {
+    var d = new Date(ms);
+    var hh = String(d.getHours()).padStart(2, "0");
+    var mm = String(d.getMinutes()).padStart(2, "0");
+    var ss = String(d.getSeconds()).padStart(2, "0");
+    var str = hh + ":" + mm + ":" + ss;
+    if (lang === "fa" || lang === "ps") {
+      return str.replace(/\d/g, function (ch) { return "۰۱۲۳۴۵۶۷۸۹"[Number(ch)]; });
+    }
+    return str;
   }
 
   function readCache() {
@@ -163,12 +202,38 @@
     return root;
   }
 
-  function applyStatsToDom(stats) {
+  function flashValueUpdate() {
+    var ids = ["statSiteVisitors", "statAppDownloads", "statAppInstalls"];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById(ids[i]);
+      if (el && el.animate) {
+        try {
+          el.animate(
+            [{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }],
+            { duration: 320, easing: "ease-out" }
+          );
+        } catch (e) {}
+      }
+    }
+  }
+
+  function applyStatsToDom(stats, isFreshNetwork) {
     var lang = currentLang();
     var t = LABELS[lang];
 
     var badgeEl = document.getElementById("statsLiveBadge");
-    if (badgeEl) badgeEl.textContent = t.badge;
+    if (badgeEl) {
+      var ts = lastSuccessAt || (stats && stats.updated_at) || 0;
+      badgeEl.textContent = (isFreshNetwork || lastSuccessAt) && ts
+        ? t.updatedTpl.replace("{t}", formatClock(ts, lang))
+        : t.badge;
+      var headEl = badgeEl.parentElement;
+      if (headEl && !headEl.getAttribute("title")) {
+        headEl.setAttribute("title", t.refreshTip);
+      } else if (headEl) {
+        headEl.setAttribute("title", t.refreshTip);
+      }
+    }
 
     var lblVis = document.getElementById("statLblVisitors");
     var subVis = document.getElementById("statSubVisitors");
@@ -200,6 +265,10 @@
     var checkins = Math.max(0, (Number(stats.today_visits) || 0) - SEED_TODAY_VISITS);
     var onlineNow = computeOnlineNow(stats);
 
+    var snap = [stats.site_unique_visitors, totalDownloads, installs, checkins, onlineNow].join("|");
+    var changed = lastRenderedSnapshot !== "" && lastRenderedSnapshot !== snap;
+    lastRenderedSnapshot = snap;
+
     if (valVis) valVis.textContent = formatNum(stats.site_unique_visitors, lang);
     if (valDl) valDl.textContent = formatNum(totalDownloads, lang);
     if (valInst) valInst.textContent = formatNum(installs, lang);
@@ -216,13 +285,30 @@
         subInst.textContent = t.installsZeroSub;
       }
     }
+
+    if (changed && isFreshNetwork) {
+      flashValueUpdate();
+    }
+  }
+
+  function fetchWithTimeout(url, options) {
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, FETCH_TIMEOUT_MS) : null;
+    var opts = Object.assign({}, options || {});
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(url, opts).finally(function () {
+      if (timer) clearTimeout(timer);
+    });
   }
 
   function fetchRawCloud() {
-    var url = CLOUD_URL + "?_t=" + Date.now();
-    return fetch(url, {
+    var url = CLOUD_URL + "?_t=" + Date.now() + "&_r=" + Math.floor(Math.random() * 100000);
+    return fetchWithTimeout(url, {
       method: "GET",
-      headers: { "Accept": "application/json" },
+      headers: {
+        "Accept": "application/json",
+        "Cache-Control": "no-cache"
+      },
       cache: "no-store"
     }).then(function (res) {
       if (!res.ok) throw new Error("HTTP " + res.status);
@@ -235,7 +321,7 @@
       name: (root && root.name) ? root.name : "MinarJamAnnouncement",
       data: dataObj
     };
-    return fetch(CLOUD_URL, {
+    return fetchWithTimeout(CLOUD_URL, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json; charset=UTF-8",
@@ -256,8 +342,9 @@
       dataObj[fieldName] = current + 1;
       dataObj.site_stats_updated_at = Date.now();
       return putRawCloud(root, dataObj, keepalive).then(function (saved) {
+        lastSuccessAt = Date.now();
         writeCache(saved);
-        applyStatsToDom(saved);
+        applyStatsToDom(saved, true);
         return saved;
       });
     }).catch(function () {
@@ -265,12 +352,27 @@
     });
   }
 
-  function syncAndCountVisitor() {
-    var cached = readCache();
-    applyStatsToDom(cached);
+  function scheduleNextPoll(delayMs) {
+    if (pollTimer) clearTimeout(pollTimer);
+    if (document.hidden) return;
+    pollTimer = setTimeout(function () {
+      syncAndCountVisitor(false);
+    }, delayMs);
+  }
+
+  function syncAndCountVisitor(force) {
+    if (inFlight) return;
+    var now = Date.now();
+    if (!force && (now - lastSyncStartAt) < MIN_EVENT_GAP_MS) {
+      scheduleNextPoll(currentPollMs);
+      return;
+    }
 
     var alreadyCounted = false;
     try { alreadyCounted = localStorage.getItem(VISITOR_FLAG_KEY) === "1"; } catch (e) {}
+
+    inFlight = true;
+    lastSyncStartAt = now;
 
     fetchRawCloud().then(function (root) {
       var dataObj = Object.assign({}, extractDataObj(root));
@@ -280,18 +382,27 @@
         dataObj.site_stats_updated_at = Date.now();
         return putRawCloud(root, dataObj, false).then(function (saved) {
           try { localStorage.setItem(VISITOR_FLAG_KEY, "1"); } catch (e) {}
+          lastSuccessAt = Date.now();
+          currentPollMs = POLL_ACTIVE_MS;
           writeCache(saved);
-          applyStatsToDom(saved);
+          applyStatsToDom(saved, true);
         }).catch(function () {
+          // Display fetched data right away; visitor PUT will retry on next quick poll
+          lastSuccessAt = Date.now();
           writeCache(dataObj);
-          applyStatsToDom(dataObj);
+          applyStatsToDom(dataObj, true);
         });
       } else {
+        lastSuccessAt = Date.now();
+        currentPollMs = POLL_ACTIVE_MS;
         writeCache(dataObj);
-        applyStatsToDom(dataObj);
+        applyStatsToDom(dataObj, true);
       }
     }).catch(function () {
-      // Keep cached display silently if offline
+      currentPollMs = POLL_ERROR_BACKOFF_MS;
+    }).finally(function () {
+      inFlight = false;
+      scheduleNextPoll(currentPollMs);
     });
   }
 
@@ -320,21 +431,75 @@
     }, true);
   }
 
+  function bindManualRefreshTrigger() {
+    var badgeEl = document.getElementById("statsLiveBadge");
+    if (!badgeEl || !badgeEl.parentElement) return;
+    var head = badgeEl.parentElement;
+    head.style.cursor = "pointer";
+    head.setAttribute("role", "button");
+    head.setAttribute("tabindex", "0");
+    head.addEventListener("click", function () {
+      syncAndCountVisitor(true);
+    });
+    head.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        syncAndCountVisitor(true);
+      }
+    });
+  }
+
+  function bindLiveEvents() {
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) {
+        syncAndCountVisitor(false);
+      } else if (pollTimer) {
+        clearTimeout(pollTimer);
+        pollTimer = null;
+      }
+    });
+    window.addEventListener("focus", function () {
+      if (!document.hidden) syncAndCountVisitor(false);
+    });
+    window.addEventListener("pageshow", function () {
+      syncAndCountVisitor(true);
+    });
+    window.addEventListener("online", function () {
+      currentPollMs = POLL_ACTIVE_MS;
+      syncAndCountVisitor(true);
+    });
+    window.addEventListener("storage", function (ev) {
+      if (ev && ev.key === CACHE_KEY && ev.newValue) {
+        try {
+          applyStatsToDom(JSON.parse(ev.newValue), false);
+        } catch (e) {}
+      }
+    });
+  }
+
   // Re-render localized labels/digits when language changes on index.html
   if (typeof MutationObserver !== "undefined" && document.body) {
     new MutationObserver(function () {
-      applyStatsToDom(readCache());
+      applyStatsToDom(readCache(), false);
     }).observe(document.body, { attributes: true, attributeFilter: ["lang"] });
   }
 
   window.MinarStats = {
-    refresh: function () { applyStatsToDom(readCache()); }
+    refresh: function () { applyStatsToDom(readCache(), false); },
+    forceRefresh: function () { syncAndCountVisitor(true); }
   };
 
-  bindDownloadTracking();
+  function start() {
+    applyStatsToDom(readCache(), false);
+    bindDownloadTracking();
+    bindManualRefreshTrigger();
+    bindLiveEvents();
+    syncAndCountVisitor(true);
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", syncAndCountVisitor);
+    document.addEventListener("DOMContentLoaded", start);
   } else {
-    syncAndCountVisitor();
+    start();
   }
 })();

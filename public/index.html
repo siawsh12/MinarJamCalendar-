@@ -6,10 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تقویم منار جام (منارجام) | تقویم افغانی، سالنامه و تاریخ غوری‌ها — دانلود اندروید</title>
   <meta name="description" content="دانلود مستقیم برنامه تقویم منار جام (منارجام / Minar Jam Calendar) نسخه رسمی ۱.۴ اندروید — سالنامه و تقویم هجری شمسی افغانی و ایرانی، قمری، میلادی، اوقات شرعی، قبله‌نما و آشنایی با تاریخ غوری‌ها و منار جام." />
-  <meta name="keywords" content="جام, منار جام, منارجام, تقویم, تقویم منار جام, تقویم منارجام, تقویم افغانی, تقویم آنلاین, سالنامه, دانلود سالنامه, دانلود برنامه تقویم, دانلود اپلیکیشن تقویم, جنتری افغانی, اوقات شرعی غور, تاریخ غوری ها, تاریخ غوری‌ها, تاریخ غور, سلاطین غوری, سلاطین آل شنسب, خاندان آل شنسب, آل شنسب, شنسبانیان, Minar Jam Calendar, Minaret of Jam, Ghurid History, Afghan Calendar APK" />
+  <meta name="keywords" content="جام, منار جام, منارجام, تقویم, تقویم منار جام, تقویم منارجام, تقویم افغانی, تقویم آنلاین, سالنامه, دانلود سالنامه, دانلود برنامه تقویم, دانلود اپلیکیشن تقویم, جنتری افغانی, اوقات شرعی غور, تاریخ غوری ها, تاریخ غوری‌ها, تاریخ غور, سلاطین غوری, سلاطین آل شنسب, خاندان آل شنسب, آل شنسب, شنسبانیان, د منار جام جنتری, افغاني جنتری, هجري لمریز کال, د لمونځ وختونه, د غور تاریخ, Minar Jam Calendar, Minaret of Jam, Afghan Calendar, Solar Hijri Calendar, Persian Calendar, Afghan Prayer Times, Ghurid History, Afghan Calendar APK, Minar Jam Takvimi, Afgan takvimi, Farsça takvim, Hicri Şemsi takvim, Afganistan namaz vakitleri, Gurlular tarihi" />
   <meta name="author" content="Abdul Naser Zamani" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://minarjamcalendarapk.vercel.app/" />
+  <link rel="alternate" hreflang="x-default" href="https://minarjamcalendarapk.vercel.app/" />
+  <link rel="alternate" hreflang="fa" href="https://minarjamcalendarapk.vercel.app/" />
+  <link rel="alternate" hreflang="fa-AF" href="https://minarjamcalendarapk.vercel.app/" />
+  <link rel="alternate" hreflang="ps" href="https://minarjamcalendarapk.vercel.app/?lang=ps" />
+  <link rel="alternate" hreflang="ar" href="https://minarjamcalendarapk.vercel.app/?lang=ar" />
+  <link rel="alternate" hreflang="ur" href="https://minarjamcalendarapk.vercel.app/?lang=ur" />
+  <link rel="alternate" hreflang="en" href="https://minarjamcalendarapk.vercel.app/?lang=en" />
+  <link rel="alternate" hreflang="tr" href="https://minarjamcalendarapk.vercel.app/?lang=tr" />
+  <link rel="alternate" hreflang="hi" href="https://minarjamcalendarapk.vercel.app/?lang=hi" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fa_AF" />
   <meta property="og:locale:alternate" content="en_US" />
@@ -2525,11 +2534,77 @@
         }
       };
 
-      var currentLang = "fa";
-      try {
-        var storedLang = localStorage.getItem("minar_site_lang");
-        if (storedLang && I18N[storedLang]) currentLang = storedLang;
-      } catch (e) {}
+      var OG_LOCALES = {
+        fa: "fa_AF",
+        ps: "ps_AF",
+        ar: "ar_SA",
+        ur: "ur_PK",
+        en: "en_US",
+        tr: "tr_TR",
+        hi: "hi_IN"
+      };
+      var SITE_ORIGIN_URL = "https://minarjamcalendarapk.vercel.app/";
+
+      function normalizeLangCode(raw) {
+        if (!raw) return "";
+        var code = String(raw).toLowerCase().trim().split(/[-_]/)[0];
+        if (code === "prs" || code === "tg") return "fa";
+        if (code === "pus") return "ps";
+        if (code === "tur") return "tr";
+        if (code === "eng") return "en";
+        if (code === "ara") return "ar";
+        if (code === "urd") return "ur";
+        if (code === "hin") return "hi";
+        return I18N[code] ? code : "";
+      }
+
+      function detectInitialLanguage() {
+        // 1. Explicit URL parameter (?lang=en, ?lang=tr, ?lang=ps, ...) — e.g. from Google hreflang result
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var urlLang = normalizeLangCode(params.get("lang"));
+          if (urlLang) return urlLang;
+        } catch (e) {}
+
+        // 2. Search engine referrer language hint (hl= param or country Google domain)
+        try {
+          var ref = document.referrer || "";
+          if (ref && /(google|bing|yandex|duckduckgo|yahoo)\./i.test(ref)) {
+            var refUrl = new URL(ref);
+            var hlLang = normalizeLangCode(refUrl.searchParams.get("hl") || refUrl.searchParams.get("lr"));
+            if (hlLang) return hlLang;
+
+            var host = (refUrl.hostname || "").toLowerCase();
+            if (/\.com\.tr$/.test(host)) return "tr";
+            if (/\.co\.in$/.test(host)) return "hi";
+            if (/\.com\.pk$/.test(host)) return "ur";
+            if (/\.(com\.sa|ae|com\.eg|com\.qa|com\.kw|iq|jo|com\.om|com\.bh|ma|dz|tn)$/.test(host)) return "ar";
+            if (/\.(co\.uk|ca|com\.au|co\.nz|ie)$/.test(host)) return "en";
+          }
+        } catch (e) {}
+
+        // 3. Explicit manual choice saved previously by the user
+        try {
+          var manualLang = normalizeLangCode(localStorage.getItem("minar_site_lang_manual"));
+          if (manualLang) return manualLang;
+        } catch (e) {}
+
+        // 4. Browser / device preferred languages in order (matches English, Turkish, Pashto, etc.)
+        try {
+          var prefs = [];
+          if (Array.isArray(navigator.languages)) prefs = prefs.concat(navigator.languages);
+          if (navigator.language) prefs.push(navigator.language);
+          if (navigator.userLanguage) prefs.push(navigator.userLanguage);
+          for (var i = 0; i < prefs.length; i++) {
+            var matched = normalizeLangCode(prefs[i]);
+            if (matched) return matched;
+          }
+        } catch (e) {}
+
+        return "fa";
+      }
+
+      var currentLang = detectInitialLanguage();
 
       var lastApkSizeBytes = 0;
 
@@ -2984,17 +3059,52 @@
         }
       }
 
-      // Apply Language across the entire page
-      function applyLanguage(lang) {
+      // Apply Language across the entire page (+ dynamic SEO meta & URL sync)
+      function applyLanguage(lang, isManual) {
         if (!I18N[lang]) lang = "fa";
         currentLang = lang;
-        try { localStorage.setItem("minar_site_lang", lang); } catch (e) {}
+        try {
+          localStorage.setItem("minar_site_lang", lang);
+          if (isManual) localStorage.setItem("minar_site_lang_manual", lang);
+        } catch (e) {}
 
         var t = I18N[lang];
+        var langUrl = (lang === "fa") ? SITE_ORIGIN_URL : (SITE_ORIGIN_URL + "?lang=" + lang);
+
         document.documentElement.lang = lang;
         document.documentElement.dir = t.dir;
         document.body.setAttribute("lang", lang);
         document.title = t.docTitle;
+
+        var metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc && t.heroSubtitle) metaDesc.setAttribute("content", t.heroSubtitle);
+
+        var canonicalEl = document.querySelector('link[rel="canonical"]');
+        if (canonicalEl) canonicalEl.setAttribute("href", langUrl);
+
+        var ogUrl = document.querySelector('meta[property="og:url"]');
+        if (ogUrl) ogUrl.setAttribute("content", langUrl);
+
+        var ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.setAttribute("content", t.docTitle);
+
+        var ogDesc = document.querySelector('meta[property="og:description"]');
+        if (ogDesc && t.heroSubtitle) ogDesc.setAttribute("content", t.heroSubtitle);
+
+        var ogLocale = document.querySelector('meta[property="og:locale"]');
+        if (ogLocale && OG_LOCALES[lang]) ogLocale.setAttribute("content", OG_LOCALES[lang]);
+
+        if (isManual && window.history && typeof window.history.replaceState === "function") {
+          try {
+            var nextUrl = new URL(window.location.href);
+            if (lang === "fa") {
+              nextUrl.searchParams.delete("lang");
+            } else {
+              nextUrl.searchParams.set("lang", lang);
+            }
+            window.history.replaceState(null, "", nextUrl.pathname + nextUrl.search + nextUrl.hash);
+          } catch (e) {}
+        }
 
         document.querySelectorAll("[data-i18n]").forEach(function (el) {
           var key = el.getAttribute("data-i18n");
@@ -3022,7 +3132,7 @@
 
       document.querySelectorAll(".lang-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          applyLanguage(btn.getAttribute("data-lang"));
+          applyLanguage(btn.getAttribute("data-lang"), true);
         });
       });
 
