@@ -1018,10 +1018,31 @@
       font-weight: 800;
     }
 
-    /* Interactive Calendar Card */
+    /* Interactive Calendar Card with Minaret of Jam & Hari Rud River backdrop */
     .calendar-card {
-      border-color: rgba(255, 213, 79, 0.4);
-      background: linear-gradient(155deg, rgba(13, 40, 40, 0.9), rgba(7, 22, 26, 0.92));
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(255, 213, 79, 0.5);
+      background-color: #061c1e;
+      background-image:
+        linear-gradient(180deg, rgba(4, 20, 24, 0.48) 0%, rgba(5, 24, 28, 0.34) 48%, rgba(4, 15, 24, 0.56) 100%),
+        url("./web-assets/minar-jam.jpg");
+      background-size: cover;
+      background-position: center 60%;
+      background-repeat: no-repeat;
+    }
+    .calendar-card .cal-day-btn:not(.is-today):not(.is-selected) {
+      background: rgba(5, 22, 26, 0.48) !important;
+      border-color: rgba(255, 255, 255, 0.2) !important;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+    .calendar-card .cal-day-btn.is-friday:not(.is-selected) {
+      color: #ffb4ab !important;
+    }
+    .calendar-card .cal-weekdays {
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
     }
 
     #dynamicAdBanner {
@@ -1086,11 +1107,13 @@
     }
 
     .cal-subpanel {
-      background: rgba(0, 0, 0, 0.26);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(5, 22, 26, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 15px;
       padding: 12px 14px;
       font-size: 13px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
 
     /* Ghor History Excerpt */
@@ -1462,36 +1485,48 @@
       color: #7a4f00;
     }
 
-    /* Calendar preview in light theme */
+    /* Calendar preview in light theme with Minaret of Jam & Hari Rud River backdrop */
     body.light-theme .calendar-card {
-      background: linear-gradient(155deg, #fffdf9, #f4ece0);
-      border-color: rgba(168, 120, 20, 0.42);
+      background-color: #f4ece0;
+      background-image:
+        linear-gradient(180deg, rgba(255, 250, 238, 0.54) 0%, rgba(252, 245, 230, 0.4) 48%, rgba(242, 231, 208, 0.6) 100%),
+        url("./web-assets/minar-jam.jpg");
+      background-size: cover;
+      background-position: center 60%;
+      background-repeat: no-repeat;
+      border-color: rgba(168, 120, 20, 0.52);
+    }
+    body.light-theme .calendar-card .cal-weekdays {
+      text-shadow: 0 1px 3px rgba(255, 255, 255, 0.85);
     }
     body.light-theme #dynamicAdBanner {
-      background: linear-gradient(135deg, rgba(201, 141, 20, 0.14), rgba(15, 118, 110, 0.08));
-      color: #7a4f00;
+      background: linear-gradient(135deg, rgba(255, 248, 224, 0.86), rgba(226, 248, 242, 0.84));
+      color: #6e4400;
     }
     body.light-theme #todayTripleDate {
-      background: rgba(201, 141, 20, 0.1);
+      background: rgba(255, 250, 236, 0.82);
       color: #142b28;
     }
     body.light-theme .cal-toolbar {
-      background: rgba(20, 43, 40, 0.06);
+      background: rgba(255, 252, 244, 0.76);
     }
     body.light-theme .cal-subpanel {
-      background: rgba(255, 255, 255, 0.78);
-      border-color: rgba(20, 43, 40, 0.1);
+      background: rgba(255, 253, 248, 0.78);
+      border-color: rgba(20, 43, 40, 0.14);
     }
     body.light-theme #goTodayBtn {
-      background: rgba(15, 118, 110, 0.14) !important;
+      background: rgba(15, 118, 110, 0.16) !important;
       color: #0b5a53 !important;
     }
+    body.light-theme .calendar-card .cal-day-btn:not(.is-today):not(.is-selected),
     body.light-theme .cal-day-btn {
-      background: rgba(255, 255, 255, 0.85) !important;
-      border-color: rgba(20, 43, 40, 0.12) !important;
-      color: #142b28 !important;
+      background: rgba(255, 254, 248, 0.72) !important;
+      border-color: rgba(20, 43, 40, 0.18) !important;
+      color: #102623 !important;
+      text-shadow: none;
     }
-    body.light-theme .cal-day-btn.is-friday { color: #b91c1c !important; }
+    body.light-theme .calendar-card .cal-day-btn.is-friday:not(.is-selected),
+    body.light-theme .cal-day-btn.is-friday { color: #a81515 !important; }
     body.light-theme .cal-day-btn.is-today {
       background: rgba(15, 118, 110, 0.14) !important;
       border-color: #0f766e !important;

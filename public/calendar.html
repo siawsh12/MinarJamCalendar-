@@ -57,9 +57,9 @@
       --bg-top: #031513;
       --bg-mid: #082624;
       --bg-bot: #071222;
-      --card-bg: rgba(7, 26, 26, 0.78);
-      --card-glass: rgba(255, 255, 255, 0.055);
-      --card-glass-strong: rgba(255, 255, 255, 0.095);
+      --card-bg: rgba(7, 26, 26, 0.72);
+      --card-glass: rgba(255, 255, 255, 0.06);
+      --card-glass-strong: rgba(255, 255, 255, 0.1);
       --gold: #ffe082;
       --gold-solid: #ffd54f;
       --gold-deep: #d49617;
@@ -96,10 +96,10 @@
       background-image:
         radial-gradient(circle at 14% 8%, rgba(255, 213, 79, 0.2), transparent 38%),
         radial-gradient(circle at 86% 12%, rgba(30, 88, 148, 0.34), transparent 44%),
-        linear-gradient(168deg, rgba(4, 24, 22, 0.62) 0%, rgba(7, 36, 35, 0.56) 46%, rgba(5, 16, 28, 0.72) 100%),
+        linear-gradient(168deg, rgba(4, 24, 22, 0.48) 0%, rgba(7, 36, 35, 0.42) 46%, rgba(5, 16, 28, 0.58) 100%),
         url("./web-assets/minar-jam.jpg");
       background-size: cover;
-      background-position: center 22%;
+      background-position: center 54%;
       background-repeat: no-repeat;
     }
 
@@ -433,15 +433,21 @@
     .date-pill.hijri .val { color: #b5f9ee; }
     .date-pill.greg .val { color: #dbeafe; }
 
-    /* Calendar Wrapper */
+    /* Calendar Wrapper with Minaret of Jam & Hari Rud River backdrop */
     .calendar-frame {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(255, 213, 79, 0.08), transparent 42%),
-        linear-gradient(180deg, rgba(0, 0, 0, 0.24), rgba(0, 0, 0, 0.36));
-      border: 1px solid rgba(255, 213, 79, 0.36);
+      position: relative;
+      overflow: hidden;
+      background-color: #061c1d;
+      background-image:
+        linear-gradient(180deg, rgba(4, 18, 22, 0.36) 0%, rgba(5, 24, 28, 0.24) 48%, rgba(4, 15, 24, 0.48) 100%),
+        url("./web-assets/minar-jam.jpg");
+      background-size: cover;
+      background-position: center 60%;
+      background-repeat: no-repeat;
+      border: 1.5px solid rgba(255, 213, 79, 0.48);
       border-radius: 26px;
       padding: 16px 15px 15px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 232, 160, 0.14);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 232, 160, 0.22);
     }
 
     .cal-controls {
@@ -550,10 +556,11 @@
       position: relative;
       min-height: 68px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-bottom: 2.5px solid rgba(0, 0, 0, 0.32);
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.025));
-      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-bottom: 2.5px solid rgba(0, 0, 0, 0.38);
+      background: linear-gradient(165deg, rgba(6, 26, 30, 0.56), rgba(4, 16, 22, 0.44));
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
       font-family: inherit;
       cursor: pointer;
       display: flex;
@@ -561,14 +568,16 @@
       align-items: center;
       justify-content: space-between;
       padding: 7px 4px 6px;
-      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(2.5px);
+      -webkit-backdrop-filter: blur(2.5px);
       transition: transform 0.14s cubic-bezier(.22,1,.36,1), border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
     }
 
     .day-cell:hover {
-      border-color: rgba(255, 213, 79, 0.72);
+      border-color: rgba(255, 213, 79, 0.82);
       transform: translateY(-2.5px) scale(1.02);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 240, 180, 0.25);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 240, 180, 0.28);
     }
 
     .day-cell:active {
@@ -576,10 +585,10 @@
     }
 
     .day-cell.fri {
-      color: var(--rose);
-      background: linear-gradient(165deg, rgba(255, 118, 118, 0.15), rgba(255, 82, 82, 0.04));
-      border-color: rgba(255, 138, 128, 0.28);
-      border-bottom-color: rgba(180, 45, 45, 0.42);
+      color: #ffb4ab;
+      background: linear-gradient(165deg, rgba(165, 36, 36, 0.42), rgba(110, 22, 22, 0.34));
+      border-color: rgba(255, 138, 128, 0.38);
+      border-bottom-color: rgba(180, 45, 45, 0.48);
     }
 
     .day-cell.today {
@@ -904,7 +913,7 @@
       --bg-top: #fcf9f2;
       --bg-mid: #f4ede0;
       --bg-bot: #e9dec9;
-      --card-bg: rgba(255, 252, 245, 0.85);
+      --card-bg: rgba(255, 252, 245, 0.78);
       --card-glass: rgba(248, 243, 232, 0.9);
       --card-glass-strong: rgba(255, 250, 240, 0.94);
       --gold: #8c5c00;
@@ -925,7 +934,7 @@
       background-image:
         radial-gradient(circle at 12% 6%, rgba(201, 141, 20, 0.16), transparent 38%),
         radial-gradient(circle at 88% 12%, rgba(15, 118, 110, 0.12), transparent 44%),
-        linear-gradient(168deg, rgba(252, 248, 239, 0.68) 0%, rgba(244, 236, 220, 0.62) 46%, rgba(232, 220, 196, 0.72) 100%),
+        linear-gradient(168deg, rgba(252, 248, 239, 0.56) 0%, rgba(244, 236, 220, 0.5) 46%, rgba(232, 220, 196, 0.62) 100%),
         url("./web-assets/minar-jam.jpg");
     }
 
@@ -1032,52 +1041,57 @@
     body.light-theme .date-pill.greg .val { color: #1e3a8a; }
 
     body.light-theme .calendar-frame {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(201, 141, 20, 0.1), transparent 44%),
-        linear-gradient(165deg, #fffefb, #f3ebdc);
-      border-color: rgba(168, 120, 20, 0.42);
-      box-shadow: 0 14px 36px rgba(92, 66, 22, 0.11), inset 0 1px 0 #ffffff;
+      background-color: #f4ece0;
+      background-image:
+        linear-gradient(180deg, rgba(255, 250, 238, 0.52) 0%, rgba(252, 245, 230, 0.38) 48%, rgba(242, 231, 208, 0.58) 100%),
+        url("./web-assets/minar-jam.jpg");
+      background-size: cover;
+      background-position: center 60%;
+      background-repeat: no-repeat;
+      border-color: rgba(168, 120, 20, 0.52);
+      box-shadow: 0 14px 36px rgba(92, 66, 22, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
     body.light-theme .variant-pills {
-      background: rgba(20, 43, 40, 0.08);
-      border-color: rgba(20, 43, 40, 0.14);
+      background: rgba(255, 253, 246, 0.78);
+      border-color: rgba(20, 43, 40, 0.16);
     }
-    body.light-theme .variant-btn { color: #36524e; }
+    body.light-theme .variant-btn { color: #24403c; }
     body.light-theme .variant-btn.active {
       background: linear-gradient(180deg, #fff2c4, #f1cf70);
       border: 1px solid #c9921e;
       color: #5c3a00;
       box-shadow: 0 3px 8px rgba(168, 120, 20, 0.22);
     }
-    body.light-theme .month-jump { color: #6e4600; }
-    body.light-theme .greg-span { color: #496662; }
+    body.light-theme .month-jump { color: #5c3a00; }
+    body.light-theme .greg-span { color: #2c4743; font-weight: 700; }
     body.light-theme .weekdays {
-      background: linear-gradient(90deg, rgba(20, 43, 40, 0.02), rgba(15, 118, 110, 0.09), rgba(20, 43, 40, 0.02));
-      border-color: rgba(20, 43, 40, 0.1);
+      background: rgba(255, 252, 244, 0.72);
+      border-color: rgba(20, 43, 40, 0.14);
     }
     body.light-theme .weekdays div {
       background: transparent;
-      color: #0b5a53;
+      color: #084a44;
     }
-    body.light-theme .weekdays .fri { color: #b91c1c; }
+    body.light-theme .weekdays .fri { color: #a81515; }
 
     body.light-theme .day-cell {
-      background: linear-gradient(180deg, #ffffff 0%, #f7f2e8 100%);
-      border: 1px solid rgba(20, 43, 40, 0.12);
-      border-bottom: 2.5px solid rgba(20, 43, 40, 0.2);
-      color: #142b28;
-      box-shadow: 0 4px 10px rgba(92, 66, 22, 0.07), inset 0 1px 0 #fff;
+      background: linear-gradient(180deg, rgba(255, 254, 250, 0.74) 0%, rgba(247, 240, 226, 0.64) 100%);
+      border: 1px solid rgba(20, 43, 40, 0.18);
+      border-bottom: 2.5px solid rgba(20, 43, 40, 0.28);
+      color: #102623;
+      text-shadow: none;
+      box-shadow: 0 4px 10px rgba(92, 66, 22, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.75);
     }
     body.light-theme .day-cell:hover {
-      background: linear-gradient(180deg, #fffaf0 0%, #f7e9c4 100%);
+      background: linear-gradient(180deg, rgba(255, 250, 236, 0.92) 0%, rgba(247, 233, 196, 0.86) 100%);
       border-color: #c98d14;
     }
-    body.light-theme .day-cell .sub-dates { color: #4b6965; }
+    body.light-theme .day-cell .sub-dates { color: #2d4c48; font-weight: 700; }
     body.light-theme .day-cell.fri {
-      background: linear-gradient(180deg, #fff5f5 0%, #fde7e7 100%);
-      border-color: rgba(185, 28, 28, 0.24);
-      border-bottom-color: rgba(185, 28, 28, 0.34);
-      color: #b91c1c;
+      background: linear-gradient(180deg, rgba(255, 242, 242, 0.78) 0%, rgba(253, 224, 224, 0.7) 100%);
+      border-color: rgba(185, 28, 28, 0.32);
+      border-bottom-color: rgba(185, 28, 28, 0.42);
+      color: #a81515;
     }
     body.light-theme .day-cell.today {
       background: linear-gradient(160deg, #d7f8f1, #b3ede1);
