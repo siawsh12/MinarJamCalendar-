@@ -139,6 +139,7 @@ class CalendarPrayerWidgetProvider : AppWidgetProvider() {
 object CalendarPrayerWidgetUpdater {
 
     fun updateAllWidgets(context: Context) {
+        MonthTileService.requestTileUpdate(context)
         try {
             val manager = AppWidgetManager.getInstance(context)
             val component = ComponentName(context, CalendarPrayerWidgetProvider::class.java)
@@ -225,15 +226,19 @@ object CalendarPrayerWidgetUpdater {
         val gDay = today.dayOfMonth.toLocalizedDigits(digitStyle)
         val gYear = today.year.toLocalizedDigits(digitStyle)
 
+        val jMonthNum = jalali.month.toLocalizedDigits(digitStyle)
+        val hMonthNum = hijri.month.toLocalizedDigits(digitStyle)
+        val gMonthNum = today.monthValue.toLocalizedDigits(digitStyle)
+
         val solarCompact = "$jDay $solarMonth $jYear"
         val lunarCompact = "$hDay $lunarMonth $hYear"
         val gregCompact = "$gDay $gregMonth $gYear"
 
         val commaSep = if (lang == AppLanguage.ENGLISH) ", " else "، "
         val heroDateText = when (primaryCalendar) {
-            CalendarType.SOLAR -> "$weekday$commaSep${tripleDate.getFormattedSolar(lang, digitStyle, solarVariant)}"
-            CalendarType.LUNAR -> "$weekday$commaSep${tripleDate.getFormattedHijri(lang, digitStyle)}"
-            CalendarType.GREGORIAN -> "$weekday$commaSep${tripleDate.getFormattedGregorian(lang, digitStyle)}"
+            CalendarType.SOLAR -> "$weekday$commaSep$jDay $solarMonth ($jMonthNum) $jYear"
+            CalendarType.LUNAR -> "$weekday$commaSep$hDay $lunarMonth ($hMonthNum) $hYear"
+            CalendarType.GREGORIAN -> "$weekday$commaSep$gDay $gregMonth ($gMonthNum) $gYear"
         }
 
         val occasions = CalendarConverter.getOccasionsForDate(tripleDate, holidayRegion)
@@ -295,6 +300,10 @@ object CalendarPrayerWidgetUpdater {
         views.setTextViewText(R.id.widget_city_text, localizedCity)
         views.setTextColor(R.id.widget_city_text, primaryTextColor)
 
+        // Theme-matched live analog clock
+        views.setViewVisibility(R.id.widget_analog_clock_dark, if (isDark) View.VISIBLE else View.GONE)
+        views.setViewVisibility(R.id.widget_analog_clock_light, if (isDark) View.GONE else View.VISIBLE)
+
         // Hero date & occasion
         views.setTextViewText(R.id.widget_hero_date_text, heroDateText)
         views.setTextColor(R.id.widget_hero_date_text, primaryTextColor)
@@ -310,12 +319,12 @@ object CalendarPrayerWidgetUpdater {
             views.setViewVisibility(R.id.widget_occasion_text, View.GONE)
         }
 
-        // Triple dates row
-        views.setTextViewText(R.id.widget_solar_label, getShortCalendarLabel(CalendarType.SOLAR, lang))
+        // Triple dates row with explicit month numbers (1-12)
+        views.setTextViewText(R.id.widget_solar_label, getShortCalendarLabelWithMonth(CalendarType.SOLAR, lang, jMonthNum))
         views.setTextViewText(R.id.widget_solar_value, solarCompact)
-        views.setTextViewText(R.id.widget_lunar_label, getShortCalendarLabel(CalendarType.LUNAR, lang))
+        views.setTextViewText(R.id.widget_lunar_label, getShortCalendarLabelWithMonth(CalendarType.LUNAR, lang, hMonthNum))
         views.setTextViewText(R.id.widget_lunar_value, lunarCompact)
-        views.setTextViewText(R.id.widget_gregorian_label, getShortCalendarLabel(CalendarType.GREGORIAN, lang))
+        views.setTextViewText(R.id.widget_gregorian_label, getShortCalendarLabelWithMonth(CalendarType.GREGORIAN, lang, gMonthNum))
         views.setTextViewText(R.id.widget_gregorian_value, gregCompact)
 
         val calBoxes = listOf(
@@ -395,24 +404,28 @@ object CalendarPrayerWidgetUpdater {
         AppLanguage.ENGLISH -> "Minar-e-Jam"
     }
 
-    private fun getShortCalendarLabel(type: CalendarType, lang: AppLanguage): String = when (type) {
+    private fun getShortCalendarLabelWithMonth(
+        type: CalendarType,
+        lang: AppLanguage,
+        monthNumber: String
+    ): String = when (type) {
         CalendarType.SOLAR -> when (lang) {
-            AppLanguage.PERSIAN -> "هجری شمسی"
-            AppLanguage.PASHTO -> "لمريز"
-            AppLanguage.ARABIC -> "شمسي"
-            AppLanguage.ENGLISH -> "Solar"
+            AppLanguage.PERSIAN -> "شمسی • ماه $monthNumber"
+            AppLanguage.PASHTO -> "لمريز • $monthNumber"
+            AppLanguage.ARABIC -> "شمسي • $monthNumber"
+            AppLanguage.ENGLISH -> "Solar • M$monthNumber"
         }
         CalendarType.LUNAR -> when (lang) {
-            AppLanguage.PERSIAN -> "هجری قمری"
-            AppLanguage.PASHTO -> "قمري"
-            AppLanguage.ARABIC -> "هجري قمري"
-            AppLanguage.ENGLISH -> "Lunar"
+            AppLanguage.PERSIAN -> "قمری • ماه $monthNumber"
+            AppLanguage.PASHTO -> "قمري • $monthNumber"
+            AppLanguage.ARABIC -> "قمري • $monthNumber"
+            AppLanguage.ENGLISH -> "Lunar • M$monthNumber"
         }
         CalendarType.GREGORIAN -> when (lang) {
-            AppLanguage.PERSIAN -> "میلادی"
-            AppLanguage.PASHTO -> "میلادي"
-            AppLanguage.ARABIC -> "ميلادي"
-            AppLanguage.ENGLISH -> "Gregorian"
+            AppLanguage.PERSIAN -> "میلادی • ماه $monthNumber"
+            AppLanguage.PASHTO -> "میلادي • $monthNumber"
+            AppLanguage.ARABIC -> "ميلادي • $monthNumber"
+            AppLanguage.ENGLISH -> "Greg • M$monthNumber"
         }
     }
 

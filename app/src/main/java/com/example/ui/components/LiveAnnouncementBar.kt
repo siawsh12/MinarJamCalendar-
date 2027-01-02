@@ -238,7 +238,7 @@ fun LiveAnnouncementBar(
                         )
                         Spacer(modifier = Modifier.width(3.dp))
                         Text(
-                            text = "${onlineUsers.toLocalizedDigits(digitStyle)} $onlineSuffix",
+                            text = if (onlineUsers > 0) "${onlineUsers.toLocalizedDigits(digitStyle)} $onlineSuffix" else liveWord,
                             fontSize = 9.5.sp,
                             color = onlineDotColor,
                             fontWeight = FontWeight.SemiBold
@@ -329,7 +329,7 @@ fun LiveAnnouncementBar(
                             fontWeight = FontWeight.Medium
                         )
                         Text(
-                            text = "${onlineUsers.toLocalizedDigits(digitStyle)} $onlineUsersSuffix",
+                            text = if (onlineUsers > 0) "${onlineUsers.toLocalizedDigits(digitStyle)} $onlineUsersSuffix" else "—",
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                         )

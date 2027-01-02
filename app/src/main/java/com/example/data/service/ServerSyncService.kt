@@ -5,6 +5,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Build
 import android.util.Log
+import com.example.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -52,7 +53,17 @@ data class CloudSyncPayload(
     val localAdImageUrl: String? = null,
     val localAdImageB64: String? = null,
     val localAdUpdatedAt: Long = 0L,
-    val isFromCache: Boolean = false
+    val isFromCache: Boolean = false,
+    // Real cloud telemetry aggregated across devices & website
+    val realOnlineNow: Int = 0,
+    val realActiveToday: Int = 0,
+    val realMonthlyActive: Int = 0,
+    val realAppInstalls: Int = 0,
+    val realDailyCheckinsAllVersions: Int = 0,
+    val realSiteVisitors: Int = 0,
+    val realSiteDownloads: Int = 0,
+    val realCityBreakdown: List<Pair<String, Int>> = emptyList(),
+    val realVersionBreakdown: List<Pair<String, Int>> = emptyList()
 )
 
 data class CloudPushResult(
@@ -70,6 +81,12 @@ object ServerSyncService {
     // Built-in public cloud storage endpoint dedicated to Minar Jam Calendar
     // Accessible and updatable from all Android installations without authentication
     const val DEFAULT_CLOUD_API_URL = "https://api.restful-api.dev/objects/ff808181a09d98f701a1111edea708ee"
+    const val SEED_TODAY_VISITS = 1150
+    private const val ONLINE_WINDOW_SEC = 600L        // 10 minutes
+    private const val DAY_WINDOW_SEC = 86_400L        // 24 hours
+    private const val MONTH_WINDOW_SEC = 2_592_000L   // 30 days
+    private const val MAX_TRACKED_DEVICES = 250
+    private const val HEARTBEAT_PUT_INTERVAL_MS = 5 * 60 * 1000L // 5 minutes throttle
 
     private val FALLBACK_PING_HOSTS = listOf(
         "https://connectivitycheck.gstatic.com/generate_204",
@@ -171,7 +188,7 @@ object ServerSyncService {
                         instanceFollowRedirects = true
                         setRequestProperty("Accept", "application/json, text/html")
                         setRequestProperty("Cache-Control", "no-cache")
-                        setRequestProperty("User-Agent", "Mozilla/5.0 (Android; Mobile) MinarJamCalendar/1.3")
+                        setRequestProperty("User-Agent", "MinarJamCalendar-Android/${BuildConfig.VERSION_NAME}")
                     }
 
                     val responseCode = connection.responseCode
@@ -421,6 +438,64 @@ object ServerSyncService {
             val localAdImgB64 = if (dataObj.has("local_ad_image_b64")) dataObj.optString("local_ad_image_b64", "") else null
             val localAdUpdatedAt = dataObj.optLong("local_ad_updated_at", 0L)
 
+            // Parse real telemetry from anonymous device heartbeats & shared counters
+            val nowSec = System.currentTimeMillis() / 1000L
+            val realDevicesObj = dataObj.optJSONObject("real_devices")
+            var onlineNow = 0
+            var activeToday = 0
+            var monthlyActive = 0
+            val cityCounts = mutableMapOf<String, Int>()
+            val versionCounts = mutableMapOf<String, Int>()
+
+            if (realDevicesObj != null) {
+                val keys = realDevicesObj.keys()
+                while (keys.hasNext()) {
+                    val key = keys.next()
+                    val entry = realDevicesObj.optJSONObject(key)
+                    val lastTs = when {
+                        entry != null -> entry.optLong("t", 0L)
+                        else -> realDevicesObj.optLong(key, 0L)
+                    }
+                    if (lastTs <= 0L) continue
+                    val ageSec = (nowSec - lastTs).coerceAtLeast(0L)
+                    if (ageSec <= MONTH_WINDOW_SEC) {
+                        monthlyActive++
+                        if (ageSec <= DAY_WINDOW_SEC) {
+                            activeToday++
+                            if (ageSec <= ONLINE_WINDOW_SEC) {
+                                onlineNow++
+                            }
+                        }
+                        val city = entry?.optString("c", "")?.trim().orEmpty()
+                        if (city.isNotBlank()) {
+                            cityCounts[city] = (cityCounts[city] ?: 0) + 1
+                        }
+                        val ver = entry?.optString("v", "")?.trim().orEmpty()
+                        if (ver.isNotBlank()) {
+                            versionCounts[ver] = (versionCounts[ver] ?: 0) + 1
+                        }
+                    }
+                }
+            }
+
+            val rawAppInstalls = dataObj.optInt("app_installs", 0).coerceAtLeast(0)
+            val realAppInstalls = maxOf(rawAppInstalls, monthlyActive)
+            val realDailyCheckinsAll = if (todayVisits != null && todayVisits > SEED_TODAY_VISITS) {
+                todayVisits - SEED_TODAY_VISITS
+            } else {
+                0
+            }
+            val siteVisitors = dataObj.optInt("site_unique_visitors", 0).coerceAtLeast(0)
+            val siteDownloads = (dataObj.optInt("apk_downloads", 0).coerceAtLeast(0) +
+                dataObj.optInt("myket_clicks", 0).coerceAtLeast(0))
+
+            val sortedCities = cityCounts.entries
+                .sortedByDescending { it.value }
+                .map { it.key to it.value }
+            val sortedVersions = versionCounts.entries
+                .sortedByDescending { it.value }
+                .map { it.key to it.value }
+
             CloudSyncPayload(
                 onlineUsers = onlineUsers,
                 monthlyUsers = monthlyUsers,
@@ -443,7 +518,16 @@ object ServerSyncService {
                 localAdImageUrl = localAdImgUrl,
                 localAdImageB64 = localAdImgB64,
                 localAdUpdatedAt = localAdUpdatedAt,
-                isFromCache = isFromCache
+                isFromCache = isFromCache,
+                realOnlineNow = onlineNow,
+                realActiveToday = activeToday,
+                realMonthlyActive = monthlyActive,
+                realAppInstalls = realAppInstalls,
+                realDailyCheckinsAllVersions = realDailyCheckinsAll,
+                realSiteVisitors = siteVisitors,
+                realSiteDownloads = siteDownloads,
+                realCityBreakdown = sortedCities,
+                realVersionBreakdown = sortedVersions
             )
         } catch (e: Exception) {
             Log.w(TAG, "parseCloudJson error: ${e.message}")
@@ -548,7 +632,7 @@ object ServerSyncService {
                     setRequestProperty("Accept", "application/json")
                     setRequestProperty("Cache-Control", "no-cache, no-store")
                     setRequestProperty("Pragma", "no-cache")
-                    setRequestProperty("User-Agent", "Mozilla/5.0 MinarJamCalendar-Android/1.4")
+                    setRequestProperty("User-Agent", "MinarJamCalendar-Android/${BuildConfig.VERSION_NAME}")
                 }
 
                 val code = conn.responseCode
@@ -650,9 +734,9 @@ object ServerSyncService {
             put("message", effectiveMsg)
             put("broadcast_message", effectiveMsg)
             put("timestamp", now)
-            (onlineUsers ?: existing?.onlineUsers)?.let { put("online_users", it) }
-            (monthlyUsers ?: existing?.monthlyUsers)?.let { put("monthly_users", it) }
-            (todayVisits ?: existing?.todayVisits)?.let { put("today_visits", it) }
+            if (onlineUsers != null && onlineUsers > 0) put("online_users", onlineUsers)
+            if (monthlyUsers != null && monthlyUsers > 0) put("monthly_users", monthlyUsers)
+            if (todayVisits != null && todayVisits > 0) put("today_visits", todayVisits)
             val effectiveStartAppId = startAppAppId?.takeIf { it.isNotBlank() }
                 ?: existing?.startAppAppId?.takeIf { it.isNotBlank() }
                 ?: StartAppAdsHelper.DEFAULT_STARTAPP_APP_ID
@@ -704,7 +788,7 @@ object ServerSyncService {
                     doOutput = true
                     setRequestProperty("Content-Type", "application/json; charset=UTF-8")
                     setRequestProperty("Accept", "application/json")
-                    setRequestProperty("User-Agent", "MinarJamCalendar-Android/1.4")
+                    setRequestProperty("User-Agent", "MinarJamCalendar-Android/${BuildConfig.VERSION_NAME}")
                 }
                 OutputStreamWriter(conn.outputStream, "UTF-8").use { writer ->
                     writer.write(body)
@@ -826,7 +910,7 @@ object ServerSyncService {
                 doOutput = true
                 setRequestProperty("Content-Type", "application/json; charset=UTF-8")
                 setRequestProperty("Accept", "application/json")
-                setRequestProperty("User-Agent", "MinarJamCalendar-Android/1.3")
+                setRequestProperty("User-Agent", "MinarJamCalendar-Android/${BuildConfig.VERSION_NAME}")
             }
             OutputStreamWriter(conn.outputStream, "UTF-8").use {
                 it.write(pendingJson)
@@ -891,22 +975,40 @@ object ServerSyncService {
                 return@withContext getCachedPayload(context)
             }
 
-            // 2. Register daily visit once per day by patching raw JSON directly (prevents wiping newer/unknown fields!)
+            // 2. Register real anonymous device presence, daily visit (for cross-version totals), and one-time install.
+            // Throttled to once every 5 minutes (unless new day, new install, version change, or city change).
             val todayStr = try {
                 SimpleDateFormat("yyyyMMdd", Locale.getDefault()).format(Date())
             } catch (_: Exception) {
                 ""
             }
 
+            val adminPrefs = context.getSharedPreferences(DailyNotificationHelper.PREFS_NAME, Context.MODE_PRIVATE)
+            val currentCity = (adminPrefs.getString("loc_city", "کابل") ?: "کابل").trim().take(24)
+            val currentVersion = BuildConfig.VERSION_NAME.trim().take(12)
+            val deviceKey = deviceId.replace("-", "").take(10).lowercase(Locale.ROOT)
+            val nowMs = System.currentTimeMillis()
+            val nowSec = nowMs / 1000L
+
             val lastHeartbeatDay = prefs.getString("last_heartbeat_day", null)
             val isNewDayVisit = lastHeartbeatDay != todayStr
             val installReported = prefs.getBoolean("install_reported_v1", false)
             val needsInstallReport = !installReported
+            val lastPutMs = prefs.getLong("last_heartbeat_put_ms", 0L)
+            val lastCity = prefs.getString("last_heartbeat_city", null)
+            val lastVersion = prefs.getString("last_heartbeat_version", null)
+            val isPresenceDue = (nowMs - lastPutMs) >= HEARTBEAT_PUT_INTERVAL_MS ||
+                lastCity != currentCity ||
+                lastVersion != currentVersion
 
-            if (!currentPayload.isFromCache && !isTelegramUrl(effectiveUrl) && (isNewDayVisit || needsInstallReport) && !rawJson.isNullOrBlank()) {
+            if (!currentPayload.isFromCache &&
+                !isTelegramUrl(effectiveUrl) &&
+                (isNewDayVisit || needsInstallReport || isPresenceDue) &&
+                !rawJson.isNullOrBlank()
+            ) {
                 var conn: HttpURLConnection? = null
                 try {
-                    val currentVisits = currentPayload.todayVisits ?: 1150
+                    val currentVisits = currentPayload.todayVisits ?: SEED_TODAY_VISITS
                     val updatedVisits = if (isNewDayVisit) currentVisits + 1 else currentVisits
                     val root = JSONObject(rawJson.trim())
                     val isRestfulApiDev = effectiveUrl.contains("api.restful-api.dev")
@@ -918,14 +1020,61 @@ object ServerSyncService {
                     } else {
                         root
                     }
+
                     if (isNewDayVisit) {
                         targetDataObj.put("today_visits", updatedVisits)
                     }
+
                     var updatedInstalls = targetDataObj.optInt("app_installs", 0).coerceAtLeast(0)
                     if (needsInstallReport) {
                         updatedInstalls += 1
                         targetDataObj.put("app_installs", updatedInstalls)
                     }
+
+                    // Merge & prune real_devices map (keeps last 30 days, max 250 most recent devices)
+                    val existingDevices = targetDataObj.optJSONObject("real_devices") ?: JSONObject()
+                    val deviceEntries = mutableListOf<Pair<String, JSONObject>>()
+                    val iter = existingDevices.keys()
+                    while (iter.hasNext()) {
+                        val k = iter.next()
+                        if (k == deviceKey) continue
+                        val existingObj = existingDevices.optJSONObject(k)
+                        val ts = existingObj?.optLong("t", 0L) ?: existingDevices.optLong(k, 0L)
+                        if (ts > 0L && (nowSec - ts) <= MONTH_WINDOW_SEC) {
+                            val normalized = JSONObject().apply {
+                                put("t", ts)
+                                val c = existingObj?.optString("c", "").orEmpty()
+                                val v = existingObj?.optString("v", "").orEmpty()
+                                if (c.isNotBlank()) put("c", c)
+                                if (v.isNotBlank()) put("v", v)
+                            }
+                            deviceEntries.add(k to normalized)
+                        }
+                    }
+
+                    val myEntry = JSONObject().apply {
+                        put("t", nowSec)
+                        put("v", currentVersion)
+                        if (currentCity.isNotBlank()) put("c", currentCity)
+                    }
+                    deviceEntries.add(deviceKey to myEntry)
+
+                    val keptDevices = deviceEntries
+                        .sortedByDescending { it.second.optLong("t", 0L) }
+                        .take(MAX_TRACKED_DEVICES)
+
+                    val prunedDevicesObj = JSONObject()
+                    for ((k, v) in keptDevices) {
+                        prunedDevicesObj.put(k, v)
+                    }
+                    targetDataObj.put("real_devices", prunedDevicesObj)
+
+                    // Mirror real counts into legacy online_users & monthly_users so older app versions also show honest real counts
+                    val realOnlineCount = keptDevices.count { (nowSec - it.second.optLong("t", 0L)) <= ONLINE_WINDOW_SEC }.coerceAtLeast(1)
+                    val realMonthlyCount = maxOf(updatedInstalls, keptDevices.size).coerceAtLeast(1)
+                    targetDataObj.put("online_users", realOnlineCount)
+                    targetDataObj.put("monthly_users", realMonthlyCount)
+
                     val patchedStr = if (isRestfulApiDev || root.has("data")) {
                         JSONObject().apply {
                             put("name", root.optString("name", "MinarJamAnnouncement"))
@@ -943,7 +1092,7 @@ object ServerSyncService {
                         doOutput = true
                         setRequestProperty("Content-Type", "application/json; charset=UTF-8")
                         setRequestProperty("Accept", "application/json")
-                        setRequestProperty("User-Agent", "MinarJamCalendar-Android/1.4")
+                        setRequestProperty("User-Agent", "MinarJamCalendar-Android/${BuildConfig.VERSION_NAME}")
                     }
                     OutputStreamWriter(conn.outputStream, "UTF-8").use {
                         it.write(patchedStr)
@@ -952,16 +1101,28 @@ object ServerSyncService {
                     if (conn.responseCode in 200..299) {
                         saveCachedJson(context, patchedStr)
                         val editor = prefs.edit()
+                            .putLong("last_heartbeat_put_ms", nowMs)
+                            .putString("last_heartbeat_city", currentCity)
+                            .putString("last_heartbeat_version", currentVersion)
                         if (isNewDayVisit) {
                             editor.putString("last_heartbeat_day", todayStr)
-                                .putLong("last_heartbeat_timestamp", System.currentTimeMillis())
+                                .putLong("last_heartbeat_timestamp", nowMs)
                         }
                         if (needsInstallReport) {
                             editor.putBoolean("install_reported_v1", true)
                         }
                         editor.apply()
-                        Log.d(TAG, "Autonomous device heartbeat registered for $deviceId (visits: $updatedVisits, installs: $updatedInstalls)")
-                        return@withContext currentPayload.copy(todayVisits = updatedVisits)
+                        val parsedUpdated = parseCloudJson(patchedStr, isFromCache = false)
+                        Log.d(TAG, "Real heartbeat synced for $deviceKey (online: $realOnlineCount, monthly: $realMonthlyCount, visits: $updatedVisits, installs: $updatedInstalls)")
+                        return@withContext parsedUpdated ?: currentPayload.copy(
+                            onlineUsers = realOnlineCount,
+                            monthlyUsers = realMonthlyCount,
+                            todayVisits = updatedVisits,
+                            realOnlineNow = realOnlineCount,
+                            realMonthlyActive = keptDevices.size,
+                            realAppInstalls = updatedInstalls,
+                            realDailyCheckinsAllVersions = (updatedVisits - SEED_TODAY_VISITS).coerceAtLeast(0)
+                        )
                     }
                 } catch (e: Exception) {
                     Log.w(TAG, "Autonomous heartbeat sync failed: ${e.message}")

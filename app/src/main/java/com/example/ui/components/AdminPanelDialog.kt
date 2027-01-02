@@ -323,11 +323,15 @@ fun AdminPanelDialog(
     var startIoInterstitialState by remember { mutableStateOf(StartAppAdsHelper.isInterstitialEnabled(context)) }
     var startIoTestModeState by remember(startIoTestMode) { mutableStateOf(startIoTestMode) }
 
-    // User Stats & Central Server State
+    // Real Cloud User Stats & Central Server State
     val onlineUsers by viewModel.simulatedOnlineUsers.collectAsState()
     val monthlyUsers by viewModel.simulatedMonthlyUsers.collectAsState()
     val todayVisits by viewModel.simulatedTodayVisits.collectAsState()
-    val isAutoFluctuationEnabled by viewModel.isAutoFluctuationEnabled.collectAsState()
+    val realActiveToday by viewModel.realActiveToday.collectAsState()
+    val realMonthlyActive by viewModel.realMonthlyActive.collectAsState()
+    val realSiteVisitors by viewModel.realSiteVisitors.collectAsState()
+    val realSiteDownloads by viewModel.realSiteDownloads.collectAsState()
+    val realVersionBreakdown by viewModel.realVersionBreakdown.collectAsState()
     val serverApiUrl by viewModel.serverApiUrl.collectAsState()
     val serverPing by viewModel.serverPing.collectAsState()
     val serverStatus by viewModel.serverStatus.collectAsState()
@@ -350,10 +354,6 @@ fun AdminPanelDialog(
     // Tab 2 Editable Form State
     var serverUrlInputState by remember(serverApiUrl) { mutableStateOf(serverApiUrl) }
     var serverNodeNameInputState by remember(serverNodeName) { mutableStateOf(serverNodeName) }
-    var onlineUsersInputState by remember(onlineUsers) { mutableStateOf(onlineUsers.toString()) }
-    var monthlyUsersInputState by remember(monthlyUsers) { mutableStateOf(monthlyUsers.toString()) }
-    var todayVisitsInputState by remember(todayVisits) { mutableStateOf(todayVisits.toString()) }
-    var autoFluctuationState by remember(isAutoFluctuationEnabled) { mutableStateOf(isAutoFluctuationEnabled) }
 
     val appDownloadUrl by viewModel.appDownloadUrl.collectAsState()
     var downloadUrlInputState by remember(appDownloadUrl) { mutableStateOf(appDownloadUrl) }
@@ -1822,13 +1822,13 @@ fun AdminPanelDialog(
                                             verticalAlignment = Alignment.CenterVertically
                                         ) {
                                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                                Icon(Icons.Default.People, contentDescription = null, tint = statusGreen, modifier = Modifier.size(24.dp))
+                                                Icon(Icons.Default.People, contentDescription = null, tint = statusGreen, modifier = Modifier.size(22.dp))
                                                 Spacer(modifier = Modifier.width(8.dp))
-                                                Text("مدیریت و کنترل تعداد کاربران:", fontSize = 13.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                                                Text("آمار واقعی و زنده کاربران (همه نسخه‌ها):", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
                                             }
                                             Text(
                                                 text = "$onlineUsers آنلاین",
-                                                fontSize = 14.sp,
+                                                fontSize = 13.5.sp,
                                                 fontWeight = FontWeight.Bold,
                                                 color = statusGreen
                                             )
@@ -1836,102 +1836,89 @@ fun AdminPanelDialog(
 
                                         Spacer(modifier = Modifier.height(4.dp))
                                         Text(
-                                            text = "تعداد کاربران را مطابق مخاطبین یا کانال تلگرام خود تنظیم کنید تا در کل برنامه نمایش داده شود:",
-                                            fontSize = 11.sp,
-                                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
-                                            lineHeight = 16.sp
+                                            text = "بدون عدد ساختگی و بدون نوسان تصادفی؛ مستقیماً از دستگاه‌های متصل به سرور و سایت محاسبه می‌شود.",
+                                            fontSize = 10.5.sp,
+                                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.78f),
+                                            lineHeight = 15.sp
                                         )
 
                                         Spacer(modifier = Modifier.height(10.dp))
 
-                                        OutlinedTextField(
-                                            value = onlineUsersInputState,
-                                            onValueChange = { onlineUsersInputState = it.filter { ch -> ch.isDigit() } },
-                                            label = { Text("تعداد کاربران فعال آنلاین الان (نفر)") },
-                                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                            singleLine = true,
-                                            colors = OutlinedTextFieldDefaults.colors(
-                                                focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                                unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                                focusedLabelColor = statusGreen,
-                                                focusedBorderColor = statusGreen
-                                            ),
-                                            modifier = Modifier.fillMaxWidth()
-                                        )
-
-                                        Spacer(modifier = Modifier.height(8.dp))
-
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                        ) {
-                                            OutlinedTextField(
-                                                value = monthlyUsersInputState,
-                                                onValueChange = { monthlyUsersInputState = it.filter { ch -> ch.isDigit() } },
-                                                label = { Text("کل کاربران / نصب‌ها") },
-                                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                                singleLine = true,
-                                                colors = OutlinedTextFieldDefaults.colors(
-                                                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                                    focusedBorderColor = statusGreen
-                                                ),
-                                                modifier = Modifier.weight(1f)
-                                            )
-
-                                            OutlinedTextField(
-                                                value = todayVisitsInputState,
-                                                onValueChange = { todayVisitsInputState = it.filter { ch -> ch.isDigit() } },
-                                                label = { Text("بازدیدهای امروز") },
-                                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                                singleLine = true,
-                                                colors = OutlinedTextFieldDefaults.colors(
-                                                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                                                    focusedBorderColor = statusGreen
-                                                ),
-                                                modifier = Modifier.weight(1f)
-                                            )
+                                        @Composable
+                                        fun RealStatTile(label: String, value: String, sub: String, accent: Color, modifier: Modifier = Modifier) {
+                                            Surface(
+                                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f),
+                                                shape = RoundedCornerShape(10.dp),
+                                                modifier = modifier
+                                            ) {
+                                                Column(
+                                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                                    horizontalAlignment = Alignment.CenterHorizontally
+                                                ) {
+                                                    Text(text = value, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, color = accent)
+                                                    Text(text = label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+                                                    Text(text = sub, fontSize = 9.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f))
+                                                }
+                                            }
                                         }
 
-                                        Spacer(modifier = Modifier.height(10.dp))
+                                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            RealStatTile("آنلاین واقعی", "$onlineUsers", "۱۰ دقیقه اخیر", statusGreen, Modifier.weight(1f))
+                                            RealStatTile("فعال امروز", "$realActiveToday", "۲۴ ساعت اخیر", MaterialTheme.colorScheme.primary, Modifier.weight(1f))
+                                        }
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            RealStatTile("فعال ۳۰ روزه", "$realMonthlyActive", "دستگاه یکتا", MaterialTheme.colorScheme.primary, Modifier.weight(1f))
+                                            RealStatTile("نصب‌های ثبت‌شده", "$monthlyUsers", "نسخه جدید", statusGreen, Modifier.weight(1f))
+                                        }
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            RealStatTile("کاربران سایت", "$realSiteVisitors", "بازدید یکتا", Color(0xFFFFB300), Modifier.weight(1f))
+                                            RealStatTile("دانلود از سایت", "$realSiteDownloads", "APK و مایکت", Color(0xFF26A69A), Modifier.weight(1f))
+                                        }
 
-                                        Row(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f), RoundedCornerShape(8.dp))
-                                                .padding(horizontal = 10.dp, vertical = 6.dp),
-                                            horizontalArrangement = Arrangement.SpaceBetween,
-                                            verticalAlignment = Alignment.CenterVertically
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                        Surface(
+                                            color = statusGreen.copy(alpha = 0.1f),
+                                            shape = RoundedCornerShape(8.dp),
+                                            modifier = Modifier.fillMaxWidth()
                                         ) {
-                                            Column(modifier = Modifier.weight(1f)) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                                                horizontalArrangement = Arrangement.SpaceBetween,
+                                                verticalAlignment = Alignment.CenterVertically
+                                            ) {
                                                 Text(
-                                                    text = "نوسان طبیعی خودکار آمار (±۲٪)",
+                                                    text = "فعالیت روزانه ثبت‌شده (تمام نسخه‌های قدیمی و جدید):",
+                                                    fontSize = 10.5.sp,
+                                                    color = MaterialTheme.colorScheme.onSurface,
+                                                    modifier = Modifier.weight(1f)
+                                                )
+                                                Text(
+                                                    text = "$todayVisits بار",
                                                     fontSize = 12.sp,
                                                     fontWeight = FontWeight.Bold,
-                                                    color = MaterialTheme.colorScheme.onSurface
-                                                )
-                                                Text(
-                                                    text = if (autoFluctuationState) "روشن: تغییر آرام در طول روز برای طبیعی به نظر رسیدن" else "خاموش: عدد دقیقاً ثابت می‌ماند",
-                                                    fontSize = 10.sp,
-                                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                                                    color = statusGreen
                                                 )
                                             }
-                                            Switch(
-                                                checked = autoFluctuationState,
-                                                onCheckedChange = { autoFluctuationState = it },
-                                                colors = SwitchDefaults.colors(
-                                                    checkedThumbColor = statusGreen,
-                                                    checkedTrackColor = statusGreen.copy(alpha = 0.4f)
-                                                )
-                                            )
+                                        }
+
+                                        Spacer(modifier = Modifier.height(8.dp))
+                                        OutlinedButton(
+                                            onClick = { viewModel.refreshSimulatedStats() },
+                                            shape = RoundedCornerShape(10.dp),
+                                            modifier = Modifier.fillMaxWidth()
+                                        ) {
+                                            Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+                                            Spacer(modifier = Modifier.width(6.dp))
+                                            Text("بروزرسانی آمار واقعی از سرور", fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                         }
                                     }
                                 }
 
                                 Spacer(modifier = Modifier.height(12.dp))
 
-                                // Real-time Afghan Cities Distribution
+                                // Real City Distribution from Connected Devices
                                 Card(
                                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                                     shape = RoundedCornerShape(12.dp),
@@ -1942,7 +1929,7 @@ fun AdminPanelDialog(
                                             Icon(Icons.Default.LocationOn, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                                             Spacer(modifier = Modifier.width(6.dp))
                                             Text(
-                                                text = "تفکیک کاربران آنلاین در شهرهای افغانستان:",
+                                                text = "تفکیک واقعی شهرهای کاربران (۳۰ روز اخیر):",
                                                 fontSize = 12.sp,
                                                 fontWeight = FontWeight.Bold,
                                                 color = MaterialTheme.colorScheme.onSurface
@@ -1951,40 +1938,70 @@ fun AdminPanelDialog(
 
                                         Spacer(modifier = Modifier.height(8.dp))
 
-                                        cityOnlineDistribution.forEach { (cityName, count) ->
-                                            val isFirozKoh = cityName.contains("فیروزکوه")
-                                            Row(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .background(
-                                                        if (isFirozKoh) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else Color.Transparent,
-                                                        RoundedCornerShape(6.dp)
-                                                    )
-                                                    .padding(horizontal = 6.dp, vertical = 4.dp),
-                                                horizontalArrangement = Arrangement.SpaceBetween,
-                                                verticalAlignment = Alignment.CenterVertically
-                                            ) {
-                                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                                    Box(
-                                                        modifier = Modifier
-                                                            .size(6.dp)
-                                                            .clip(CircleShape)
-                                                            .background(if (isFirozKoh) MaterialTheme.colorScheme.primary else statusGreen)
-                                                    )
-                                                    Spacer(modifier = Modifier.width(6.dp))
+                                        if (cityOnlineDistribution.isEmpty()) {
+                                            Text(
+                                                text = "پس از آنلاین شدن دستگاه‌ها با نسخه جدید، نام و تعداد واقعی هر شهر اینجا نمایش داده می‌شود.",
+                                                fontSize = 11.sp,
+                                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                                            )
+                                        } else {
+                                            cityOnlineDistribution.forEach { (cityName, count) ->
+                                                val isFirozKoh = cityName.contains("فیروزکوه")
+                                                Row(
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .background(
+                                                            if (isFirozKoh) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else Color.Transparent,
+                                                            RoundedCornerShape(6.dp)
+                                                        )
+                                                        .padding(horizontal = 6.dp, vertical = 4.dp),
+                                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                                    verticalAlignment = Alignment.CenterVertically
+                                                ) {
+                                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                                        Box(
+                                                            modifier = Modifier
+                                                                .size(6.dp)
+                                                                .clip(CircleShape)
+                                                                .background(if (isFirozKoh) MaterialTheme.colorScheme.primary else statusGreen)
+                                                        )
+                                                        Spacer(modifier = Modifier.width(6.dp))
+                                                        Text(
+                                                            text = cityName,
+                                                            fontSize = 12.sp,
+                                                            fontWeight = if (isFirozKoh) FontWeight.Bold else FontWeight.Normal,
+                                                            color = if (isFirozKoh) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                                                        )
+                                                    }
                                                     Text(
-                                                        text = cityName,
+                                                        text = "$count دستگاه",
                                                         fontSize = 12.sp,
-                                                        fontWeight = if (isFirozKoh) FontWeight.Bold else FontWeight.Normal,
-                                                        color = if (isFirozKoh) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                                                        fontWeight = FontWeight.SemiBold,
+                                                        color = if (isFirozKoh) MaterialTheme.colorScheme.primary else statusGreen
                                                     )
                                                 }
-                                                Text(
-                                                    text = "$count کاربر",
-                                                    fontSize = 12.sp,
-                                                    fontWeight = FontWeight.SemiBold,
-                                                    color = if (isFirozKoh) MaterialTheme.colorScheme.primary else statusGreen
-                                                )
+                                            }
+                                        }
+
+                                        if (realVersionBreakdown.isNotEmpty()) {
+                                            Spacer(modifier = Modifier.height(10.dp))
+                                            Text(
+                                                text = "تفکیک نسخه‌های متصل:",
+                                                fontSize = 11.5.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
+                                            )
+                                            Spacer(modifier = Modifier.height(4.dp))
+                                            realVersionBreakdown.forEach { (ver, count) ->
+                                                Row(
+                                                    modifier = Modifier
+                                                        .fillMaxWidth()
+                                                        .padding(horizontal = 6.dp, vertical = 2.dp),
+                                                    horizontalArrangement = Arrangement.SpaceBetween
+                                                ) {
+                                                    Text("نسخه $ver", fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurface)
+                                                    Text("$count دستگاه", fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold, color = statusGreen)
+                                                }
                                             }
                                         }
                                     }
@@ -1992,18 +2009,14 @@ fun AdminPanelDialog(
 
                                 Spacer(modifier = Modifier.height(14.dp))
 
-                                // Save and Apply Button
+                                // Save Server Settings & Download Link Button (preserves real user stats!)
                                 Button(
                                     onClick = {
-                                        val newOnline = onlineUsersInputState.toIntOrNull() ?: onlineUsers
-                                        val newMonthly = monthlyUsersInputState.toIntOrNull() ?: monthlyUsers
-                                        val newVisits = todayVisitsInputState.toIntOrNull() ?: todayVisits
-
                                         viewModel.updateServerAndUserStats(
-                                            newOnline = newOnline,
-                                            newMonthly = newMonthly,
-                                            newVisits = newVisits,
-                                            allowFluctuation = autoFluctuationState,
+                                            newOnline = onlineUsers,
+                                            newMonthly = monthlyUsers,
+                                            newVisits = todayVisits,
+                                            allowFluctuation = false,
                                             serverUrl = serverUrlInputState,
                                             nodeName = serverNodeNameInputState
                                         )
@@ -2011,7 +2024,7 @@ fun AdminPanelDialog(
 
                                         Toast.makeText(
                                             context,
-                                            "تنظیمات سرور، لینک دانلود و آمار کاربران با موفقیت ذخیره و در سرور ابری منار جام اعمال شد.",
+                                            "تنظیمات سرور و لینک دانلود ذخیره شد؛ آمار واقعی کاربران دست‌نخورده و زنده می‌ماند.",
                                             Toast.LENGTH_LONG
                                         ).show()
                                     },

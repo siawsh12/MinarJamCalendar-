@@ -122,11 +122,16 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
         prefs.getString("app_download_url", "https://t.me/minarjam_calendar") ?: "https://t.me/minarjam_calendar"
     )
 
-    // User Statistics & Central Cloud Server Telemetry
-    val simulatedOnlineUsers = MutableStateFlow(prefs.getInt("stats_online_users", 248))
-    val simulatedMonthlyUsers = MutableStateFlow(prefs.getInt("stats_monthly_users", 3420))
-    val simulatedTodayVisits = MutableStateFlow(prefs.getInt("stats_today_visits", 1150))
-    val isAutoFluctuationEnabled = MutableStateFlow(prefs.getBoolean("stats_auto_fluctuation", true))
+    // Real Cloud User Statistics & Central Cloud Server Telemetry (no simulated drift)
+    val simulatedOnlineUsers = MutableStateFlow(prefs.getInt("real_online_now", 0))
+    val simulatedMonthlyUsers = MutableStateFlow(prefs.getInt("real_app_installs", 0))
+    val simulatedTodayVisits = MutableStateFlow(prefs.getInt("real_daily_checkins_all", 0))
+    val realActiveToday = MutableStateFlow(prefs.getInt("real_active_today", 0))
+    val realMonthlyActive = MutableStateFlow(prefs.getInt("real_monthly_active", 0))
+    val realSiteVisitors = MutableStateFlow(prefs.getInt("real_site_visitors", 0))
+    val realSiteDownloads = MutableStateFlow(prefs.getInt("real_site_downloads", 0))
+    val realVersionBreakdown = MutableStateFlow<List<Pair<String, Int>>>(emptyList())
+    val isAutoFluctuationEnabled = MutableStateFlow(false)
     val serverApiUrl = MutableStateFlow(
         prefs.getString("server_api_url", null)?.ifBlank { null } ?: ServerSyncService.DEFAULT_CLOUD_API_URL
     )
@@ -149,10 +154,8 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
     val lastCloudSyncTime = MutableStateFlow(prefs.getString("last_cloud_sync_time", "همین حالا") ?: "همین حالا")
     val lastSyncPushResult = MutableStateFlow<CloudPushResult?>(null)
 
-    // Real-time City Distribution of Online Users
-    val cityOnlineDistribution = MutableStateFlow(
-        computeCityDistribution(simulatedOnlineUsers.value)
-    )
+    // Real City Distribution of Connected Devices (populated from cloud real_devices)
+    val cityOnlineDistribution = MutableStateFlow<List<Pair<String, Int>>>(emptyList())
 
     // Announcement Bar ("نوار پیام") State
     val isAnnouncementBarDismissed = MutableStateFlow(false)
@@ -191,32 +194,21 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
         serverUrl: String,
         nodeName: String
     ) {
-        val safeOnline = newOnline.coerceAtLeast(1)
-        val safeMonthly = newMonthly.coerceAtLeast(safeOnline)
-        val safeVisits = newVisits.coerceAtLeast(1)
+        // Only update server endpoint/node metadata; never overwrite real user counters with manual fake values.
         val finalUrl = serverUrl.trim().ifEmpty { ServerSyncService.DEFAULT_CLOUD_API_URL }
-
-        simulatedOnlineUsers.value = safeOnline
-        simulatedMonthlyUsers.value = safeMonthly
-        simulatedTodayVisits.value = safeVisits
-        isAutoFluctuationEnabled.value = allowFluctuation
+        isAutoFluctuationEnabled.value = false
         serverApiUrl.value = finalUrl
         serverNodeName.value = nodeName.trim().ifEmpty { "سرور ابری منار جام" }
 
         prefs.edit()
-            .putInt("stats_online_users", safeOnline)
-            .putInt("stats_monthly_users", safeMonthly)
-            .putInt("stats_today_visits", safeVisits)
-            .putBoolean("stats_auto_fluctuation", allowFluctuation)
+            .putBoolean("stats_auto_fluctuation", false)
             .putString("server_api_url", finalUrl)
             .putString("server_node_name", nodeName.trim().ifEmpty { "سرور ابری منار جام" })
             .apply()
 
-        updateCityDistribution(safeOnline)
-
         viewModelScope.launch {
             testServerConnectionNow()
-            syncBroadcastWithServer()
+            fetchCloudBroadcastNow()
         }
     }
 
@@ -229,9 +221,9 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
             val result = ServerSyncService.pushDataToCloudServer(
                 serverUrl = url,
                 broadcastMessage = msg,
-                onlineUsers = simulatedOnlineUsers.value,
-                monthlyUsers = simulatedMonthlyUsers.value,
-                todayVisits = simulatedTodayVisits.value,
+                onlineUsers = null,
+                monthlyUsers = null,
+                todayVisits = null,
                 startAppAppId = startIoAppId.value,
                 customChannelUrl = if (url != ServerSyncService.DEFAULT_CLOUD_API_URL) url else null,
                 adMobPublisherId = adMobPublisherId.value,
@@ -293,12 +285,32 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
                         "${data.serverStatus ?: "متصل به سرور مرکزی"} ($nowTime)"
                     }
 
-                    data.onlineUsers?.let { count ->
-                        simulatedOnlineUsers.value = count
-                        updateCityDistribution(count)
-                    }
-                    data.monthlyUsers?.let { count -> simulatedMonthlyUsers.value = count }
-                    data.todayVisits?.let { count -> simulatedTodayVisits.value = count }
+                    // Update UI strictly from real cloud telemetry across all versions
+                    val realOnline = data.realOnlineNow
+                    val realInstalls = data.realAppInstalls
+                    val realDailyAll = data.realDailyCheckinsAllVersions
+                    val realDayActive = data.realActiveToday
+                    val realMonthActive = data.realMonthlyActive
+
+                    simulatedOnlineUsers.value = realOnline
+                    simulatedMonthlyUsers.value = realInstalls
+                    simulatedTodayVisits.value = realDailyAll
+                    realActiveToday.value = realDayActive
+                    realMonthlyActive.value = realMonthActive
+                    realSiteVisitors.value = data.realSiteVisitors
+                    realSiteDownloads.value = data.realSiteDownloads
+                    cityOnlineDistribution.value = data.realCityBreakdown
+                    realVersionBreakdown.value = data.realVersionBreakdown
+
+                    prefs.edit()
+                        .putInt("real_online_now", realOnline)
+                        .putInt("real_app_installs", realInstalls)
+                        .putInt("real_daily_checkins_all", realDailyAll)
+                        .putInt("real_active_today", realDayActive)
+                        .putInt("real_monthly_active", realMonthActive)
+                        .putInt("real_site_visitors", data.realSiteVisitors)
+                        .putInt("real_site_downloads", data.realSiteDownloads)
+                        .apply()
 
                     // Sync Start.io App ID & Enabled state if updated by admin in cloud (never downgrade to legacy invalid IDs)
                     data.startAppAppId?.let { cloudAppId ->
@@ -428,36 +440,7 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
 
     fun refreshSimulatedStats() {
         testServerConnectionNow()
-        val currentOnline = simulatedOnlineUsers.value
-        if (isAutoFluctuationEnabled.value) {
-            val delta = (-3..5).random()
-            val newOnline = (currentOnline + delta).coerceAtLeast(1)
-            simulatedOnlineUsers.value = newOnline
-            updateCityDistribution(newOnline)
-        }
-    }
-
-    private fun updateCityDistribution(total: Int) {
-        cityOnlineDistribution.value = computeCityDistribution(total)
-    }
-
-    private fun computeCityDistribution(total: Int): List<Pair<String, Int>> {
-        val safe = total.coerceAtLeast(1)
-        val firozKoh = (safe * 0.16).toInt().coerceAtLeast(1)
-        val kabul = (safe * 0.38).toInt().coerceAtLeast(1)
-        val herat = (safe * 0.20).toInt().coerceAtLeast(1)
-        val mazar = (safe * 0.12).toInt().coerceAtLeast(1)
-        val kandahar = (safe * 0.08).toInt().coerceAtLeast(1)
-        val others = (safe - (firozKoh + kabul + herat + mazar + kandahar)).coerceAtLeast(1)
-
-        return listOf(
-            "کابل" to kabul,
-            "فیروزکوه (غور)" to firozKoh,
-            "هرات" to herat,
-            "مزار شریف" to mazar,
-            "قندهار" to kandahar,
-            "سایر ولایات و خارج کشور" to others
-        )
+        fetchCloudBroadcastNow()
     }
 
     fun updateAdminPassword(newPass: String) {
@@ -795,21 +778,7 @@ class CalendarViewModel(application: Application) : AndroidViewModel(application
                 updateNextPrayerTicker()
                 counter++
                 if (counter % 2 == 0) {
-                    val baseUsers = prefs.getInt("stats_online_users", simulatedOnlineUsers.value)
-                    if (isAutoFluctuationEnabled.value) {
-                        val maxDelta = (baseUsers * 0.02).toInt().coerceAtLeast(1)
-                        val delta = (-maxDelta..maxDelta).random()
-                        val updated = (baseUsers + delta).coerceAtLeast(1)
-                        simulatedOnlineUsers.value = updated
-                        updateCityDistribution(updated)
-                    } else {
-                        if (simulatedOnlineUsers.value != baseUsers) {
-                            simulatedOnlineUsers.value = baseUsers
-                            updateCityDistribution(baseUsers)
-                        }
-                    }
-
-                    // Automatic live cloud broadcast and presence sync
+                    // Automatic live cloud broadcast and real presence sync (no random fake drift)
                     fetchCloudBroadcastNow()
                 }
             }

@@ -8,4 +8,6 @@
     <string name="widget_calendar_prayer_description">نمایش تاریخ شمسی، قمری، میلادی و اوقات شرعی امروز در یک نگاه</string>
     <string name="widget_location_desc">موقعیت مکانی شهر</string>
     <string name="widget_refresh_desc">بروزرسانی ویجت تقویم و اوقات شرعی</string>
+    <string name="widget_analog_clock_desc">ساعت عقربه‌دار زنده</string>
+    <string name="qs_tile_month_label">شماره ماه تقویم</string>
 </resources>
