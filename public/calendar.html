@@ -179,45 +179,54 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      min-height: 44px;
-      background: linear-gradient(135deg, #ffe79a 0%, #ffd54f 55%, #e5a916 100%);
+      min-height: 42px;
+      background: linear-gradient(180deg, #ffefb5 0%, #ffd54f 52%, #e4a514 100%);
       color: var(--ink);
       text-decoration: none;
-      border: none;
+      border: 1px solid #ffe799;
+      border-bottom: 3px solid #a67106;
       border-radius: 13px;
-      padding: 8px 16px;
+      padding: 8px 15px;
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       font-family: inherit;
-      box-shadow: 0 6px 18px rgba(229, 169, 22, 0.25);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      box-shadow: 0 7px 18px rgba(229, 169, 22, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      transition: transform 0.12s ease, box-shadow 0.14s ease, filter 0.14s ease;
     }
 
     .btn-mini:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(229, 169, 22, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(229, 169, 22, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      filter: brightness(1.03);
+    }
+    .btn-mini:active {
+      transform: translateY(1.5px);
+      border-bottom-width: 1.5px;
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.065);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
       color: var(--text);
-      border: 1px solid var(--border-soft);
-      box-shadow: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-bottom: 3px solid rgba(0, 0, 0, 0.36);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       font-weight: 700;
     }
 
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 213, 79, 0.4);
-      box-shadow: none;
+      background: linear-gradient(180deg, rgba(255, 213, 79, 0.22), rgba(255, 213, 79, 0.08));
+      border-color: rgba(255, 213, 79, 0.55);
+      border-bottom-color: rgba(168, 114, 10, 0.72);
+      color: var(--gold);
     }
 
     .btn-emerald {
-      background: linear-gradient(135deg, rgba(94, 234, 212, 0.25), rgba(77, 182, 172, 0.18));
-      color: #d5fbf6;
-      border: 1px solid rgba(94, 234, 212, 0.5);
-      box-shadow: none;
+      background: linear-gradient(180deg, rgba(94, 234, 212, 0.3), rgba(20, 184, 166, 0.18));
+      color: #ccfbf1;
+      border: 1px solid rgba(94, 234, 212, 0.55);
+      border-bottom: 3px solid rgba(13, 148, 136, 0.72);
+      box-shadow: 0 6px 16px rgba(20, 184, 166, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
     .ad-banner {
@@ -241,17 +250,22 @@
     }
 
     .live-clock-card {
-      background: linear-gradient(135deg, rgba(255, 213, 79, 0.15), rgba(11, 35, 35, 0.92));
-      border: 1px solid rgba(255, 213, 79, 0.48);
-      border-bottom: 3px solid rgba(184, 132, 16, 0.45);
-      border-radius: 18px;
-      padding: 10px 16px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 86% 20%, rgba(255, 213, 79, 0.18), transparent 46%),
+        radial-gradient(circle at 12% 85%, rgba(45, 212, 191, 0.14), transparent 46%),
+        linear-gradient(135deg, rgba(16, 48, 46, 0.94), rgba(6, 22, 24, 0.96));
+      border: 1px solid rgba(255, 213, 79, 0.52);
+      border-bottom: 3px solid rgba(184, 132, 16, 0.55);
+      border-radius: 22px;
+      padding: 12px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       text-align: center;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 235, 170, 0.22);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 240, 185, 0.26);
     }
 
     .clock-digital-group {
@@ -260,7 +274,9 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
+      position: relative;
+      z-index: 1;
     }
 
     .clock-meta-row {
@@ -272,20 +288,23 @@
     }
 
     .analog-clock {
-      width: 68px;
-      height: 68px;
+      width: 78px;
+      height: 78px;
       flex-shrink: 0;
-      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.35));
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.42));
     }
-    .ac-bezel { fill: #072220; stroke: #ffd54f; stroke-width: 2.8; }
-    .ac-inner-ring { fill: none; stroke: rgba(255, 213, 79, 0.25); stroke-width: 1; }
-    .ac-tick { stroke: rgba(255, 224, 130, 0.52); stroke-width: 1.4; stroke-linecap: round; }
-    .ac-tick-major { stroke: #ffd54f; stroke-width: 2.1; }
-    .ac-num { fill: #fff3c4; font-size: 9px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
-    .ac-hand-hour { stroke: #ffe082; stroke-width: 3.1; stroke-linecap: round; }
-    .ac-hand-min { stroke: #5eead4; stroke-width: 2.2; stroke-linecap: round; }
+    .ac-outer-ring { fill: url(#acBezelGradDark); }
+    .ac-bezel { fill: url(#acDialGradDark); stroke: rgba(255, 232, 155, 0.48); stroke-width: 1.2; }
+    .ac-inner-ring { fill: none; stroke: rgba(255, 213, 79, 0.26); stroke-width: 0.9; stroke-dasharray: 2 2.4; }
+    .ac-tick { stroke: rgba(255, 224, 130, 0.55); stroke-width: 1.3; stroke-linecap: round; }
+    .ac-tick-major { stroke: #ffe082; stroke-width: 2.2; }
+    .ac-num { fill: #fff6d4; font-size: 9px; font-weight: 900; text-anchor: middle; dominant-baseline: central; }
+    .ac-hand-hour { stroke: #ffe082; stroke-width: 3.3; stroke-linecap: round; }
+    .ac-hand-min { stroke: #5eead4; stroke-width: 2.3; stroke-linecap: round; }
     .ac-hand-sec { stroke: #ff6b6b; stroke-width: 1.3; stroke-linecap: round; }
-    .ac-cap { fill: #ffd54f; stroke: #072220; stroke-width: 1.2; }
+    .ac-cap { fill: #ffd54f; stroke: #072220; stroke-width: 1.4; }
 
     .clock-label {
       font-size: 12px;
@@ -343,51 +362,59 @@
 
     .date-pill {
       position: relative;
+      overflow: hidden;
       background: var(--card-glass);
       border: 1px solid var(--border-soft);
-      border-radius: 15px;
-      padding: 10px 8px;
+      border-bottom: 3px solid rgba(0, 0, 0, 0.32);
+      border-radius: 17px;
+      padding: 11px 8px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       min-width: 0;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      box-shadow: 0 9px 22px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .date-pill:hover { transform: translateY(-2px); }
+    .date-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 13px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
 
     .date-pill.shamsi {
-      border-color: rgba(255, 213, 79, 0.48);
+      border-color: rgba(255, 213, 79, 0.5);
       border-top: 3px solid #ffd54f;
-      background: linear-gradient(160deg, rgba(255, 213, 79, 0.15), rgba(255, 213, 79, 0.04));
+      background: linear-gradient(160deg, rgba(255, 213, 79, 0.19), rgba(255, 213, 79, 0.04));
     }
 
     .date-pill.hijri {
-      border-color: rgba(94, 234, 212, 0.42);
+      border-color: rgba(94, 234, 212, 0.44);
       border-top: 3px solid #2dd4bf;
-      background: linear-gradient(160deg, rgba(94, 234, 212, 0.14), rgba(77, 182, 172, 0.03));
+      background: linear-gradient(160deg, rgba(45, 212, 191, 0.18), rgba(77, 182, 172, 0.04));
     }
 
     .date-pill.greg {
-      border-color: rgba(96, 165, 250, 0.42);
+      border-color: rgba(96, 165, 250, 0.44);
       border-top: 3px solid #60a5fa;
-      background: linear-gradient(160deg, rgba(96, 165, 250, 0.14), rgba(30, 75, 122, 0.05));
+      background: linear-gradient(160deg, rgba(96, 165, 250, 0.18), rgba(30, 75, 122, 0.05));
     }
 
     .date-pill .lbl {
-      font-size: 10.5px;
+      font-size: 10.6px;
       color: var(--muted);
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .date-pill .val {
       font-size: clamp(11.5px, 2.9vw, 15px);
-      font-weight: 800;
+      font-weight: 900;
       color: #fff8db;
       line-height: 1.32;
       word-break: break-word;
@@ -398,11 +425,13 @@
 
     /* Calendar Wrapper */
     .calendar-frame {
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.24), rgba(0, 0, 0, 0.34));
-      border: 1px solid rgba(255, 213, 79, 0.28);
-      border-radius: 22px;
-      padding: 14px 14px 14px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 213, 79, 0.08), transparent 42%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.24), rgba(0, 0, 0, 0.36));
+      border: 1px solid rgba(255, 213, 79, 0.36);
+      border-radius: 26px;
+      padding: 16px 15px 15px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 232, 160, 0.14);
     }
 
     .cal-controls {
@@ -496,12 +525,13 @@
 
     .weekdays {
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 900;
       color: var(--emerald-bright);
-      margin-bottom: 10px;
-      padding: 6px 0;
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 12px;
+      margin-bottom: 9px;
+      padding: 7px 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.02), rgba(94, 234, 212, 0.08), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 13px;
     }
 
     .weekdays .fri { color: var(--rose); }
@@ -509,9 +539,10 @@
     .day-cell {
       position: relative;
       min-height: 68px;
-      border-radius: 15px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-bottom: 2.5px solid rgba(0, 0, 0, 0.32);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.025));
       color: #f8fafc;
       font-family: inherit;
       cursor: pointer;
@@ -520,36 +551,44 @@
       align-items: center;
       justify-content: space-between;
       padding: 7px 4px 6px;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: transform 0.14s cubic-bezier(.22,1,.36,1), border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
     }
 
     .day-cell:hover {
-      border-color: rgba(255, 213, 79, 0.65);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      border-color: rgba(255, 213, 79, 0.72);
+      transform: translateY(-2.5px) scale(1.02);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 240, 180, 0.25);
+    }
+
+    .day-cell:active {
+      transform: translateY(1px) scale(0.98);
     }
 
     .day-cell.fri {
       color: var(--rose);
-      background: linear-gradient(160deg, rgba(255, 118, 118, 0.11), rgba(255, 82, 82, 0.03));
-      border-color: rgba(255, 138, 128, 0.22);
+      background: linear-gradient(165deg, rgba(255, 118, 118, 0.15), rgba(255, 82, 82, 0.04));
+      border-color: rgba(255, 138, 128, 0.28);
+      border-bottom-color: rgba(180, 45, 45, 0.42);
     }
 
     .day-cell.today {
-      background: linear-gradient(160deg, rgba(94, 234, 212, 0.26), rgba(77, 182, 172, 0.1));
-      border: 1.5px solid var(--emerald-bright);
-      box-shadow: 0 0 0 2px rgba(94, 234, 212, 0.14), 0 8px 18px rgba(0, 0, 0, 0.28);
+      background: linear-gradient(160deg, rgba(45, 212, 191, 0.3), rgba(13, 148, 136, 0.14));
+      border: 1.5px solid #2dd4bf;
+      border-bottom: 3px solid #0d9488;
+      box-shadow: 0 0 0 2.5px rgba(45, 212, 191, 0.18), 0 10px 22px rgba(0, 0, 0, 0.28);
     }
 
     .day-cell.selected {
-      background: linear-gradient(145deg, #ffe89e 0%, #ffd54f 58%, #e2a412 100%);
-      border: 1.5px solid #fff3c4;
+      background: linear-gradient(155deg, #fff1b8 0%, #ffd54f 48%, #d99b0e 100%);
+      border: 1.5px solid #fff7d6;
+      border-bottom: 3.5px solid #9c6700;
       color: #061d1b;
-      box-shadow: 0 10px 24px rgba(226, 164, 18, 0.42);
-      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(226, 164, 18, 0.48), inset 0 1.5px 0 rgba(255, 255, 255, 0.78);
+      transform: translateY(-2px);
     }
 
-    .day-cell.selected .sub-dates { color: rgba(6, 29, 27, 0.78); font-weight: 700; }
+    .day-cell.selected .sub-dates { color: rgba(6, 29, 27, 0.8); font-weight: 800; }
     .day-cell.selected .dot { background: #061d1b; box-shadow: none; }
 
     .day-cell .sh {
@@ -759,7 +798,7 @@
         padding: 9px 12px;
         gap: 10px;
       }
-      .analog-clock { width: 58px; height: 58px; }
+      .analog-clock { width: 66px; height: 66px; }
       .clock-time { font-size: clamp(19px, 5.8vw, 24px); }
       .triple-today {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -894,17 +933,21 @@
       color: #7a4f00;
     }
     body.light-theme .live-clock-card {
-      background: linear-gradient(135deg, #fffdf8, #f3e8d4);
-      border-color: rgba(168, 120, 20, 0.42);
-      border-bottom: 3px solid rgba(168, 120, 20, 0.46);
-      box-shadow: 0 8px 20px rgba(92, 66, 22, 0.1), inset 0 1px 0 #fff;
+      background:
+        radial-gradient(circle at 86% 20%, rgba(201, 141, 20, 0.16), transparent 46%),
+        radial-gradient(circle at 12% 85%, rgba(15, 118, 110, 0.11), transparent 46%),
+        linear-gradient(135deg, #fffefb, #f2e6cf);
+      border-color: rgba(168, 120, 20, 0.46);
+      border-bottom: 3px solid rgba(168, 120, 20, 0.54);
+      box-shadow: 0 12px 28px rgba(92, 66, 22, 0.13), inset 0 1px 0 #ffffff;
     }
-    body.light-theme .clock-time { color: #7a4c00; }
-    body.light-theme .analog-clock { filter: drop-shadow(0 4px 8px rgba(92, 66, 22, 0.16)); }
-    body.light-theme .ac-bezel { fill: #fffdf8; stroke: #c98d14; }
-    body.light-theme .ac-inner-ring { stroke: rgba(168, 120, 20, 0.25); }
-    body.light-theme .ac-tick { stroke: rgba(20, 43, 40, 0.35); }
-    body.light-theme .ac-tick-major { stroke: #9c6700; }
+    body.light-theme .clock-time { color: #6e4400; }
+    body.light-theme .analog-clock { filter: drop-shadow(0 6px 12px rgba(92, 66, 22, 0.2)); }
+    body.light-theme .ac-outer-ring { fill: url(#acBezelGradLight); }
+    body.light-theme .ac-bezel { fill: url(#acDialGradLight); stroke: rgba(156, 103, 0, 0.35); }
+    body.light-theme .ac-inner-ring { stroke: rgba(156, 103, 0, 0.24); }
+    body.light-theme .ac-tick { stroke: rgba(20, 43, 40, 0.36); }
+    body.light-theme .ac-tick-major { stroke: #8c5c00; }
     body.light-theme .ac-num { fill: #142b28; }
     body.light-theme .ac-hand-hour { stroke: #142b28; }
     body.light-theme .ac-hand-min { stroke: #0f766e; }
@@ -912,79 +955,119 @@
     body.light-theme .ac-cap { fill: #c98d14; stroke: #fffdf8; }
     body.light-theme .clock-weekday {
       color: #0b5a53;
-      background: rgba(15, 118, 110, 0.11);
-      border-color: rgba(15, 118, 110, 0.3);
+      background: rgba(15, 118, 110, 0.12);
+      border-color: rgba(15, 118, 110, 0.34);
+    }
+
+    body.light-theme .btn-ghost {
+      background: linear-gradient(180deg, #ffffff 0%, #f1ebdf 100%);
+      color: #122926;
+      border: 1px solid rgba(20, 43, 40, 0.2);
+      border-bottom: 3px solid rgba(20, 43, 40, 0.3);
+      box-shadow: 0 5px 12px rgba(92, 66, 22, 0.1), inset 0 1px 0 #ffffff;
+    }
+    body.light-theme .btn-emerald {
+      background: linear-gradient(180deg, #e0faf5 0%, #b9efe6 100%);
+      color: #074741;
+      border: 1px solid #0f766e;
+      border-bottom: 3px solid #0b5a53;
+      box-shadow: 0 5px 12px rgba(15, 118, 110, 0.18), inset 0 1px 0 #fff;
     }
 
     body.light-theme .date-pill {
-      box-shadow: 0 5px 14px rgba(92, 66, 22, 0.08), inset 0 1px 0 #fff;
+      border-bottom: 3px solid rgba(20, 43, 40, 0.16);
+      box-shadow: 0 8px 18px rgba(92, 66, 22, 0.1), inset 0 1px 0 #fff;
     }
     body.light-theme .date-pill.shamsi {
-      background: linear-gradient(160deg, rgba(201, 141, 20, 0.17), #fffaf0);
-      border-color: rgba(168, 120, 20, 0.38);
+      background: linear-gradient(160deg, #fff6db, #fdf0cc);
+      border-color: rgba(183, 126, 13, 0.38);
       border-top: 3px solid #c98d14;
+      border-bottom-color: rgba(168, 114, 10, 0.42);
     }
-    body.light-theme .date-pill.shamsi .val { color: #7a4c00; }
+    body.light-theme .date-pill.shamsi .val { color: #6e4400; }
     body.light-theme .date-pill.hijri {
-      background: linear-gradient(160deg, rgba(15, 118, 110, 0.14), #f2fcfa);
+      background: linear-gradient(160deg, #e8faf7, #d8f2ed);
       border-color: rgba(15, 118, 110, 0.34);
       border-top: 3px solid #0f766e;
+      border-bottom-color: rgba(15, 118, 110, 0.38);
     }
-    body.light-theme .date-pill.hijri .val { color: #0b5a53; }
+    body.light-theme .date-pill.hijri .val { color: #084d47; }
     body.light-theme .date-pill.greg {
-      background: linear-gradient(160deg, rgba(29, 78, 216, 0.11), #f0f6ff);
+      background: linear-gradient(160deg, #eef4ff, #e0ebff);
       border-color: rgba(29, 78, 216, 0.3);
       border-top: 3px solid #2563eb;
+      border-bottom-color: rgba(29, 78, 216, 0.36);
     }
-    body.light-theme .date-pill.greg .val { color: #1e40af; }
+    body.light-theme .date-pill.greg .val { color: #1e3a8a; }
 
     body.light-theme .calendar-frame {
-      background: linear-gradient(155deg, #fffdf9, #f5eee0);
-      border-color: rgba(168, 120, 20, 0.38);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(201, 141, 20, 0.1), transparent 44%),
+        linear-gradient(165deg, #fffefb, #f3ebdc);
+      border-color: rgba(168, 120, 20, 0.42);
+      box-shadow: 0 14px 36px rgba(92, 66, 22, 0.11), inset 0 1px 0 #ffffff;
     }
     body.light-theme .variant-pills {
       background: rgba(20, 43, 40, 0.08);
-      border-color: rgba(20, 43, 40, 0.12);
+      border-color: rgba(20, 43, 40, 0.14);
     }
     body.light-theme .variant-btn { color: #36524e; }
     body.light-theme .variant-btn.active {
-      background: rgba(201, 141, 20, 0.24);
-      border-color: rgba(168, 120, 20, 0.55);
-      color: #6e4600;
+      background: linear-gradient(180deg, #fff2c4, #f1cf70);
+      border: 1px solid #c9921e;
+      color: #5c3a00;
+      box-shadow: 0 3px 8px rgba(168, 120, 20, 0.22);
     }
     body.light-theme .month-jump { color: #6e4600; }
     body.light-theme .greg-span { color: #496662; }
+    body.light-theme .weekdays {
+      background: linear-gradient(90deg, rgba(20, 43, 40, 0.02), rgba(15, 118, 110, 0.09), rgba(20, 43, 40, 0.02));
+      border-color: rgba(20, 43, 40, 0.1);
+    }
     body.light-theme .weekdays div {
-      background: rgba(20, 43, 40, 0.05);
+      background: transparent;
       color: #0b5a53;
     }
-    body.light-theme .weekdays div:last-child { color: #b91c1c; }
+    body.light-theme .weekdays .fri { color: #b91c1c; }
 
     body.light-theme .day-cell {
-      background: rgba(255, 255, 255, 0.88);
-      border-color: rgba(20, 43, 40, 0.12);
+      background: linear-gradient(180deg, #ffffff 0%, #f7f2e8 100%);
+      border: 1px solid rgba(20, 43, 40, 0.12);
+      border-bottom: 2.5px solid rgba(20, 43, 40, 0.2);
       color: #142b28;
+      box-shadow: 0 4px 10px rgba(92, 66, 22, 0.07), inset 0 1px 0 #fff;
     }
     body.light-theme .day-cell:hover {
-      background: #fff9ec;
-      border-color: rgba(168, 120, 20, 0.5);
+      background: linear-gradient(180deg, #fffaf0 0%, #f7e9c4 100%);
+      border-color: #c98d14;
     }
-    body.light-theme .day-cell .sub-date { color: #496662; }
-    body.light-theme .day-cell.friday { color: #b91c1c; }
+    body.light-theme .day-cell .sub-dates { color: #4b6965; }
+    body.light-theme .day-cell.fri {
+      background: linear-gradient(180deg, #fff5f5 0%, #fde7e7 100%);
+      border-color: rgba(185, 28, 28, 0.24);
+      border-bottom-color: rgba(185, 28, 28, 0.34);
+      color: #b91c1c;
+    }
     body.light-theme .day-cell.today {
-      background: linear-gradient(145deg, rgba(15, 118, 110, 0.18), rgba(15, 118, 110, 0.08));
-      border-color: #0f766e;
+      background: linear-gradient(160deg, #d7f8f1, #b3ede1);
+      border: 1.5px solid #0f766e;
+      border-bottom: 3px solid #0a5851;
       color: #063d38;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.16), 0 8px 18px rgba(15, 118, 110, 0.16);
     }
     body.light-theme .day-cell.selected {
-      background: linear-gradient(145deg, rgba(201, 141, 20, 0.28), rgba(201, 141, 20, 0.14));
-      border-color: #b77e0d;
-      color: #5c3a00;
+      background: linear-gradient(155deg, #fff1b8 0%, #ffd54f 48%, #d99b0e 100%);
+      border: 1.5px solid #b77e0d;
+      border-bottom: 3.5px solid #8c5c00;
+      color: #142b28;
+      box-shadow: 0 10px 22px rgba(183, 126, 13, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.78);
     }
+    body.light-theme .day-cell.selected .sub-dates { color: #3a2a04; }
 
     body.light-theme .card-box {
-      background: #f8f3e8;
-      border-color: rgba(20, 43, 40, 0.12);
+      background: linear-gradient(165deg, #fffdf9, #f5eee0);
+      border-color: rgba(20, 43, 40, 0.13);
+      box-shadow: 0 10px 24px rgba(92, 66, 22, 0.08);
     }
     body.light-theme .day-diff-pill {
       background: rgba(201, 141, 20, 0.16);
@@ -1062,28 +1145,49 @@
       <section class="hero-dashboard" aria-label="ساعت زنده و تاریخ امروز">
         <div class="live-clock-card">
           <svg class="analog-clock" viewBox="0 0 100 100" role="img" aria-label="ساعت عقربه‌دار زنده">
-            <circle class="ac-bezel" cx="50" cy="50" r="46" />
-            <circle class="ac-inner-ring" cx="50" cy="50" r="39" />
-            <line class="ac-tick ac-tick-major" x1="50" y1="8" x2="50" y2="14" />
-            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(30 50 50)" />
-            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(60 50 50)" />
-            <line class="ac-tick ac-tick-major" x1="50" y1="8" x2="50" y2="14" transform="rotate(90 50 50)" />
-            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(120 50 50)" />
-            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(150 50 50)" />
-            <line class="ac-tick ac-tick-major" x1="50" y1="8" x2="50" y2="14" transform="rotate(180 50 50)" />
-            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(210 50 50)" />
-            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(240 50 50)" />
-            <line class="ac-tick ac-tick-major" x1="50" y1="8" x2="50" y2="14" transform="rotate(270 50 50)" />
-            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(300 50 50)" />
-            <line class="ac-tick" x1="50" y1="8" x2="50" y2="12" transform="rotate(330 50 50)" />
-            <text class="ac-num" x="50" y="21">۱۲</text>
-            <text class="ac-num" x="79" y="50">۳</text>
-            <text class="ac-num" x="50" y="79">۶</text>
-            <text class="ac-num" x="21" y="50">۹</text>
+            <defs>
+              <linearGradient id="acBezelGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff0b5"/>
+                <stop offset="50%" stop-color="#d49617"/>
+                <stop offset="100%" stop-color="#7a5200"/>
+              </linearGradient>
+              <radialGradient id="acDialGradDark" cx="38%" cy="32%" r="70%">
+                <stop offset="0%" stop-color="#11403d"/>
+                <stop offset="100%" stop-color="#051918"/>
+              </radialGradient>
+              <linearGradient id="acBezelGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f3c95b"/>
+                <stop offset="55%" stop-color="#c98d14"/>
+                <stop offset="100%" stop-color="#7d5200"/>
+              </linearGradient>
+              <radialGradient id="acDialGradLight" cx="38%" cy="30%" r="72%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#f2e8d4"/>
+              </radialGradient>
+            </defs>
+            <circle class="ac-outer-ring" cx="50" cy="50" r="49" />
+            <circle class="ac-bezel" cx="50" cy="50" r="44.5" />
+            <circle class="ac-inner-ring" cx="50" cy="50" r="38" />
+            <line class="ac-tick ac-tick-major" x1="50" y1="8.5" x2="50" y2="14.5" />
+            <line class="ac-tick" x1="50" y1="8.5" x2="50" y2="12.5" transform="rotate(30 50 50)" />
+            <line class="ac-tick" x1="50" y1="8.5" x2="50" y2="12.5" transform="rotate(60 50 50)" />
+            <line class="ac-tick ac-tick-major" x1="50" y1="8.5" x2="50" y2="14.5" transform="rotate(90 50 50)" />
+            <line class="ac-tick" x1="50" y1="8.5" x2="50" y2="12.5" transform="rotate(120 50 50)" />
+            <line class="ac-tick" x1="50" y1="8.5" x2="50" y2="12.5" transform="rotate(150 50 50)" />
+            <line class="ac-tick ac-tick-major" x1="50" y1="8.5" x2="50" y2="14.5" transform="rotate(180 50 50)" />
+            <line class="ac-tick" x1="50" y1="8.5" x2="50" y2="12.5" transform="rotate(210 50 50)" />
+            <line class="ac-tick" x1="50" y1="8.5" x2="50" y2="12.5" transform="rotate(240 50 50)" />
+            <line class="ac-tick ac-tick-major" x1="50" y1="8.5" x2="50" y2="14.5" transform="rotate(270 50 50)" />
+            <line class="ac-tick" x1="50" y1="8.5" x2="50" y2="12.5" transform="rotate(300 50 50)" />
+            <line class="ac-tick" x1="50" y1="8.5" x2="50" y2="12.5" transform="rotate(330 50 50)" />
+            <text class="ac-num" x="50" y="21.5">۱۲</text>
+            <text class="ac-num" x="78.5" y="50">۳</text>
+            <text class="ac-num" x="50" y="78.5">۶</text>
+            <text class="ac-num" x="21.5" y="50">۹</text>
             <line id="calHandHour" class="ac-hand-hour" x1="50" y1="53" x2="50" y2="27" />
-            <line id="calHandMin" class="ac-hand-min" x1="50" y1="55" x2="50" y2="19" />
-            <line id="calHandSec" class="ac-hand-sec" x1="50" y1="59" x2="50" y2="15" />
-            <circle class="ac-cap" cx="50" cy="50" r="3.4" />
+            <line id="calHandMin" class="ac-hand-min" x1="50" y1="55" x2="50" y2="18.5" />
+            <line id="calHandSec" class="ac-hand-sec" x1="50" y1="60" x2="50" y2="15" />
+            <circle class="ac-cap" cx="50" cy="50" r="3.6" />
           </svg>
           <div class="clock-digital-group">
             <div class="clock-meta-row">
@@ -1095,15 +1199,15 @@
         </div>
         <div class="triple-today">
           <div class="date-pill shamsi">
-            <div class="lbl">هجری شمسی</div>
+            <div class="lbl">☀️ هجری شمسی</div>
             <div id="todayShamsi" class="val">—</div>
           </div>
           <div class="date-pill hijri">
-            <div class="lbl">هجری قمری</div>
+            <div class="lbl">🌙 هجری قمری</div>
             <div id="todayHijri" class="val">—</div>
           </div>
           <div class="date-pill greg">
-            <div class="lbl">میلادی</div>
+            <div class="lbl">🌐 میلادی</div>
             <div id="todayGreg" class="val" dir="ltr">—</div>
           </div>
         </div>
