@@ -57,9 +57,9 @@
       --bg-top: #031513;
       --bg-mid: #082624;
       --bg-bot: #071222;
-      --card-bg: rgba(9, 31, 31, 0.84);
-      --card-glass: rgba(255, 255, 255, 0.045);
-      --card-glass-strong: rgba(255, 255, 255, 0.08);
+      --card-bg: rgba(7, 26, 26, 0.78);
+      --card-glass: rgba(255, 255, 255, 0.055);
+      --card-glass-strong: rgba(255, 255, 255, 0.095);
       --gold: #ffe082;
       --gold-solid: #ffd54f;
       --gold-deep: #d49617;
@@ -67,16 +67,17 @@
       --emerald-bright: #5eead4;
       --lapis: #60a5fa;
       --rose: #ff9e94;
-      --border-gold: rgba(255, 213, 79, 0.36);
-      --border-soft: rgba(255, 255, 255, 0.11);
+      --border-gold: rgba(255, 213, 79, 0.4);
+      --border-soft: rgba(255, 255, 255, 0.13);
       --text: #f6fbfa;
-      --muted: #b0d4cf;
+      --muted: #b8dad5;
       --ink: #061c1a;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
+      position: relative;
       margin: 0;
       font-family: "Vazirmatn", Tahoma, "Segoe UI", system-ui, -apple-system, sans-serif;
       color: var(--text);
@@ -84,16 +85,25 @@
       padding: 20px 14px 56px;
       line-height: 1.75;
       background-color: var(--bg-bot);
-      background-image:
-        radial-gradient(circle at 12% 4%, rgba(255, 213, 79, 0.2), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(30, 88, 148, 0.38), transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(77, 182, 172, 0.16), transparent 48%),
-        repeating-linear-gradient(60deg, rgba(255, 213, 79, 0.028) 0 1px, transparent 1px 30px),
-        repeating-linear-gradient(-60deg, rgba(255, 213, 79, 0.028) 0 1px, transparent 1px 30px),
-        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bot) 100%);
     }
 
-    .container { max-width: 960px; margin: 0 auto; }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(255, 213, 79, 0.2), transparent 38%),
+        radial-gradient(circle at 86% 12%, rgba(30, 88, 148, 0.34), transparent 44%),
+        linear-gradient(168deg, rgba(4, 24, 22, 0.62) 0%, rgba(7, 36, 35, 0.56) 46%, rgba(5, 16, 28, 0.72) 100%),
+        url("./web-assets/minar-jam.jpg");
+      background-size: cover;
+      background-position: center 22%;
+      background-repeat: no-repeat;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; position: relative; z-index: 1; }
 
     .main-shell {
       position: relative;
@@ -102,11 +112,11 @@
       border-radius: 30px;
       padding: 26px 24px 28px;
       box-shadow:
-        0 30px 76px rgba(0, 0, 0, 0.58),
-        0 0 0 1px rgba(255, 224, 130, 0.08),
-        inset 0 1px 0 rgba(255, 232, 160, 0.25);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+        0 30px 76px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 224, 130, 0.1),
+        inset 0 1px 0 rgba(255, 232, 160, 0.28);
+      backdrop-filter: blur(11px);
+      -webkit-backdrop-filter: blur(11px);
       overflow: hidden;
     }
 
@@ -877,13 +887,26 @@
     }
     .theme-toggle-btn:hover { transform: translateY(-1px); }
 
+    .footer-copy-note {
+      margin: 10px auto 0;
+      max-width: 720px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(5, 22, 22, 0.68);
+      border: 1px solid rgba(255, 213, 79, 0.32);
+      color: #ffe8a3;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.75;
+    }
+
     body.light-theme {
       --bg-top: #fcf9f2;
       --bg-mid: #f4ede0;
       --bg-bot: #e9dec9;
-      --card-bg: rgba(255, 253, 249, 0.96);
-      --card-glass: #f8f3e8;
-      --card-glass-strong: #fffaf0;
+      --card-bg: rgba(255, 252, 245, 0.85);
+      --card-glass: rgba(248, 243, 232, 0.9);
+      --card-glass-strong: rgba(255, 250, 240, 0.94);
       --gold: #8c5c00;
       --gold-solid: #c98d14;
       --gold-deep: #9c6700;
@@ -891,17 +914,25 @@
       --emerald-bright: #0b5a53;
       --lapis: #1d4ed8;
       --rose: #b91c1c;
-      --border-gold: rgba(168, 120, 20, 0.36);
-      --border-soft: rgba(20, 43, 40, 0.12);
+      --border-gold: rgba(168, 120, 20, 0.42);
+      --border-soft: rgba(20, 43, 40, 0.14);
       --text: #142b28;
-      --muted: #496662;
+      --muted: #3c5854;
       --ink: #071e1c;
+    }
+
+    body.light-theme::before {
       background-image:
-        radial-gradient(circle at 12% 4%, rgba(201, 141, 20, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(15, 118, 110, 0.11), transparent 42%),
-        repeating-linear-gradient(60deg, rgba(168, 120, 20, 0.03) 0 1px, transparent 1px 30px),
-        repeating-linear-gradient(-60deg, rgba(168, 120, 20, 0.03) 0 1px, transparent 1px 30px),
-        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bot) 100%);
+        radial-gradient(circle at 12% 6%, rgba(201, 141, 20, 0.16), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(15, 118, 110, 0.12), transparent 44%),
+        linear-gradient(168deg, rgba(252, 248, 239, 0.68) 0%, rgba(244, 236, 220, 0.62) 46%, rgba(232, 220, 196, 0.72) 100%),
+        url("./web-assets/minar-jam.jpg");
+    }
+
+    body.light-theme .footer-copy-note {
+      background: rgba(255, 250, 238, 0.92);
+      border-color: rgba(168, 120, 20, 0.38);
+      color: #5c3a00;
     }
 
     body.light-theme .main-shell {
@@ -1337,7 +1368,8 @@
     </main>
 
     <footer class="footer">
-      تقویم منار جام • از تمدن ارزشمند غوری‌ها تا ارزش‌های اسلامی
+      <div>تقویم منار جام • از تمدن ارزشمند غوری‌ها تا ارزش‌های اسلامی</div>
+      <div class="footer-copy-note">© کلیه حقوق این سایت مربوط به سایت تقویم منارجام و سلاطین غور می‌باشد؛ لطفاً از کپی کردن بدون اجازه خودداری کنید. ممنون.</div>
     </footer>
   </div>
 

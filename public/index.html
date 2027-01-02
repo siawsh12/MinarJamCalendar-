@@ -1208,6 +1208,18 @@
       gap: 8px;
     }
 
+    .footer-copy-note {
+      margin: 10px auto 4px;
+      max-width: 720px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(255, 213, 79, 0.08);
+      border: 1px solid rgba(255, 213, 79, 0.28);
+      color: #ffe8a3;
+      font-size: 12.2px;
+      font-weight: 600;
+      line-height: 1.75;
+    }
     .footer-admin-btn {
       background: transparent;
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1508,6 +1520,11 @@
     body.light-theme code {
       background: rgba(20, 43, 40, 0.08);
       color: #7a4f00;
+    }
+    body.light-theme .footer-copy-note {
+      background: rgba(201, 141, 20, 0.1);
+      border-color: rgba(168, 120, 20, 0.34);
+      color: #5c3a00;
     }
     body.light-theme .footer-admin-btn {
       border-color: rgba(20, 43, 40, 0.2);
@@ -1978,6 +1995,7 @@
 
     <footer class="footer">
       <div data-i18n="footerText">تقویم منار جام • از تمدن ارزشمند غوری‌ها تا ارزش‌های اسلامی • سپاس از همراهی شما مردم عزیز</div>
+      <div class="footer-copy-note" data-i18n="copyrightNote">© کلیه حقوق این سایت مربوط به سایت تقویم منارجام و سلاطین غور می‌باشد؛ لطفاً از کپی کردن بدون اجازه خودداری کنید. ممنون.</div>
       <button id="openAdminDirectBtn" type="button" class="footer-admin-btn" data-i18n="adminFooterBtn">🔐 مدیریت</button>
     </footer>
   </div>
@@ -2055,6 +2073,7 @@
           privacyTitle: "🔒 سیاست حفظ حریم خصوصی (Privacy Policy)",
           privacyText: "اپلیکیشن «تقویم منار جام» برای محاسبه دقیق اوقات شرعی و جهت قبله (فقط با اجازه کاربر) از موقعیت مکانی دستگاه استفاده می‌کند و یادداشت‌های شخصی به‌صورت محلی در خود دستگاه ذخیره می‌شوند. برای نمایش تبلیغات از سرویس‌های استاندارد تبلیغاتی (مانند Start.io) استفاده می‌شود که مطابق قوانین استاندارد ممکن است از شناسه تبلیغاتی دستگاه بهره ببرند. هیچ اطلاعات شخصی به فروش نمی‌رسد.",
           footerText: "تقویم منار جام • از تمدن ارزشمند غوری‌ها تا ارزش‌های اسلامی • سپاس از همراهی شما مردم عزیز",
+          copyrightNote: "© کلیه حقوق این سایت مربوط به سایت تقویم منارجام و سلاطین غور می‌باشد؛ لطفاً از کپی کردن بدون اجازه خودداری کنید. ممنون.",
           adminFooterBtn: "🔐 مدیریت",
           inappTitle: "توجه برای دانلود راحت‌تر در موبایل:",
           inappDesc: "شما لینک را داخل مرورگر تلگرام، واتساپ یا اینستاگرام باز کرده‌اید که گاهی اجازه دانلود مستقیم فایل اندروید (APK) را نمی‌دهد.",
@@ -2133,6 +2152,7 @@
           privacyTitle: "🔒 د محرمیت پالیسي (Privacy Policy)",
           privacyText: "د منار جام جنتري اپلیکیشن د لمانځه وختونو او قبلې د دقیق معلومولو لپاره (یوازې ستاسو په اجازه) د موقعیت کار اخلي او شخصي یادښتونه یوازې ستاسو په موبایل کې ساتل کېږي. هیڅ شخصي معلومات نه پلورل کېږي.",
           footerText: "د منار جام جنتري • د غوریانو له ارزښتناک تمدن څخه تر اسلامي ارزښتونو پورې • ستاسو له ملتیا مننه",
+          copyrightNote: "© د دې سایټ ټول حقونه د منارجام جنتري او د غور سلاطینو سایټ پورې اړه لري؛ مهرباني وکړئ له اجازې پرته یې کاپي مه کوئ. مننه.",
           adminFooterBtn: "🔐 مدیریت",
           inappTitle: "په موبایل کې د اسانه ډاونلوډ لپاره:",
           inappDesc: "تاسو دا لینک په ټیلیګرام، واټساپ یا انسټاګرام کې خلاص کړی چې کله کله د APK مستقیم ډاونلوډ نه پریږدي.",
@@ -2211,6 +2231,7 @@
           privacyTitle: "🔒 سياسة الخصوصية (Privacy Policy)",
           privacyText: "يستخدم تطبيق «تقويم منار جام» موقع الجهاز (فقط بإذن المستخدم) لحساب مواقيت الصلاة واتجاه القبلة بدقة، وتُحفظ الملاحظات الشخصية محلياً داخل الجهاز. لا يتم بيع أي بيانات شخصية.",
           footerText: "تقويم منار جام • من حضارة الغوريين إلى القيم الإسلامية • شكراً لدعمكم",
+          copyrightNote: "© جميع حقوق هذا الموقع تعود لموقع تقويم منار جام وسلاطين غور؛ يرجى الامتناع عن النسخ الخارجي دون إذن. شكراً لكم.",
           adminFooterBtn: "🔐 الإدارة",
           inappTitle: "تنبيه لتحميل أسهل على الهاتف:",
           inappDesc: "لقد فتحت الرابط داخل متصفح تيليجرام أو واتساب أو إنستغرام مما قد يمنع تنزيل ملف APK مباشرة.",
@@ -2289,6 +2310,7 @@
           privacyTitle: "🔒 رازداری کی پالیسی (Privacy Policy)",
           privacyText: "منار جام کیلنڈر ایپ نماز کے درست اوقات اور قبلے کی سمت معلوم کرنے کے لیے (صرف آپ کی اجازت سے) لوکیشن استعمال کرتی ہے اور ذاتی نوٹس آپ کے فون میں محفوظ رہتے ہیں۔ کوئی ذاتی معلومات فروخت نہیں کی جاتیں۔",
           footerText: "منار جام کیلنڈر • غوریوں کی تہذیب سے اسلامی اقدار تک • آپ کے تعاون کا شکریہ",
+          copyrightNote: "© اس ویب سائٹ کے تمام حقوق تقویم منارجام اور سلاطینِ غور سائٹ کے پاس محفوظ ہیں؛ براہِ کرم بغیر اجازت کاپی نہ کریں۔ شکریہ۔",
           adminFooterBtn: "🔐 ایڈمن",
           inappTitle: "موبائل پر آسان ڈاؤن لوڈ کے لیے:",
           inappDesc: "آپ نے یہ لنک ٹیلیگرام، واٹس ایپ یا انسٹاگرام میں کھولا ہے جو بعض اوقات APK ڈاؤن لوڈ روک دیتے ہیں۔",
@@ -2367,6 +2389,7 @@
           privacyTitle: "🔒 Privacy Policy",
           privacyText: "Minar Jam Calendar uses device location (only with user permission) to calculate accurate prayer times and Qibla direction. Personal notes stay locally on your device. Standard ad SDKs (such as Start.io) may use the Android Advertising ID under applicable policies. No personal data is sold.",
           footerText: "Minar Jam Calendar • From Ghurid Heritage to Islamic Values • Thank you for your support",
+          copyrightNote: "© All rights to this website belong to Minar Jam Calendar & Ghurid Sultans. Please refrain from copying without permission. Thank you.",
           adminFooterBtn: "🔐 Admin",
           inappTitle: "Tip for easier mobile download:",
           inappDesc: "You opened this link inside Telegram, WhatsApp, or Instagram, which may block direct APK downloads.",
@@ -2445,6 +2468,7 @@
           privacyTitle: "🔒 Gizlilik Politikası",
           privacyText: "Minar Jam Takvimi, namaz vakitlerini ve kıble yönünü doğru hesaplamak için (yalnızca kullanıcı izniyle) cihaz konumunu kullanır. Kişisel notlar yerel olarak cihazda saklanır. Hiçbir kişisel veri satılmaz.",
           footerText: "Minar Jam Takvimi • Gurlu Mirasından İslami Değerlere • Desteğiniz için teşekkürler",
+          copyrightNote: "© Bu sitenin tüm hakları Minar Jam Takvimi ve Gurlu Sultanları sitesine aittir; lütfen izinsiz kopyalamaktan kaçının. Teşekkürler.",
           adminFooterBtn: "🔐 Yönetici",
           inappTitle: "Telefonda kolay indirme ipucu:",
           inappDesc: "Bu bağlantıyı Telegram, WhatsApp veya Instagram içinde açtınız; bu uygulamalar bazen doğrudan APK indirmeyi engeller.",
@@ -2523,6 +2547,7 @@
           privacyTitle: "🔒 गोपनीयता नीति (Privacy Policy)",
           privacyText: "मीनार जाम कैलेंडर नमाज़ के सही समय और क़िबला दिशा की गणना के लिए (केवल आपकी अनुमति से) लोकेशन का उपयोग करता है। व्यक्तिगत नोट्स आपके फ़ोन में ही सुरक्षित रहते हैं। कोई भी व्यक्तिगत डेटा बेचा नहीं जाता।",
           footerText: "मीनार जाम कैलेंडर • ग़ोरी विरासत से इस्लामी मूल्यों तक • आपके सहयोग के लिए धन्यवाद",
+          copyrightNote: "© इस वेबसाइट के सभी अधिकार मीनार जाम कैलेंडर और ग़ोरी सुल्तान साइट के पास सुरक्षित हैं; कृपया बिना अनुमति के कॉपी न करें। धन्यवाद।",
           adminFooterBtn: "🔐 एडमिन",
           inappTitle: "मोबाइल पर आसान डाउनलोड के लिए:",
           inappDesc: "आपने यह लिंक टेलीग्राम, व्हाट्सऐप या इंस्टाग्राम में खोला है जो कभी-कभी सीधा APK डाउनलोड रोक देते हैं।",

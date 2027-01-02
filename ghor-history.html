@@ -1242,6 +1242,25 @@
       color: var(--muted);
     }
 
+    .footer-copy-note {
+      margin: 10px auto 0;
+      max-width: 720px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(255, 213, 79, 0.08);
+      border: 1px solid rgba(255, 213, 79, 0.3);
+      color: #ffe8a3;
+      font-size: calc(12.4px * var(--reader-scale));
+      font-weight: 600;
+      line-height: 1.75;
+    }
+
+    body.light-theme .footer-copy-note {
+      background: rgba(201, 141, 20, 0.1);
+      border-color: rgba(168, 120, 20, 0.36);
+      color: #5c3a00;
+    }
+
     /* Lightbox */
     .lightbox-overlay {
       display: none;
@@ -1879,7 +1898,8 @@
     </main>
 
     <footer class="footer">
-      تقویم منار جام • از تمدن ارزشمند غوری‌ها تا ارزش‌های اسلامی • سپاس از همراهی شما مردم عزیز
+      <div>تقویم منار جام • از تمدن ارزشمند غوری‌ها تا ارزش‌های اسلامی • سپاس از همراهی شما مردم عزیز</div>
+      <div class="footer-copy-note">© کلیه حقوق این سایت مربوط به سایت تقویم منارجام و سلاطین غور می‌باشد؛ لطفاً از کپی کردن بدون اجازه خودداری کنید. ممنون.</div>
     </footer>
   </div>
 
